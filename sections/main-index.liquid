@@ -159,6 +159,63 @@
   endif
 -%}
 
+{%- if image != blank -%}
+  {%- comment -%}
+    Multipli di 375 fino a 1500 più la larghezza originale, se è tra due passi: con un ritaglio da
+    486 px restava solo la versione da 375 e un telefono a densità 1,75 la ingrandiva quasi del doppio.
+  {%- endcomment -%}
+  {%- capture mobile_srcset -%}
+    {%- if mobile_image != blank -%}
+      {%- for width in (1..4) -%}
+        {%- assign w = width | times: 375 -%}
+        {%- if w < mobile_image.width -%}
+          {{- mobile_image | image_url: width: w }} {{ w }}w,
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if mobile_image.width <= 1500 -%}
+        {{- mobile_image | image_url: width: mobile_image.width }} {{ mobile_image.width }}w,
+      {%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign mobile_srcset = mobile_srcset | remove_last: ',' -%}
+
+  {%- capture hero_image -%}
+    {{
+      image
+      | image_url: width: 3840
+      | image_tag:
+        loading: loading,
+        fetchpriority: fetchpriority,
+        preload: preload_image,
+        widths: '750, 1100, 1500, 1800, 2200, 2800, 3200, 3840',
+        sizes: image_sizes,
+        class: 'size-full object-cover'
+    }}
+  {%- endcapture -%}
+
+  {%- comment -%}
+    Preload della foto LCP nel <head> (prima section): senza, la foto si scopriva solo a ~108 KB di HTML, dopo
+    gli script inline di content_for_header e l'header, e partiva insieme agli script di Shopify (Lighthouse del
+    2026-11-16: ritardo simulato 1,4-3,8 s). Shopify renderizza il template prima del layout: la section lascia i
+    link in un commento e layout/theme.liquid li copia nel <head> da content_for_layout. Un link per formato con
+    lo stesso media del <picture>, così il telefono non scarica anche la foto desktop; srcset preso dall'output di
+    image_tag, quindi gli URL coincidono con quelli dell'<img> e la richiesta è una sola.
+  {%- endcomment -%}
+  {%- if section.index == 1 -%}
+    {%- assign desktop_srcset = hero_image | split: ' srcset="' | last | split: '"' | first -%}
+    {%- capture preload_links -%}
+      {%- if mobile_srcset != blank -%}
+        <link rel="preload" as="image" fetchpriority="high" media="(max-width: 749px)" imagesrcset="{{ mobile_srcset }}" imagesizes="100vw">
+        <link rel="preload" as="image" fetchpriority="high" media="(min-width: 750px)" imagesrcset="{{ desktop_srcset }}" imagesizes="{{ image_sizes }}">
+      {%- else -%}
+        <link rel="preload" as="image" fetchpriority="high" imagesrcset="{{ desktop_srcset }}" imagesizes="{{ image_sizes }}">
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- comment -%} Stringa unica: Theme Check non legge il Liquid dentro un commento HTML {%- endcomment -%}
+    {{- '<!--lcp-preload:' | append: preload_links | append: ':lcp-preload-->' -}}
+  {%- endif -%}
+{%- endif -%}
+
 <hero-banner
   class="group/hero block{% if s.width == 'inset' %} md:page-width md:pt-6{% endif %}"
   style="--hero-overlay: {{ s.overlay_opacity }}%;{% if image != blank %} --hero-ratio: {{ image.aspect_ratio }}; --hero-ratio-mobile: {{ mobile_image.aspect_ratio | default: image.aspect_ratio }};{% endif %}"
@@ -185,41 +242,16 @@
       >
         {%- if image != blank -%}
           <picture>
-            {%- if mobile_image != blank -%}
-              {%- comment -%}
-                Multipli di 375 fino a 1500 più la larghezza originale, se è tra due passi: con un ritaglio da
-                486 px restava solo la versione da 375 e un telefono a densità 1,75 la ingrandiva quasi del doppio.
-              {%- endcomment -%}
-              {%- capture mobile_srcset -%}
-                {%- for width in (1..4) -%}
-                  {%- assign w = width | times: 375 -%}
-                  {%- if w < mobile_image.width -%}
-                    {{- mobile_image | image_url: width: w }} {{ w }}w,
-                  {%- endif -%}
-                {%- endfor -%}
-                {%- if mobile_image.width <= 1500 -%}
-                  {{- mobile_image | image_url: width: mobile_image.width }} {{ mobile_image.width }}w,
-                {%- endif -%}
-              {%- endcapture -%}
+            {%- if mobile_srcset != blank -%}
               <source
                 media="(max-width: 749px)"
-                srcset="{{ mobile_srcset | remove_last: ',' }}"
+                srcset="{{ mobile_srcset }}"
                 sizes="100vw"
                 width="{{ mobile_image.width }}"
                 height="{{ mobile_image.height }}"
               >
             {%- endif -%}
-            {{
-              image
-              | image_url: width: 3840
-              | image_tag:
-                loading: loading,
-                fetchpriority: fetchpriority,
-                preload: preload_image,
-                widths: '750, 1100, 1500, 1800, 2200, 2800, 3200, 3840',
-                sizes: image_sizes,
-                class: 'size-full object-cover'
-            }}
+            {{ hero_image }}
           </picture>
         {%- endif -%}
 

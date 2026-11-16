@@ -23,6 +23,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {%- comment -%}
+      Preload della foto LCP lasciato dalla prima section in un commento <!--lcp-preload:…:lcp-preload--> (oggi
+      main-index): il template è già renderizzato quando arriva il layout. Prima di CSS, font e script, così la
+      foto parte con il primo pezzo di HTML invece che dopo ~108 KB.
+    {%- endcomment -%}
+    {%- if content_for_layout contains '<!--lcp-preload:' -%}
+      {{- content_for_layout | split: '<!--lcp-preload:' | last | split: ':lcp-preload-->' | first -}}
+    {%- endif %}
+
+    {%- comment -%}
       SEO: titolo unico per ogni pagina (tag filtrati, numero di pagina, nome del negozio), description, canonical,
       Open Graph/Twitter, favicon.
       Canonical: varianti, filtri e ordinamento puntano all'URL principale scelto da Shopify; le pagine 2, 3… di una
