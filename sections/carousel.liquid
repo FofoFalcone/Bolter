@@ -101,9 +101,18 @@
     assign snap_class = ''
   endif
 
+  # Ingresso delle slide (data-animate-stagger sulla traccia): non nella prima section né con il coverflow
+  assign animate_slides = true
+  if section.index == 1 or effect == 'coverflow'
+    assign animate_slides = false
+  endif
+
+  # La traccia ha overflow-x: auto, quindi scorre anche in verticale se qualcosa esce dal suo padding.
+  # Coverflow e ombra delle card prodotto: verrebbero tagliati. Ingresso fade-up: le slide partono 24px più in basso,
+  # la traccia diventa scorrevole in verticale per la durata dell'animazione e cattura rotella e tocco, fermando lo
+  # scorrimento della pagina proprio mentre la section entra nello schermo. 24px di padding, compensati dai margini.
   assign track_padding_class = 'py-1 -my-1'
-  # Coverflow e ombra delle card prodotto: la fila scorre e taglierebbe ciò che esce in verticale
-  if effect == 'coverflow' or settings.product_card_shadow != 'none'
+  if animate_slides or effect == 'coverflow' or settings.product_card_shadow != 'none'
     assign track_padding_class = 'py-6 -my-6'
   endif
 
@@ -195,10 +204,10 @@
           data-carousel-track
           data-scroll-region
           aria-label="{{ list_label | escape }}"
-          {% unless section.index == 1 or effect == 'coverflow' %}
+          {% if animate_slides %}
             data-animate-stagger="fade-up"
             data-animate-interval="0.05"
-          {% endunless %}
+          {% endif %}
         >
           {%- for block in section.blocks -%}
             {%- case block.type -%}

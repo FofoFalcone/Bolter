@@ -35,8 +35,10 @@
   capture sizes
     echo '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 4rem - ' | append: columns | append: ' * 1.5rem) / ' | append: columns | append: '), (min-width: 750px) calc((100vw - 4rem) / ' | append: columns_md | append: '), 70vw'
   endcapture
-  # Sotto i 750px la fila scorre e taglierebbe l'ombra delle card: spazio sopra e sotto, compensato dai margini
-  assign scroll_padding = 'pb-2'
+  # Sotto i 750px la fila scorre e taglierebbe l'ombra delle card: spazio sopra e sotto, compensato dai margini.
+  # Almeno 24px sotto anche senza ombra: l'ingresso fade-up sposta le card 24px in basso e, con overflow-x: auto,
+  # la fila scorrerebbe in verticale durante l'animazione, catturando il tocco e fermando la pagina (pb-6 -mb-4 = pb-2)
+  assign scroll_padding = 'pb-6 -mb-4 md:mb-0'
   if settings.product_card_shadow != 'none'
     assign scroll_padding = 'pt-2 pb-10 -mt-2 -mb-8 md:my-0 md:pt-0'
   endif

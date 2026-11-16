@@ -44,9 +44,13 @@
   {% render 'section-header', heading: s.heading, intro: s.intro, align: s.align %}
 
   {%- if section.blocks.size > 0 -%}
-    {%- comment -%} data-scroll-region: sotto i 750px la lista scorre e diventa focusabile (frontend/scripts/scroll-regions.js) {%- endcomment -%}
+    {%- comment -%}
+      data-scroll-region: sotto i 750px la lista scorre e diventa focusabile (frontend/scripts/scroll-regions.js).
+      pb-6 -mb-4 (stesso spazio di pb-2): l'ingresso fade-up sposta le card 24px in basso e, con overflow-x: auto,
+      senza quel padding la lista scorrerebbe in verticale durante l'animazione, catturando il tocco e fermando la pagina.
+    {%- endcomment -%}
     <ul
-      class="-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:grid md:grid-cols-[repeat(var(--columns-md),minmax(0,1fr))] md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]"
+      class="-mx-(--page-gutter) -mb-4 flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:mb-0 md:grid md:grid-cols-[repeat(var(--columns-md),minmax(0,1fr))] md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]"
       style="--columns: {{ columns }}; --columns-md: {{ columns_md }};"
       role="list"
       aria-label="{{ list_label | escape }}"
