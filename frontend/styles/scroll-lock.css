@@ -10,6 +10,17 @@
  * pagina scatta di mezza barra a ogni apertura e chiusura. Lenis ascolta solo il transitionend di overflow.
  */
 
+/*
+ * Non ereditata: serve solo a <html>. Ereditata, la scrittura di scrollbar-width.js (solo con barre classiche,
+ * es. Windows) faceva ricalcolare lo stile di tutti gli elementi: 91 ms nella traccia del 2026-11-16 (CPU 4x),
+ * forzati da scroll-regions.js; nella prova in Chrome headless da ~75 a ~5 ms.
+ */
+@property --scrollbar-width {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer components {
   html:has([data-scroll-lock][open]) {
     overflow: hidden;

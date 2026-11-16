@@ -10,10 +10,10 @@
  * sovrapposte, come sui telefoni, non si scrive mai: 0px è già il ripiego del CSS). L'observer va creato prima di
  * quello di scroll-regions.js (ordine delle chiamate in theme.js).
  *
- * Niente CSS.registerProperty da qui: registrare una proprietà a pagina già stilizzata segna per il ricalcolo lo
- * stile di tutti gli elementi (anche dove poi non si scrive nulla, come sui telefoni). Se la proprietà va resa non
- * ereditata, perché la scrittura ricalcoli il solo <html>, si dichiara con @property nel CSS (scroll-lock.css),
- * letto prima del primo calcolo degli stili.
+ * La proprietà è registrata non ereditata con @property in scroll-lock.css (letto prima del primo calcolo degli
+ * stili): la scrittura ricalcola il solo <html>. Ereditata, ricalcolava tutta la pagina (91 ms con CPU 4x nella
+ * traccia del 2026-11-16). Niente CSS.registerProperty da qui: registrare una proprietà a pagina già stilizzata
+ * segna per il ricalcolo lo stile di tutti gli elementi. Va letta solo su <html>: i figli vedono il valore iniziale.
  */
 
 export function initScrollbarWidth() {
