@@ -13,10 +13,11 @@
       "type": "main-index",
       "settings": {
         "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e.png",
+        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2.png",
         "width": "full",
         "height": "full",
         "content_horizontal": "center",
-        "content_vertical": "center",
+        "content_vertical": "bottom",
         "text_color": "light",
         "overlay_opacity": 30,
         "overlay_style": "gradient",
