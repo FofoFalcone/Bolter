@@ -27,6 +27,12 @@
     assign image_max = 2600
     assign image_widths = image_widths | append: ', 2000, 2600'
   endif
+
+  # Senza immagine il segnaposto SVG (~80 KB di HTML) si vede solo nel theme editor: nel negozio resta il solo testo
+  assign show_media = false
+  if section.settings.image != blank or request.design_mode
+    assign show_media = true
+  endif
 -%}
 
 {%- comment -%}
@@ -38,10 +44,11 @@
 {%- endcapture -%}
 
 <parallax-section
-  class="page-width grid items-center gap-8 py-8 md:py-16 lg:grid-cols-2 lg:gap-16"
+  class="page-width grid items-center gap-8 py-8 md:py-16{% if show_media %} lg:grid-cols-2 lg:gap-16{% endif %}"
   style="--parallax-offset: {{ offset }}px;"
   data-offset="{{ offset }}"
 >
+  {%- if show_media -%}
   <div class="relative aspect-4/5 overflow-hidden {{ media_class }} bg-surface{% if section.settings.image_position == 'right' %} lg:order-2{% endif %}">
     {%- if section.settings.image != blank -%}
       {%- liquid
@@ -69,8 +76,9 @@
       </div>
     {%- endif -%}
   </div>
+  {%- endif -%}
 
-  <div class="flex flex-col items-start gap-4 js-motion:will-change-[translate]" data-parallax-content>
+  <div class="flex flex-col items-start gap-4{% unless show_media %} max-w-2xl{% endunless %} js-motion:will-change-[translate]" data-parallax-content>
     {%- if section.settings.label != blank -%}
       <p class="text-body-sm font-semibold text-muted">{{ section.settings.label | escape }}</p>
     {%- endif -%}
