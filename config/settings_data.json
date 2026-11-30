@@ -10,10 +10,10 @@
 {
   "current": {
     "favicon": "shopify://shop_images/A_Cubo_di_voxel-selection_1.png",
-    "layout_page_width": 1440,
+    "layout_page_width": 1920,
     "cart_type": "drawer",
     "product_card_swatch_options": "Format, Formato",
-    "page_transition": "iris_click",
+    "page_transition": "clip_wipe",
     "page_transition_duration": 800,
     "sections": {
       "cart-drawer": {
@@ -28,7 +28,6 @@
       "scheme-1": {
         "settings": {
           "background": "#ffffff",
-          "background_gradient": "",
           "foreground": "#1a1d21",
           "headings": "#0e1013",
           "border": "#e3e4e6",
@@ -49,7 +48,6 @@
       "scheme-2": {
         "settings": {
           "background": "#f3f2ee",
-          "background_gradient": "",
           "foreground": "#1a1d21",
           "headings": "#0e1013",
           "border": "#dcdad3",
@@ -70,7 +68,6 @@
       "scheme-3": {
         "settings": {
           "background": "#121417",
-          "background_gradient": "",
           "foreground": "#e6e8eb",
           "headings": "#ffffff",
           "border": "#2c3036",
@@ -91,7 +88,6 @@
       "scheme-4": {
         "settings": {
           "background": "#ff7a1f",
-          "background_gradient": "",
           "foreground": "#000000",
           "headings": "#000000",
           "border": "#c95f14",
@@ -112,7 +108,6 @@
       "scheme-5": {
         "settings": {
           "background": "#0e1013",
-          "background_gradient": "",
           "foreground": "#ffffff",
           "headings": "#f66200",
           "border": "#2a2d33",
@@ -130,7 +125,33 @@
           "input_border": "#6e747c"
         }
       }
-    }
+    },
+    "dark_mode": "off",
+    "dark_mode_scheme": "scheme-3",
+    "product_card_option": "auto",
+    "type_body_font": "inter_n4",
+    "type_heading_font": "inter_n7",
+    "type_heading_scale": 100,
+    "type_heading_uppercase": false,
+    "style_corner_radius": "medium",
+    "button_shape": "pill",
+    "style_border_width": 1,
+    "style_shadow": "soft",
+    "product_card_style": "box",
+    "product_card_shadow": "none",
+    "product_card_image_ratio": "portrait",
+    "style_header_layout": "classic",
+    "style_section_heading": "classic",
+    "style_section_divider": "none",
+    "style_texture": "none",
+    "style_card_info": "stack",
+    "style_badge": "rounded",
+    "style_image_shape": "default",
+    "style_button_uppercase": false,
+    "style_button_arrow": false,
+    "style_motion": "subtle",
+    "style_footer_wordmark": false,
+    "style_footer_wordmark_style": "filled"
   },
   "presets": {
     "Essential": {
