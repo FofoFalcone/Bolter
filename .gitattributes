@@ -1,6 +1,9 @@
+# A capo LF ovunque, anche nella cartella su Windows: i file che arrivano allo store da qui (CLI) sono identici a
+# quelli del repository, e i commit "Update from Shopify" non riscrivono più ogni riga in CRLF (conflitti su tutto).
+* text=auto eol=lf
+
 # File di contenuto del negozio: sui branch degli stili (style/*) il merge da main tiene i contenuti dello stile
 # (tools/style-merge.mjs, registrato con `npm run styles:setup`). Su main e sugli altri branch: merge normale.
-# Senza il driver registrato git usa il merge normale anche qui.
 config/settings_data.json merge=bolter-style
 templates/**/*.json merge=bolter-style
 sections/*.json merge=bolter-style
