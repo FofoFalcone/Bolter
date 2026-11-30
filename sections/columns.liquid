@@ -97,7 +97,16 @@
         -%}
         <li class="flex flex-col gap-4 {{ column_class }} {{ align_class }}" {{ block.shopify_attributes }}>
           {%- if b.image != blank -%}
-            <div class="media-loading relative w-full overflow-hidden rounded-md bg-surface {{ ratio_class }}">
+            {%- comment -%}
+              Forma da Impostazioni tema → Stile → Forma delle immagini (snippets/head-styles.liquid): arco solo sulle
+              immagini verticali o quadrate, su un'orizzontale sarebbe un mezzo disco
+            {%- endcomment -%}
+            <div
+              class="media-loading relative w-full overflow-hidden rounded-md bg-surface {{ ratio_class }}"
+              {% if settings.style_image_shape == 'arch' and ratio_class != 'aspect-4/3' %}
+                data-media-shape
+              {% endif %}
+            >
               {{
                 b.image
                 | image_url: width: image_max

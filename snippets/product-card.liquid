@@ -297,13 +297,30 @@
     {%- endif -%}
 
     {%- if product != blank -%}
+      {%- comment -%}
+        Forma da Impostazioni tema → Stile → Forma dei badge (data-badge, frontend/entrypoints/style-card.css).
+        data-badge-tone: il badge "Esaurito" non ha il colore dei saldi (barretta neutra nello stile "Etichetta").
+      {%- endcomment -%}
+      {%- liquid
+        assign badge_attributes = ''
+        if settings.style_badge != blank and settings.style_badge != 'rounded'
+          assign badge_attributes = ' data-badge="' | append: settings.style_badge | append: '"'
+        endif
+      -%}
       {%- unless available -%}
-        <span class="absolute top-2 left-2 rounded-sm bg-neutral-surface px-2 py-1 text-body-sm font-semibold text-foreground">
+        <span
+          class="card-badge absolute top-2 left-2 rounded-sm bg-neutral-surface px-2 py-1 text-body-sm font-semibold text-foreground"
+          data-badge-tone="neutral"
+          {{- badge_attributes -}}
+        >
           {{- 'products.product.sold_out' | t -}}
         </span>
       {%- else -%}
         {%- if compare_at_price > price -%}
-          <span class="absolute top-2 left-2 rounded-sm bg-badge-sale px-2 py-1 text-body-sm font-semibold text-badge-sale-foreground">
+          <span
+            class="card-badge absolute top-2 left-2 rounded-sm bg-badge-sale px-2 py-1 text-body-sm font-semibold text-badge-sale-foreground"
+            {{- badge_attributes -}}
+          >
             {{- 'products.product.on_sale' | t -}}
           </span>
         {%- endif -%}
@@ -407,7 +424,13 @@
       lo spazio che resta: 1 riga, 2 nelle card strette, dove "A partire da" e prezzo barrato vanno a capo. La misura
       sta fuori da [data-card-part], perché sections/product-card.liquid ristampa la parte sempre in layout 'grid'.
   {%- endcomment -%}
-  <div class="flex flex-col gap-1 {{ info_class }}">
+  {%- comment -%} Disposizione da Impostazioni tema → Stile → Testi delle card prodotto (frontend/entrypoints/style-card.css) {%- endcomment -%}
+  <div
+    class="card-info flex flex-col gap-1 {{ info_class }}"
+    {% if settings.style_card_info != blank and settings.style_card_info != 'stack' %}
+      data-card-info="{{ settings.style_card_info }}"
+    {% endif %}
+  >
     <{{ heading_tag }} class="line-clamp-2 h-[2lh] text-body-sm text-foreground @3xs:text-body">
       <a
         {% if url %}

@@ -3607,6 +3607,100 @@
             "hard": "Nette",
             "glow": "Luminose"
           }
+        },
+        "header_1": {
+          "content": "Struttura"
+        },
+        "style_header_layout": {
+          "label": "Disposizione dell'header",
+          "info": "Da 990px. Fluttuante: staccato dai bordi, con angoli e ombra, anche sui telefoni.",
+          "options": {
+            "classic": "Logo a sinistra",
+            "centered": "Logo al centro, menu sotto",
+            "floating": "Fluttuante"
+          }
+        },
+        "style_section_heading": {
+          "label": "Titoli delle section",
+          "info": "Titolo e introduzione delle section con griglie, caroselli e contenuti ripetuti.",
+          "options": {
+            "classic": "Centrati",
+            "editorial": "Editoriali numerati",
+            "display": "Grandi con filetto",
+            "ornament": "Con ornamento",
+            "stripes": "Con strisce"
+          }
+        },
+        "style_section_divider": {
+          "label": "Separatore tra le section",
+          "info": "Tra le section del contenuto della pagina, non nell'header e nel footer.",
+          "options": {
+            "none": "Nessuno",
+            "line": "Filetto sottile",
+            "thick": "Bordo spesso",
+            "stripes": "Strisce"
+          }
+        },
+        "style_texture": {
+          "label": "Texture dello sfondo",
+          "info": "Si vede nelle section con lo schema di colori della pagina.",
+          "options": {
+            "none": "Nessuna",
+            "grain": "Grana",
+            "grid": "Quadretti",
+            "dots": "Puntini"
+          }
+        },
+        "header_2": {
+          "content": "Dettagli"
+        },
+        "style_card_info": {
+          "label": "Testi delle card prodotto",
+          "options": {
+            "stack": "In colonna",
+            "inline": "Titolo e prezzo affiancati",
+            "center": "Centrati"
+          }
+        },
+        "style_badge": {
+          "label": "Forma dei badge",
+          "info": "Badge \"In offerta\" ed \"Esaurito\" delle card prodotto.",
+          "options": {
+            "rounded": "Rettangolo",
+            "pill": "Pillola",
+            "sticker": "Adesivo",
+            "starburst": "Stella",
+            "tag": "Etichetta"
+          }
+        },
+        "style_image_shape": {
+          "label": "Forma delle immagini",
+          "info": "Blocco immagine, colonne e card delle collezioni.",
+          "options": {
+            "default": "Come gli angoli",
+            "arch": "Arco"
+          }
+        },
+        "style_button_uppercase": {
+          "label": "Pulsanti in maiuscolo"
+        },
+        "style_button_arrow": {
+          "label": "Freccia nei pulsanti che aprono una pagina",
+          "info": "Avanza al passaggio del mouse."
+        },
+        "style_motion": {
+          "label": "Carattere delle animazioni",
+          "info": "Comparsa dei contenuti durante lo scorrimento. Con il movimento ridotto del dispositivo non ci sono animazioni.",
+          "options": {
+            "subtle": "Discreto",
+            "snappy": "Rapido",
+            "gentle": "Lento e morbido",
+            "pop": "Vivace"
+          }
+        },
+        "style_footer_wordmark": {
+          "label": "Nome del negozio grande nel footer",
+          "info": "Ultima riga del footer, a tutta larghezza."
         }
       }
     }

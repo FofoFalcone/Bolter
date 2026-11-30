@@ -67,9 +67,17 @@
   relative flex items-center gap-1 rounded-button px-3.5 py-2 text-body leading-none text-foreground transition-colors hover:bg-surface js:hover:bg-transparent aria-[current=page]:font-semibold overlay-light:text-white overlay-light:hover:bg-white/15 overlay-light:focus-visible:outline-white
 {%- endcapture -%}
 
+{%- comment -%}
+  data-layout: Impostazioni tema → Stile → Disposizione dell'header. Impostazione globale e non della section, perché
+  la cambiano gli stili del tema (i preset aggiornano solo le impostazioni del tema). Varianti in
+  frontend/entrypoints/style-header.css, inlinato da head-styles solo se diversa da "Logo a sinistra".
+{%- endcomment -%}
 <site-header
   class="group/header relative block border-b border-border bg-background transition-[background-color,border-color] duration-300 ease-theme overlay:border-transparent overlay:bg-transparent overlay:[--color-foreground:var(--color-black)] motion-reduce:transition-none"
   data-sticky="{{ section.settings.sticky_header }}"
+  {% if settings.style_header_layout != blank and settings.style_header_layout != 'classic' %}
+    data-layout="{{ settings.style_header_layout }}"
+  {% endif %}
   {% if section.settings.transparent_header %}
     data-transparent
   {% endif %}
@@ -136,6 +144,7 @@
     -%}
     <a
       href="{{ routes.root_url }}"
+      data-header-logo
       class="relative min-w-0 rounded-sm text-foreground transition-colors duration-300 lg:shrink-0 overlay-light:text-white overlay-light:focus-visible:outline-white"
     >
       {%- if section.settings.logo != blank -%}
@@ -236,7 +245,7 @@
       sotto spinge le icone a destra. Un `md:ms-0` (750px) non allineato al `lg:flex` del menu (990px) le lasciava
       attaccate al logo tra 750 e 989px (segnalato il 2026-11-10).
     {%- endcomment -%}
-    <div class="ms-auto flex items-center gap-2">
+    <div data-header-actions class="ms-auto flex items-center gap-2">
       {%- comment -%} Paese/valuta e lingua (da 990px; sotto sono nel cassetto) {%- endcomment -%}
       {%- if show_country -%}
         {% render 'header-localization', type: 'country', part: 'trigger' %}

@@ -17,7 +17,16 @@
 
   Uso: {% render 'head-styles' %}
 {%- endcomment -%}
-<script>document.documentElement.classList.replace('no-js', 'js');</script>
+{%- comment -%}
+  data-motion: Impostazioni tema → Stile → Carattere delle animazioni, letto da frontend/scripts/animations.js
+  (assente = "Discreto"). Nello stesso script della classe .js: nessun attributo in più sui tre layout.
+{%- endcomment -%}
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  {%- if settings.style_motion != blank and settings.style_motion != 'subtle' %}
+    document.documentElement.dataset.motion = {{ settings.style_motion | json }};
+  {%- endif %}
+</script>
 
 {% render 'theme-fonts' %}
 
@@ -127,3 +136,132 @@
 {% endstyle %}
 
 {% render 'vite-tag', entry: 'theme.css', preload_stylesheet: true %}
+
+{%- comment -%}
+  Impostazioni tema → Stile → Struttura e Dettagli: le scelte che distinguono gli stili del tema (preset) oltre a
+  colori e font. Stampato solo il CSS delle varianti scelte, mai in theme.css (già oltre la soglia del CSS globale):
+  - header, titoli delle section, card e badge: entrypoint CSS inlinati (frontend/entrypoints/style-*.css), con le
+    varianti lette da attributi data-* nel markup;
+  - regole piccole qui sotto, fuori dai layer (vincono sulle utility che sostituiscono): separatori tra le section,
+    texture dello sfondo, pulsanti, immagini ad arco, nome del negozio nel footer.
+  Altezza predefinita dell'header (--header-height, tokens.css) adattata alle disposizioni più alte, prima che
+  header.js la misuri: la hero "Tutto lo schermo" la usa al primo disegno (niente salto).
+{%- endcomment -%}
+{%- liquid
+  assign style_header = settings.style_header_layout | default: 'classic'
+  assign style_heading = settings.style_section_heading | default: 'classic'
+  assign style_card_info = settings.style_card_info | default: 'stack'
+  assign style_badge = settings.style_badge | default: 'rounded'
+  assign style_divider = settings.style_section_divider | default: 'none'
+  assign style_texture = settings.style_texture | default: 'none'
+-%}
+{%- if style_header != 'classic' -%}
+  {% render 'inline-css', entry: 'style-header.css' %}
+{%- endif -%}
+{%- if style_heading != 'classic' -%}
+  {% render 'inline-css', entry: 'style-heading.css' %}
+{%- endif -%}
+{%- if style_card_info != 'stack' or style_badge != 'rounded' -%}
+  {% render 'inline-css', entry: 'style-card.css' %}
+{%- endif -%}
+{%- capture style_rules -%}
+  {%- case style_header -%}
+    {%- when 'floating' -%}
+      :root { --header-height: calc(5.5rem + 2 * var(--style-border-width)); }
+      @media (width >= 46.875rem) { :root { --header-height: calc(6.5rem + 2 * var(--style-border-width)); } }
+    {%- when 'centered' -%}
+      @media (width >= 61.875rem) { :root { --header-height: calc(8rem + 2px); } }
+  {%- endcase -%}
+
+  {%- comment -%}
+    Separatori: solo tra due section del contenuto (non sopra la prima, che può stare sotto l'header trasparente).
+    Colori della section che segue (schema proprio compreso). Filetto = pseudo-elemento largo quanto la pagina.
+  {%- endcomment -%}
+  {%- case style_divider -%}
+    {%- when 'line' -%}
+      main > .shopify-section + .shopify-section::before {
+        content: ''; display: block; height: 1px; margin-inline: auto;
+        width: calc(min(100%, var(--container-page)) - 2 * var(--page-gutter));
+        background-color: color-mix(in srgb, var(--color-foreground) 30%, transparent);
+      }
+    {%- when 'thick' -%}
+      main > .shopify-section + .shopify-section { border-top: var(--style-border-width) solid var(--color-foreground); }
+    {%- when 'stripes' -%}
+      main > .shopify-section + .shopify-section::before {
+        content: ''; display: block; height: 0.75rem;
+        background: linear-gradient(var(--color-primary) 0 33.34%, var(--color-badge-sale) 0 66.67%, var(--color-headings) 0);
+      }
+  {%- endcase -%}
+
+  {%- comment -%}
+    Texture: sfondo del body, quindi visibile solo dove le section usano lo schema della pagina (le altre, l'header e
+    il footer hanno uno sfondo pieno). Colori dal testo dello schema; la grana è un rumore SVG con trasparenza.
+  {%- endcomment -%}
+  {%- case style_texture -%}
+    {%- when 'grain' -%}
+      body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    {%- when 'grid' -%}
+      body {
+        --texture-line: color-mix(in srgb, var(--color-foreground) 7%, transparent);
+        background-image: linear-gradient(var(--texture-line) 1px, transparent 1px), linear-gradient(90deg, var(--texture-line) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+      }
+    {%- when 'dots' -%}
+      body {
+        background-image: radial-gradient(color-mix(in srgb, var(--color-foreground) 16%, transparent) 1px, transparent 1.5px);
+        background-size: 1.25rem 1.25rem;
+      }
+  {%- endcase -%}
+
+  {%- comment -%} Pulsanti: maiuscolo più piccolo e spaziato; i pulsanti solo icona non hanno testo {%- endcomment -%}
+  {%- if settings.style_button_uppercase -%}
+    .button:not(.button-icon) {
+      font-size: calc(var(--button-font-size, var(--text-body)) * 0.875);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  {%- endif -%}
+
+  {%- comment -%}
+    Freccia: solo sui link (aprono una pagina), non sui pulsanti d'azione, sui piccoli dell'header, su quelli senza
+    fondo e su quelli che hanno già un'icona. Disegno Heroicons arrow-right 20 mini in una maschera, a 20px esatti
+    (griglia dell'icona, vedi CLAUDE.md → Icone). Avanza all'hover solo con un puntatore e senza movimento ridotto.
+  {%- endcomment -%}
+  {%- if settings.style_button_arrow -%}
+    a.button:not(.button-icon, .button-sm, .button-subtle, :has(svg))::after {
+      content: ''; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-inline-end: -0.25rem;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z' clip-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: translate 200ms var(--ease-theme);
+    }
+    a.button:dir(rtl)::after { scale: -1 1; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      a.button:hover::after { translate: 0.25rem 0; }
+      a.button:dir(rtl):hover::after { translate: -0.25rem 0; }
+    }
+  {%- endif -%}
+
+  {%- comment -%} Immagini ad arco: blocco immagine, colonne, card delle collezioni ([data-media-shape]) {%- endcomment -%}
+  {%- if settings.style_image_shape == 'arch' -%}
+    [data-media-shape] { border-radius: 999px 999px 0 0; }
+  {%- endif -%}
+
+  {%- comment -%}
+    Nome del negozio nel footer (sections/footer.liquid): misura del testo dal numero di caratteri (--chars) sulla
+    larghezza del contenitore, senza JS. 0.7 em per carattere tiene dentro anche i font larghi e il maiuscolo.
+  {%- endcomment -%}
+  {%- if settings.style_footer_wordmark -%}
+    .footer-wordmark { container-type: inline-size; overflow: hidden; }
+    .footer-wordmark__text {
+      font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+      font-size: min(calc(100cqi / (var(--chars) * 0.7)), 18rem);
+      line-height: 0.9; letter-spacing: -0.03em; text-align: center; text-transform: var(--heading-case);
+      white-space: nowrap; color: var(--color-headings);
+    }
+  {%- endif -%}
+{%- endcapture -%}
+{%- if style_rules != blank -%}
+  <style>
+    {{- style_rules -}}
+  </style>
+{%- endif -%}

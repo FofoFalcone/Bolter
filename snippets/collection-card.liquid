@@ -30,7 +30,16 @@
   href="{{ collection.url }}"
   class="group flex flex-col gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 >
-  <span class="media-loading relative block overflow-hidden rounded-lg bg-surface {{ ratio_class }}">
+  {%- comment -%}
+    Forma da Impostazioni tema → Stile → Forma delle immagini (snippets/head-styles.liquid): arco solo sulle immagini
+    verticali o quadrate, su un'orizzontale sarebbe un mezzo disco
+  {%- endcomment -%}
+  <span
+    class="media-loading relative block overflow-hidden rounded-lg bg-surface {{ ratio_class }}"
+    {% if settings.style_image_shape == 'arch' and ratio_class != 'aspect-4/3' %}
+      data-media-shape
+    {% endif %}
+  >
     {%- if image != blank -%}
       {{
         image

@@ -52,11 +52,45 @@ export const PRESETS = {
   pop: { opacity: [0, 1], scale: [0.5, 1] },
 };
 
-const DEFAULTS = {
-  duration: 0.6,
-  interval: 0.08,
-  ease: [0.22, 1, 0.36, 1], // ease-out morbido
+/**
+ * Carattere delle animazioni (Impostazioni tema → Stile → Carattere delle animazioni): data-motion su <html>, scritto
+ * da snippets/head-styles.liquid (assente = "subtle"). Cambia durata, ritmo, curva e ampiezza di tutti i preset:
+ * - subtle: ease-out del tema, spostamento breve (Essential);
+ * - snappy: breve e deciso, spostamento più ampio (Graphic);
+ * - gentle: lento, spostamento ridotto e lieve ingrandimento (Soft, Editorial);
+ * - pop: rimbalzo leggero con ingrandimento (Retro). Il superamento della misura finale va bene per card e testi,
+ *   non per pannelli e modali (CLAUDE.md → Movimento con uno scopo), che non passano da qui.
+ * distance moltiplica gli spostamenti dei preset; scale aggiunge un ingrandimento a quelli che non ne hanno.
+ */
+const CHARACTERS = {
+  subtle: { duration: 0.6, interval: 0.08, ease: [0.22, 1, 0.36, 1], distance: 1 },
+  snappy: { duration: 0.35, interval: 0.04, ease: [0.16, 1, 0.3, 1], distance: 1.6 },
+  gentle: { duration: 1.1, interval: 0.14, ease: [0.25, 1, 0.5, 1], distance: 0.6, scale: 0.98 },
+  pop: { duration: 0.55, interval: 0.07, ease: [0.34, 1.56, 0.64, 1], distance: 0.75, scale: 0.9 },
 };
+const CHARACTER = CHARACTERS[document.documentElement.dataset.motion] ?? CHARACTERS.subtle;
+
+const DEFAULTS = {
+  duration: CHARACTER.duration,
+  interval: CHARACTER.interval,
+  ease: CHARACTER.ease,
+};
+
+/** Spostamenti dei preset ('0 24px', '-24px 0') moltiplicati per il carattere. */
+const scaleTranslate = (value) =>
+  value.replace(/-?\d+(?:\.\d+)?px/g, (px) => `${Math.round(parseFloat(px) * CHARACTER.distance)}px`);
+
+const adapted = new Map(); // nome del preset → fotogrammi adattati al carattere (calcolati una volta)
+
+function adaptPreset(name, preset) {
+  if (CHARACTER === CHARACTERS.subtle) return preset;
+  if (adapted.has(name)) return adapted.get(name);
+  const keyframes = { ...preset };
+  if (keyframes.translate) keyframes.translate = keyframes.translate.map(scaleTranslate);
+  if (CHARACTER.scale && !keyframes.scale) keyframes.scale = [CHARACTER.scale, 1];
+  adapted.set(name, keyframes);
+  return keyframes;
+}
 
 const VIEW_OPTIONS = {
   amount: 0.2, // parte quando il 20% dell'elemento è visibile
@@ -77,9 +111,9 @@ function getPreset(name, el) {
   const preset = PRESETS[name];
   if (!preset) {
     console.warn(`[animations] preset "${name}" sconosciuto, uso "fade".`, el);
-    return PRESETS.fade;
+    return adaptPreset('fade', PRESETS.fade);
   }
-  return preset;
+  return adaptPreset(name, preset);
 }
 
 /**

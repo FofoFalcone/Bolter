@@ -1,0 +1,113 @@
+/*
+ * Impostazioni tema → Stile → Titoli delle section (settings.style_section_heading), snippets/section-header.liquid.
+ * Inlinato da snippets/head-styles.liquid solo se lo stile non è quello di base (centrato). Nel layer utilities con
+ * selettori più specifici delle utility che sostituiscono (max-w-3xl, mx-auto, text-center, dimensione del titolo):
+ * vedi frontend/entrypoints/style-header.css per il perché e per l'ordine dei layer ripetuto.
+ *
+ * - editorial: numero progressivo ("01") e filetto sopra, titolo a sinistra e introduzione a destra quando c'è
+ *   spazio (auto-fit: in una colonna stretta vanno uno sotto l'altro senza media query).
+ * - display: titolo molto grande allineato a sinistra, bordo spesso sotto nel colore del testo (neo-brutalista).
+ * - ornament: piccolo ornamento nel colore primario sopra il titolo (filetto con un punto al centro).
+ * - stripes: tre fasce affiancate sotto il titolo, primario + badge saldi + titoli (anni '70).
+ * Gli ornamenti sono pseudo-elementi decorativi: il numero ha un testo alternativo vuoto per i lettori di schermo.
+ */
+@layer theme, base, components, utilities;
+
+body {
+  counter-reset: section-heading;
+}
+
+@layer utilities {
+  .section-heading[data-heading-style='editorial'],
+  .section-heading[data-heading-style='display'] {
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
+  }
+
+  /* Editoriale */
+  .section-heading[data-heading-style='editorial'] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: end;
+    column-gap: calc(var(--spacing) * 8);
+    row-gap: calc(var(--spacing) * 3);
+    padding-top: calc(var(--spacing) * 4);
+    border-top: 1px solid var(--color-foreground);
+    counter-increment: section-heading;
+  }
+
+  .section-heading[data-heading-style='editorial']::before {
+    content: counter(section-heading, decimal-leading-zero);
+    content: counter(section-heading, decimal-leading-zero) / '';
+    grid-column: 1 / -1;
+    font-size: var(--text-body-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+  }
+
+  .section-heading[data-heading-style='editorial'] > .section-heading__intro {
+    max-width: 36rem;
+    justify-self: end;
+  }
+
+  /* Grande con filetto */
+  .section-heading[data-heading-style='display'] {
+    gap: calc(var(--spacing) * 3);
+    padding-bottom: calc(var(--spacing) * 4);
+    border-bottom: var(--style-border-width, 1px) solid var(--color-foreground);
+  }
+
+  .section-heading[data-heading-style='display'] > h2 {
+    font-size: var(--text-title-page);
+    line-height: 1;
+    letter-spacing: var(--tw-tracking, -0.03em);
+  }
+
+  @media (width >= 46.875rem) {
+    .section-heading[data-heading-style='display'] > h2 {
+      font-size: var(--text-title-hero);
+    }
+  }
+
+  .section-heading[data-heading-style='display'] > .section-heading__intro {
+    max-width: 42rem;
+  }
+
+  /* Ornamento: filetto interrotto con un punto al centro */
+  .section-heading[data-heading-style='ornament']::before {
+    content: '';
+    align-self: center;
+    width: calc(var(--spacing) * 14);
+    height: calc(var(--spacing) * 2);
+    background:
+      radial-gradient(circle, var(--color-primary) 0 0.1875rem, transparent 0.21875rem) center / 0.5rem 0.5rem
+        no-repeat,
+      linear-gradient(90deg, var(--color-primary) 0 38%, transparent 38% 62%, var(--color-primary) 62%) center /
+        100% 1px no-repeat;
+  }
+
+  .section-heading[data-heading-style='ornament'].text-start::before {
+    align-self: flex-start;
+  }
+
+  /* Strisce */
+  .section-heading[data-heading-style='stripes'] > h2::after {
+    content: '';
+    display: block;
+    width: calc(var(--spacing) * 20);
+    height: calc(var(--spacing) * 3);
+    margin: calc(var(--spacing) * 4) auto 0;
+    border-radius: 9999px;
+    background: linear-gradient(
+      var(--color-primary) 0 33.34%,
+      var(--color-badge-sale) 0 66.67%,
+      var(--color-headings) 0
+    );
+  }
+
+  .section-heading[data-heading-style='stripes'].text-start > h2::after {
+    margin-inline: 0;
+  }
+}

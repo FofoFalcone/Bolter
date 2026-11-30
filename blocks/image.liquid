@@ -52,6 +52,24 @@
 {%- capture media_class -%}
   media-loading relative block w-full overflow-hidden rounded-lg bg-surface {{ ratio_class }}
 {%- endcapture -%}
+{%- comment -%}
+  Impostazioni tema → Stile → Forma delle immagini (regola in snippets/head-styles.liquid). L'arco solo sulle immagini
+  verticali o quadrate: su un'orizzontale diventerebbe un mezzo disco. Con le proporzioni originali decide l'immagine.
+{%- endcomment -%}
+{%- liquid
+  assign shape_attribute = ''
+  if settings.style_image_shape == 'arch'
+    assign arch_fits = true
+    if ratio_class == 'aspect-4/3'
+      assign arch_fits = false
+    elsif ratio_class == '' and image != blank and image.aspect_ratio > 1.05
+      assign arch_fits = false
+    endif
+    if arch_fits
+      assign shape_attribute = 'data-media-shape'
+    endif
+  endif
+-%}
 {%- capture media -%}
   {%- if image != blank -%}
     {{
@@ -74,12 +92,13 @@
     <a
       href="{{ link }}"
       class="{{ media_class }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      {{ shape_attribute }}
       {{ block.shopify_attributes }}
     >
       {{- media -}}
     </a>
   {%- else -%}
-    <div class="{{ media_class }}" {{ block.shopify_attributes }}>
+    <div class="{{ media_class }}" {{ shape_attribute }} {{ block.shopify_attributes }}>
       {{- media -}}
     </div>
   {%- endif -%}

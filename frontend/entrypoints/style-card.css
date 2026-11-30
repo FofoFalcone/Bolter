@@ -1,0 +1,117 @@
+/*
+ * Impostazioni tema → Stile → Testi delle card prodotto (settings.style_card_info) e Forma dei badge
+ * (settings.style_badge), snippets/product-card.liquid. Inlinato da snippets/head-styles.liquid solo se uno dei due
+ * non è quello di base. Nel layer utilities con selettori più specifici delle utility che sostituiscono: vedi
+ * frontend/entrypoints/style-header.css.
+ *
+ * Testi:
+ * - inline: titolo a sinistra e prezzo a destra (moda, riviste). Nelle card strette (< 16rem, la stessa soglia
+ *   @3xs del markup, misurata su <product-card>) tornano in colonna: affiancati, il titolo resterebbe di poche lettere.
+ * - center: testi centrati (beauty, regalo).
+ * Badge ("In offerta", "Esaurito"; i colori restano quelli dello schema):
+ * - pill: pillola;
+ * - sticker: adesivo inclinato con contorno e ombra piena nel colore del testo (neo-brutalista);
+ * - starburst: bollino a stella inclinato, come i prezzi in vetrina degli anni '70;
+ * - tag: etichetta squadrata in maiuscolo, fondo della card e barretta nel colore del badge (editoriale). Testo nel
+ *   colore della card: il colore del badge può essere chiaro, e come testo non avrebbe contrasto.
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .card-info[data-card-info='inline'] {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    column-gap: calc(var(--spacing) * 4);
+  }
+
+  .card-info[data-card-info='inline'] > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .card-info[data-card-info='inline'] > :last-child {
+    flex: 0 1 auto;
+    max-width: 50%;
+    text-align: end;
+  }
+
+  .card-info[data-card-info='inline'] > :last-child .flex {
+    justify-content: flex-end;
+  }
+
+  @container (width < 16rem) {
+    .card-info[data-card-info='inline'] {
+      flex-direction: column;
+    }
+
+    .card-info[data-card-info='inline'] > :last-child {
+      max-width: none;
+      text-align: start;
+    }
+
+    .card-info[data-card-info='inline'] > :last-child .flex {
+      justify-content: flex-start;
+    }
+  }
+
+  .card-info[data-card-info='center'] {
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-info[data-card-info='center'] .flex {
+    justify-content: center;
+  }
+
+  /* Badge */
+  .card-badge[data-badge='pill'] {
+    border-radius: 9999px;
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+
+  .card-badge[data-badge='sticker'] {
+    top: calc(var(--spacing) * 3);
+    left: calc(var(--spacing) * 3);
+    border: var(--style-border-width, 1px) solid currentColor;
+    border-radius: 0;
+    box-shadow: 2px 2px 0 0 currentColor;
+    rotate: -4deg;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .card-badge[data-badge='starburst'] {
+    display: grid;
+    place-items: center;
+    width: calc(var(--spacing) * 19);
+    aspect-ratio: 1;
+    padding: calc(var(--spacing) * 2);
+    border-radius: 0;
+    clip-path: polygon(
+      50% 0%, 59.6% 8.1%, 71.7% 5%, 76.8% 16.4%, 89.1% 18.8%, 88.7% 31.3%, 98.7% 38.9%, 93% 50%, 98.7% 61.1%,
+      88.7% 68.7%, 89.1% 81.2%, 76.8% 83.6%, 71.7% 95%, 59.6% 91.9%, 50% 100%, 40.4% 91.9%, 28.3% 95%, 23.2% 83.6%,
+      10.9% 81.2%, 11.3% 68.7%, 1.3% 61.1%, 7% 50%, 1.3% 38.9%, 11.3% 31.3%, 10.9% 18.8%, 23.2% 16.4%, 28.3% 5%,
+      40.4% 8.1%
+    );
+    rotate: -12deg;
+    font-size: 0.75rem;
+    line-height: 1.05;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .card-badge[data-badge='tag'] {
+    border-radius: 0;
+    border-inline-start: 3px solid var(--card-badge-accent, var(--color-badge-sale));
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .card-badge[data-badge='tag'][data-badge-tone='neutral'] {
+    --card-badge-accent: var(--color-border-strong);
+  }
+}

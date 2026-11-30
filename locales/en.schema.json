@@ -3616,6 +3616,100 @@
             "hard": "Hard",
             "glow": "Glow"
           }
+        },
+        "header_1": {
+          "content": "Structure"
+        },
+        "style_header_layout": {
+          "label": "Header layout",
+          "info": "From 990px. Floating: detached from the edges, with corners and shadow, on phones too.",
+          "options": {
+            "classic": "Logo on the left",
+            "centered": "Centered logo, menu below",
+            "floating": "Floating"
+          }
+        },
+        "style_section_heading": {
+          "label": "Section headings",
+          "info": "Heading and intro of sections with grids, carousels and repeated content.",
+          "options": {
+            "classic": "Centered",
+            "editorial": "Numbered editorial",
+            "display": "Large with rule",
+            "ornament": "With ornament",
+            "stripes": "With stripes"
+          }
+        },
+        "style_section_divider": {
+          "label": "Divider between sections",
+          "info": "Between the sections of the page content, not in the header and footer.",
+          "options": {
+            "none": "None",
+            "line": "Thin rule",
+            "thick": "Thick border",
+            "stripes": "Stripes"
+          }
+        },
+        "style_texture": {
+          "label": "Background texture",
+          "info": "Visible in sections that use the page color scheme.",
+          "options": {
+            "none": "None",
+            "grain": "Grain",
+            "grid": "Grid",
+            "dots": "Dots"
+          }
+        },
+        "header_2": {
+          "content": "Details"
+        },
+        "style_card_info": {
+          "label": "Product card text",
+          "options": {
+            "stack": "Stacked",
+            "inline": "Title and price side by side",
+            "center": "Centered"
+          }
+        },
+        "style_badge": {
+          "label": "Badge shape",
+          "info": "\"Sale\" and \"Sold out\" badges of product cards.",
+          "options": {
+            "rounded": "Rectangle",
+            "pill": "Pill",
+            "sticker": "Sticker",
+            "starburst": "Starburst",
+            "tag": "Tag"
+          }
+        },
+        "style_image_shape": {
+          "label": "Image shape",
+          "info": "Image block, columns and collection cards.",
+          "options": {
+            "default": "Same as corners",
+            "arch": "Arch"
+          }
+        },
+        "style_button_uppercase": {
+          "label": "Uppercase buttons"
+        },
+        "style_button_arrow": {
+          "label": "Arrow in buttons that open a page",
+          "info": "Moves forward on hover."
+        },
+        "style_motion": {
+          "label": "Animation character",
+          "info": "How content appears while scrolling. With reduced motion on the device there are no animations.",
+          "options": {
+            "subtle": "Subtle",
+            "snappy": "Snappy",
+            "gentle": "Slow and soft",
+            "pop": "Lively"
+          }
+        },
+        "style_footer_wordmark": {
+          "label": "Large store name in the footer",
+          "info": "Last row of the footer, full width."
         }
       }
     }
