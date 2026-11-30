@@ -1,0 +1,54 @@
+// frontend/scripts/touch-fling.js
+/**
+* Trascinamenti col tocco gestiti in JS su un'area con touch-action (galleria, ticker, prima/dopo): niente inerzia
+* nativa fantasma alla fine dello swipe.
+*
+* Chrome su Android: uno swipe veloce fa partire l'inerzia dello scroll nativo (fling) anche nella direzione che
+* touch-action blocca, dove non scorre nulla. Per il browser quell'inerzia resta in corso, e il tocco successivo
+* serve solo a fermarla: pointerdown e pointerup arrivano, il click no. Nella galleria la prima card toccata dopo uno
+* swipe non apriva l'anteprima (segnalato dall'utente, riprodotto il 2026-11-11 in Chrome mobile con tocchi via
+* DevTools Protocol: clic perso fino a ~250 ms dopo uno swipe di 240px in 180ms, più a lungo con swipe più veloci;
+* succede con pan-y e con none).
+* Annullare i touchmove del trascinamento evita il fling. Solo quelli nella direzione che il browser non scorre
+* comunque: il trascinamento JS parte da pochi pixel, prima che il browser decida, e annullare anche l'inizio di uno
+* scroll verticale bloccherebbe la pagina (provato). Solo durante un trascinamento: un touchmove annullato entro la
+* soglia del tap cancellerebbe il tap stesso.
+*
+* Il listener di touchmove non è passivo, quindi il primo touchmove partito sull'area aspetta il main thread prima
+* che la pagina scorra: è limitato all'area trascinabile, come già il lavoro dei suoi gestori di pointermove.
+*
+* @param {HTMLElement} element  area con touch-action (pan-x, pan-y o none) che riceve il trascinamento
+* @param {() => boolean} isDragging  true mentre il componente sta trascinando (soglia superata)
+* @param {AbortSignal} signal
+*/
+function preventTouchFling(element, isDragging, signal) {
+	let start = null;
+	let blocked = null;
+	element.addEventListener("touchstart", (event) => {
+		const touch = event.touches.length === 1 ? event.touches[0] : null;
+		start = touch && {
+			x: touch.clientX,
+			y: touch.clientY
+		};
+		const action = getComputedStyle(element).touchAction;
+		if (action.includes("none")) blocked = "both";
+		else if (action.includes("pan-y") && !action.includes("pan-x")) blocked = "x";
+		else if (action.includes("pan-x") && !action.includes("pan-y")) blocked = "y";
+		else blocked = null;
+	}, {
+		passive: true,
+		signal
+	});
+	element.addEventListener("touchmove", (event) => {
+		if (!start || !blocked || !event.cancelable || event.touches.length !== 1 || !isDragging()) return;
+		const dx = Math.abs(event.touches[0].clientX - start.x);
+		const dy = Math.abs(event.touches[0].clientY - start.y);
+		if (blocked === "both" || (blocked === "x" ? dx > dy : dy > dx)) event.preventDefault();
+	}, {
+		passive: false,
+		signal
+	});
+}
+export { preventTouchFling as t };
+
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoidG91Y2gtZmxpbmcuRE5WVS1yNzAuanMiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiLi4vZnJvbnRlbmQvc2NyaXB0cy90b3VjaC1mbGluZy5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIFRyYXNjaW5hbWVudGkgY29sIHRvY2NvIGdlc3RpdGkgaW4gSlMgc3UgdW4nYXJlYSBjb24gdG91Y2gtYWN0aW9uIChnYWxsZXJpYSwgdGlja2VyLCBwcmltYS9kb3BvKTogbmllbnRlIGluZXJ6aWFcbiAqIG5hdGl2YSBmYW50YXNtYSBhbGxhIGZpbmUgZGVsbG8gc3dpcGUuXG4gKlxuICogQ2hyb21lIHN1IEFuZHJvaWQ6IHVubyBzd2lwZSB2ZWxvY2UgZmEgcGFydGlyZSBsJ2luZXJ6aWEgZGVsbG8gc2Nyb2xsIG5hdGl2byAoZmxpbmcpIGFuY2hlIG5lbGxhIGRpcmV6aW9uZSBjaGVcbiAqIHRvdWNoLWFjdGlvbiBibG9jY2EsIGRvdmUgbm9uIHNjb3JyZSBudWxsYS4gUGVyIGlsIGJyb3dzZXIgcXVlbGwnaW5lcnppYSByZXN0YSBpbiBjb3JzbywgZSBpbCB0b2NjbyBzdWNjZXNzaXZvXG4gKiBzZXJ2ZSBzb2xvIGEgZmVybWFybGE6IHBvaW50ZXJkb3duIGUgcG9pbnRlcnVwIGFycml2YW5vLCBpbCBjbGljayBuby4gTmVsbGEgZ2FsbGVyaWEgbGEgcHJpbWEgY2FyZCB0b2NjYXRhIGRvcG8gdW5vXG4gKiBzd2lwZSBub24gYXByaXZhIGwnYW50ZXByaW1hIChzZWduYWxhdG8gZGFsbCd1dGVudGUsIHJpcHJvZG90dG8gaWwgMjAyNi0xMS0xMSBpbiBDaHJvbWUgbW9iaWxlIGNvbiB0b2NjaGkgdmlhXG4gKiBEZXZUb29scyBQcm90b2NvbDogY2xpYyBwZXJzbyBmaW5vIGEgfjI1MCBtcyBkb3BvIHVubyBzd2lwZSBkaSAyNDBweCBpbiAxODBtcywgcGnDuSBhIGx1bmdvIGNvbiBzd2lwZSBwacO5IHZlbG9jaTtcbiAqIHN1Y2NlZGUgY29uIHBhbi15IGUgY29uIG5vbmUpLlxuICogQW5udWxsYXJlIGkgdG91Y2htb3ZlIGRlbCB0cmFzY2luYW1lbnRvIGV2aXRhIGlsIGZsaW5nLiBTb2xvIHF1ZWxsaSBuZWxsYSBkaXJlemlvbmUgY2hlIGlsIGJyb3dzZXIgbm9uIHNjb3JyZVxuICogY29tdW5xdWU6IGlsIHRyYXNjaW5hbWVudG8gSlMgcGFydGUgZGEgcG9jaGkgcGl4ZWwsIHByaW1hIGNoZSBpbCBicm93c2VyIGRlY2lkYSwgZSBhbm51bGxhcmUgYW5jaGUgbCdpbml6aW8gZGkgdW5vXG4gKiBzY3JvbGwgdmVydGljYWxlIGJsb2NjaGVyZWJiZSBsYSBwYWdpbmEgKHByb3ZhdG8pLiBTb2xvIGR1cmFudGUgdW4gdHJhc2NpbmFtZW50bzogdW4gdG91Y2htb3ZlIGFubnVsbGF0byBlbnRybyBsYVxuICogc29nbGlhIGRlbCB0YXAgY2FuY2VsbGVyZWJiZSBpbCB0YXAgc3Rlc3NvLlxuICpcbiAqIElsIGxpc3RlbmVyIGRpIHRvdWNobW92ZSBub24gw6ggcGFzc2l2bywgcXVpbmRpIGlsIHByaW1vIHRvdWNobW92ZSBwYXJ0aXRvIHN1bGwnYXJlYSBhc3BldHRhIGlsIG1haW4gdGhyZWFkIHByaW1hXG4gKiBjaGUgbGEgcGFnaW5hIHNjb3JyYTogw6ggbGltaXRhdG8gYWxsJ2FyZWEgdHJhc2NpbmFiaWxlLCBjb21lIGdpw6AgaWwgbGF2b3JvIGRlaSBzdW9pIGdlc3RvcmkgZGkgcG9pbnRlcm1vdmUuXG4gKlxuICogQHBhcmFtIHtIVE1MRWxlbWVudH0gZWxlbWVudCAgYXJlYSBjb24gdG91Y2gtYWN0aW9uIChwYW4teCwgcGFuLXkgbyBub25lKSBjaGUgcmljZXZlIGlsIHRyYXNjaW5hbWVudG9cbiAqIEBwYXJhbSB7KCkgPT4gYm9vbGVhbn0gaXNEcmFnZ2luZyAgdHJ1ZSBtZW50cmUgaWwgY29tcG9uZW50ZSBzdGEgdHJhc2NpbmFuZG8gKHNvZ2xpYSBzdXBlcmF0YSlcbiAqIEBwYXJhbSB7QWJvcnRTaWduYWx9IHNpZ25hbFxuICovXG5leHBvcnQgZnVuY3Rpb24gcHJldmVudFRvdWNoRmxpbmcoZWxlbWVudCwgaXNEcmFnZ2luZywgc2lnbmFsKSB7XG4gIGxldCBzdGFydCA9IG51bGw7XG4gIGxldCBibG9ja2VkID0gbnVsbDsgLy8gYXNzZSBjaGUgaWwgYnJvd3NlciBub24gc2NvcnJlOiAneCcsICd5JyBvICdib3RoJ1xuXG4gIGVsZW1lbnQuYWRkRXZlbnRMaXN0ZW5lcihcbiAgICAndG91Y2hzdGFydCcsXG4gICAgKGV2ZW50KSA9PiB7XG4gICAgICBjb25zdCB0b3VjaCA9IGV2ZW50LnRvdWNoZXMubGVuZ3RoID09PSAxID8gZXZlbnQudG91Y2hlc1swXSA6IG51bGw7XG4gICAgICBzdGFydCA9IHRvdWNoICYmIHsgeDogdG91Y2guY2xpZW50WCwgeTogdG91Y2guY2xpZW50WSB9O1xuICAgICAgY29uc3QgYWN0aW9uID0gZ2V0Q29tcHV0ZWRTdHlsZShlbGVtZW50KS50b3VjaEFjdGlvbjtcbiAgICAgIGlmIChhY3Rpb24uaW5jbHVkZXMoJ25vbmUnKSkgYmxvY2tlZCA9ICdib3RoJztcbiAgICAgIGVsc2UgaWYgKGFjdGlvbi5pbmNsdWRlcygncGFuLXknKSAmJiAhYWN0aW9uLmluY2x1ZGVzKCdwYW4teCcpKSBibG9ja2VkID0gJ3gnO1xuICAgICAgZWxzZSBpZiAoYWN0aW9uLmluY2x1ZGVzKCdwYW4teCcpICYmICFhY3Rpb24uaW5jbHVkZXMoJ3Bhbi15JykpIGJsb2NrZWQgPSAneSc7XG4gICAgICBlbHNlIGJsb2NrZWQgPSBudWxsO1xuICAgIH0sXG4gICAgeyBwYXNzaXZlOiB0cnVlLCBzaWduYWwgfSxcbiAgKTtcblxuICBlbGVtZW50LmFkZEV2ZW50TGlzdGVuZXIoXG4gICAgJ3RvdWNobW92ZScsXG4gICAgKGV2ZW50KSA9PiB7XG4gICAgICBpZiAoIXN0YXJ0IHx8ICFibG9ja2VkIHx8ICFldmVudC5jYW5jZWxhYmxlIHx8IGV2ZW50LnRvdWNoZXMubGVuZ3RoICE9PSAxIHx8ICFpc0RyYWdnaW5nKCkpIHJldHVybjtcbiAgICAgIGNvbnN0IGR4ID0gTWF0aC5hYnMoZXZlbnQudG91Y2hlc1swXS5jbGllbnRYIC0gc3RhcnQueCk7XG4gICAgICBjb25zdCBkeSA9IE1hdGguYWJzKGV2ZW50LnRvdWNoZXNbMF0uY2xpZW50WSAtIHN0YXJ0LnkpO1xuICAgICAgaWYgKGJsb2NrZWQgPT09ICdib3RoJyB8fCAoYmxvY2tlZCA9PT0gJ3gnID8gZHggPiBkeSA6IGR5ID4gZHgpKSBldmVudC5wcmV2ZW50RGVmYXVsdCgpO1xuICAgIH0sXG4gICAgeyBwYXNzaXZlOiBmYWxzZSwgc2lnbmFsIH0sXG4gICk7XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBc0JBLFNBQWdCLGtCQUFrQixTQUFTLFlBQVksUUFBUTtDQUM3RCxJQUFJLFFBQVE7Q0FDWixJQUFJLFVBQVU7Q0FFZCxRQUFRLGlCQUNOLGVBQ0MsVUFBVTtFQUNULE1BQU0sUUFBUSxNQUFNLFFBQVEsV0FBVyxJQUFJLE1BQU0sUUFBUSxLQUFLO0VBQzlELFFBQVEsU0FBUztHQUFFLEdBQUcsTUFBTTtHQUFTLEdBQUcsTUFBTTtFQUFRO0VBQ3RELE1BQU0sU0FBUyxpQkFBaUIsT0FBTyxDQUFDLENBQUM7RUFDekMsSUFBSSxPQUFPLFNBQVMsTUFBTSxHQUFHLFVBQVU7T0FDbEMsSUFBSSxPQUFPLFNBQVMsT0FBTyxLQUFLLENBQUMsT0FBTyxTQUFTLE9BQU8sR0FBRyxVQUFVO09BQ3JFLElBQUksT0FBTyxTQUFTLE9BQU8sS0FBSyxDQUFDLE9BQU8sU0FBUyxPQUFPLEdBQUcsVUFBVTtPQUNyRSxVQUFVO0NBQ2pCLEdBQ0E7RUFBRSxTQUFTO0VBQU07Q0FBTyxDQUMxQjtDQUVBLFFBQVEsaUJBQ04sY0FDQyxVQUFVO0VBQ1QsSUFBSSxDQUFDLFNBQVMsQ0FBQyxXQUFXLENBQUMsTUFBTSxjQUFjLE1BQU0sUUFBUSxXQUFXLEtBQUssQ0FBQyxXQUFXLEdBQUc7RUFDNUYsTUFBTSxLQUFLLEtBQUssSUFBSSxNQUFNLFFBQVEsRUFBRSxDQUFDLFVBQVUsTUFBTSxDQUFDO0VBQ3RELE1BQU0sS0FBSyxLQUFLLElBQUksTUFBTSxRQUFRLEVBQUUsQ0FBQyxVQUFVLE1BQU0sQ0FBQztFQUN0RCxJQUFJLFlBQVksV0FBVyxZQUFZLE1BQU0sS0FBSyxLQUFLLEtBQUssS0FBSyxNQUFNLGVBQWU7Q0FDeEYsR0FDQTtFQUFFLFNBQVM7RUFBTztDQUFPLENBQzNCO0FBQ0YifQ==
