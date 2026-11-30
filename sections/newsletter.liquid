@@ -1,7 +1,6 @@
 {%- comment -%}
-  Iscrizione alla newsletter: titolo, testo e form 'customer' nativo (snippets/newsletter-form.liquid, condiviso con
-  il blocco "Newsletter" del footer). Funziona senza JS; stato di invio con <contact-form>
-  (frontend/entrypoints/contact-form.js). Per provare la conferma senza iscriversi: ?customer_posted=true.
+  Newsletter: form condiviso con il footer (snippets/newsletter-form.liquid), stato di invio con <contact-form>.
+  Per provare la conferma senza iscriversi: ?customer_posted=true.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid

@@ -1,13 +1,7 @@
 {%- comment -%}
-  Importo per i campi prezzo dei filtri (filter.v.price.gte / lte): numero con il punto come separatore decimale,
-  nella valuta del negozio, come lo vuole il parametro dell'URL (es. 1234.5).
-
-  I valori di Shopify (filter.min_value.value, filter.range_max) sono in centesimi: si passa da money_without_currency,
-  che rispetta le cifre decimali della valuta (anche quelle senza decimali, es. JPY), e si normalizzano i separatori
-  del formato del negozio ("1.234,56", "1,234.56", "1 234,56", "1'234.56" → 1234.56).
-
-  Parametri:
-  - amount: importo in centesimi. Vuoto → nessun output.
+  Importo per filter.v.price.gte / lte col punto decimale (es. 1234.5). Da money_without_currency, che rispetta
+  i decimali della valuta (anche JPY), poi separatori normalizzati ("1.234,56", "1'234.56" → 1234.56).
+  Parametri: amount (centesimi; vuoto = nessun output).
 
   Uso: {%- capture value -%}{% render 'facets-price-value', amount: filter.min_value.value %}{%- endcapture -%}
 {%- endcomment -%}

@@ -1,12 +1,6 @@
 {%- comment -%}
-  Pagina di ricerca (templates/search.json): campo di ricerca, filtri Search & Discovery, ordinamento, risultati
-  (prodotti con product-card, articoli e pagine con search-result-card) e paginazione. Stessi snippet e stesso
-  componente della collezione:
-  - senza JS tutto funziona con form GET e link; la ricerca si invia sempre con una navigazione normale;
-  - con JS (frontend/entrypoints/collection.js, <product-facets data-results-type="search">) filtri e ordinamento
-    aggiornano i risultati senza ricaricare (Section Rendering API) ed emettono shopify:search:update, che parte
-    anche all'arrivo con una ricerca appena inviata (dalla pagina o dall'header);
-  - shopify:product:view sulle card prodotto con contesto "search".
+  Pagina di ricerca: stessi snippet facets-* e stesso <product-facets> della collezione
+  (frontend/entrypoints/collection.js, data-results-type="search"). Una nuova ricerca è sempre una navigazione.
   Limiti di Shopify: al massimo 1.000 risultati (filtri e conteggi calcolati su questi), 50 per pagina.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
@@ -35,7 +29,7 @@
     assign toolbar = true
   endif
 
-  # Parametri di base della ricerca: restano in ogni URL di filtri e ordinamento
+  # Restano in ogni URL di filtri e ordinamento
   assign encoded_terms = terms | url_encode
   assign base_params = 'q=' | append: encoded_terms | append: '&options%5Bprefix%5D=last'
   assign sort_by = search.sort_by | default: search.default_sort_by
@@ -67,7 +61,7 @@
     if sidebar
       echo ' - 18rem'
     endif
-    # Sotto i 750px: margini della pagina (2 × 1,5rem) e spazio tra le colonne (1rem), come in main-collection
+    # Sotto i 750px: margini (2 × 1,5rem) + spazio tra le colonne (1rem)
     if columns_mobile == 1
       echo ') / ' | append: columns_lg | append: '), (min-width: 750px) calc((100vw - 4rem) / ' | append: columns_md | append: '), calc(100vw - 3rem)'
     else
@@ -102,8 +96,7 @@
     </h1>
 
     {%- comment -%}
-      Nuova ricerca: navigazione normale (titolo, URL e risultati nuovi); all'arrivo <product-facets> emette
-      shopify:search:update. Il form è dentro l'header, fuori dalle parti aggiornate dai filtri.
+      Nuova ricerca = navigazione normale; all'arrivo <product-facets> emette shopify:search:update.
     {%- endcomment -%}
     <form action="{{ routes.search_url }}" method="get" role="search" class="flex max-w-2xl gap-3" data-search-form>
       <input type="hidden" name="options[prefix]" value="last">
@@ -208,7 +201,7 @@
                     {%- liquid
                       assign loading = 'lazy'
                       assign fetchpriority = 'auto'
-                      # Come in main-collection: card prodotto dopo la prima riga inserite a uno schermo dalla vista
+                      # Dopo la prima riga: deferred-media, come in main-collection
                       assign defer_media = true
                       if above_fold and paginate.current_page == 1 and forloop.index <= columns_lg
                         assign loading = 'eager'

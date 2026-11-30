@@ -1,19 +1,9 @@
 {%- comment -%}
-  Form di aggiunta al carrello (pagina prodotto, anteprima rapida). Senza JS: <select name="id"> nativo
-  e invio verso /cart/add. Con JS il select è nascosto (resta il campo inviato) e <product-page>
-  (frontend/scripts/product-page.js) aggiunge al carrello senza ricaricare.
-
-  Parametri:
-  - product: prodotto (obbligatorio)
-  - variant: variante selezionata (obbligatorio, anche vuota se la combinazione non esiste)
-  - section_id: id della section (obbligatorio)
-  - form_id: id del form, usato anche dallo snippet product-quantity (obbligatorio)
-  - show_dynamic_checkout: true per i pulsanti di pagamento rapido
-  - attributes: attributi extra sul contenitore (es. block.shopify_attributes)
-  - sticky_actions: true per tenere il pulsante del carrello (e il suo messaggio d'errore) sempre in vista mentre si
-    scorre il contenitore (anteprima rapida). Il contenitore deve essere un flex a colonna che scorre o sta dentro
-    un'area che scorre. Il form è display: contents: un elemento sticky non esce dal suo genitore, e dentro il form
-    resterebbe sotto la piega insieme a lui. Il pagamento rapido resta fuori dalla barra, che sarebbe troppo alta.
+  Form di aggiunta al carrello (pagina prodotto, anteprima rapida); senza JS <select name="id"> e /cart/add,
+  con JS frontend/scripts/product-page.js.
+  Parametri: product, variant (anche vuota), section_id, form_id (letto anche da product-quantity),
+  show_dynamic_checkout, attributes, sticky_actions (pulsante sempre in vista: form display: contents, perché
+  uno sticky non esce dal suo genitore; il contenitore deve essere un flex a colonna che scorre).
 
   Uso: {% render 'product-buy-buttons', product: product, variant: current_variant, section_id: section.id, form_id: product_form_id %}
 {%- endcomment -%}
@@ -28,7 +18,7 @@
     {%- if product.has_only_default_variant -%}
       <input type="hidden" name="id" value="{{ variant.id }}">
     {%- else -%}
-      {%- comment -%} Senza JS: scelta della variante nativa. Con JS è nascosto ma resta il campo inviato. {%- endcomment -%}
+      {%- comment -%} Con JS è nascosto ma resta il campo inviato {%- endcomment -%}
       <div class="flex flex-col gap-2 js:hidden">
         <label for="Variant-{{ section_id }}" class="text-body-sm font-semibold text-foreground">
           {{- 'products.product.variant' | t -}}
@@ -62,9 +52,7 @@
     {%- endif -%}
 
     {%- comment -%}
-      Limite di quantità (snippet variant-quantity-limit): se non si può aggiungere nemmeno il minimo il pulsante si spegne.
-      Il pagamento rapido resta: acquista la variante da sola, senza passare dal carrello.
-      Ai cambi di carrello stato ed etichetta si aggiornano sullo stesso pulsante (refreshCartLimit in product-page.js).
+      Il pagamento rapido resta anche col carrello al limite: acquista la variante da sola.
     {%- endcomment -%}
     {%- capture quantity_limit -%}{% render 'variant-quantity-limit', variant: variant %}{%- endcapture -%}
     {%- liquid
@@ -88,10 +76,8 @@
       endif
     -%}
     {%- comment -%}
-      Barra sticky: margini negativi pari al padding dell'anteprima rapida, così lo sfondo arriva ai bordi; la sfumatura
-      segnala che sotto c'è altro. Si ferma al bordo dell'area che scorre, che quindi non deve avere padding in basso
-      (sections/quick-view.liquid): lo spazio sotto il pulsante è il padding della barra (--buy-bar-pb, sul form), con
-      la zona sicura dell'iPhone.
+      Margini negativi = padding dell'anteprima rapida. L'area che scorre non deve avere padding in basso: lo spazio
+      è --buy-bar-pb, con la zona sicura dell'iPhone.
     {%- endcomment -%}
     <div class="flex flex-col gap-3{% if sticky_actions %} sticky bottom-0 z-10 -mx-6 -mt-3 bg-background px-6 pt-3 pb-(--buy-bar-pb) before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-3 before:bg-linear-to-t before:from-background before:to-transparent md:-mx-10 md:px-10 md:pt-4{% endif %}">
       <p
@@ -121,17 +107,12 @@
     </div>
 
     {%- comment -%}
-      Pagamento rapido solo per una variante acquistabile: con "Esaurito" un "Acquista ora" attivo sarebbe un
-      invito contraddittorio. La parte buy-buttons si aggiorna al cambio variante, quindi ricompare da sola.
-      Niente pagamento rapido sui buoni regalo: la convalida dei dati del destinatario funziona solo con "Aggiungi al carrello".
+      Niente pagamento rapido sui buoni regalo: la convalida del destinatario funziona solo con "Aggiungi al carrello".
     {%- endcomment -%}
     {%- if show_dynamic_checkout and variant.available and product.gift_card? == false -%}
       {%- if sticky_actions -%}
         {%- comment -%}
-          Con la barra sticky il padding sotto il pulsante serve solo quando è incollata al bordo: qui si annulla insieme
-          a metà del gap-6 del contenitore, così la distanza tra i due pulsanti è 12px come in pagina prodotto (gap-3).
-          Il pagamento rapido sale sul padding della barra e le sta sopra (z-10 dopo di lei): quando la barra è
-          incollata spunta dal bordo solo negli ultimi pixel di scorrimento, dentro quel padding.
+          Sale sul padding della barra (serve solo quando è incollata), così tra i pulsanti restano 12px come in pagina.
         {%- endcomment -%}
         <div class="relative z-10 -mt-[calc(var(--buy-bar-pb)+--spacing(3))]">
           {{ form | payment_button }}

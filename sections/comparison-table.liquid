@@ -1,13 +1,6 @@
 {%- comment -%}
-  Tabella di confronto: righe di caratteristiche (blocchi) confrontate su 2-4 colonne (es. "Noi" e "Gli altri", o
-  tre modelli). Solo Liquid, nessun JS.
-
-  - <table> semantico: <caption> nascosta, <th scope="col"> per le colonne, <th scope="row"> per le caratteristiche.
-  - Valori: "sì"/"si"/"yes"/"✓" diventano una spunta, "no"/"✗" una croce (con il testo per i lettori di schermo),
-    tutto il resto si mostra com'è.
-  - Colonna in evidenza (setting highlight): fondo colorato dall'intestazione all'ultima riga.
-  - Sotto i 750px, se non ci sta, la tabella scorre in orizzontale con la prima colonna ferma (data-scroll-region:
-    focusabile solo quando scorre, frontend/scripts/scroll-regions.js), dentro i margini della pagina.
+  Tabella di confronto, solo Liquid. Valori "sì"/"si"/"yes"/"✓" → spunta, "no"/"✗" → croce (con testo per i
+  lettori di schermo), il resto com'è.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -83,12 +76,12 @@
                 -%}
                 <td class="{{ cell_class }}">
                   {%- if yes_values contains normalized -%}
-                    <span class="inline-grid size-7 place-items-center rounded-full bg-primary text-primary-foreground">
+                    <span class="inline-grid size-7 place-items-center rounded-round bg-primary text-primary-foreground">
                       {% render 'icon', name: 'check', size: 16 %}
                     </span>
                     <span class="sr-only">{{ 'sections.comparison_table.yes' | t }}</span>
                   {%- elsif no_values contains normalized -%}
-                    <span class="inline-grid size-7 place-items-center rounded-full text-foreground/60">
+                    <span class="inline-grid size-7 place-items-center rounded-round text-foreground/60">
                       {% render 'icon', name: 'x-mark', size: 20 %}
                     </span>
                     <span class="sr-only">{{ 'sections.comparison_table.no' | t }}</span>

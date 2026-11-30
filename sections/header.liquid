@@ -1,20 +1,8 @@
 {%- comment -%}
-  Header del negozio (section group "header-group").
-  Riferimento: Simple Design System (Figma) → Sections / Header e componenti Navigation Pill + Header Auth.
-  Icone: Heroicons.
-
-  - Desktop (da 990px): logo, menu centrale con evidenziazione che scorre tra le voci, ricerca, account, carrello.
-    Le voci con sottomenu aprono un pannello (snippet header-panel): mega menu a tutta larghezza se il menu
-    ha 3 livelli o se la voce ha un blocco "Mega menu", altrimenti una tendina compatta.
-  - Mobile e tablet: cassetto con le voci di primo livello; il secondo livello è lo stesso pannello, che entra da destra.
-  - Pannelli = popover nativi: funzionano senza JS. frontend/scripts/header.js (in theme.js) aggiunge apertura
-    al passaggio del mouse, posizione dei pannelli, evidenziazione, blocco dello scroll e header "a scomparsa".
-  - Contenuti del mega menu: theme blocks blocks/_header-mega-menu.liquid (+ card _header-menu-card),
-    collegati alla voce del menu per titolo.
-  - Stato sticky: classe .section-header sul wrapper della section (vedi frontend/styles/header.css).
-  - Header trasparente (data-transparent): solo sopra una prima section che lo consente ([data-header-overlay]
-    della hero), in CSS con le varianti overlay: / overlay-light: (frontend/entrypoints/theme.css). header.js
-    aggiunge data-solid oltre la hero, con un menu aperto o con il focus da tastiera nell'header.
+  Header (gruppo header). Pannelli dei sottomenu = popover nativi dello snippet header-panel, funzionano senza JS;
+  frontend/scripts/header.js (in theme.js) aggiunge hover, posizione, evidenziazione e header a scomparsa.
+  Mega menu: theme blocks blocks/_header-mega-menu.liquid collegati alla voce per titolo.
+  Header trasparente: CSS con overlay: / overlay-light: (theme.css), stili in frontend/styles/header.css.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -29,7 +17,6 @@
     assign account_enabled = true
   endif
 
-  # Selettori di paese/valuta e lingua: solo se attivi e con più di un'opzione (Markets)
   assign show_country = false
   if section.settings.show_country and localization.available_countries.size > 1
     assign show_country = true
@@ -41,21 +28,17 @@
 -%}
 
 {%- comment -%}
-  Pannelli dei blocchi "Mega menu": catturati qui per sapere quali voci ne hanno uno, cercando l'id del pannello
-  nell'HTML. section.blocks non serve: per i theme blocks dà type "@theme" e nessun setting (misurato il 2026-11-06).
+  Catturati per sapere quali voci hanno un mega menu (si cerca l'id del pannello): section.blocks per i theme
+  blocks dà type "@theme" e nessun setting.
 {%- endcomment -%}
 {%- capture mega_panels -%}
   {% content_for 'blocks' %}
 {%- endcapture -%}
 
 {%- comment -%}
-  Header fisso: elementi raggiunti con Tab o con un'ancora si fermano sotto l'header invece che dietro (WCAG 2.4.11,
-  focus non nascosto). Stampato qui solo se l'header è fisso, invece di html:has(site-header[data-sticky]) nel CSS
-  globale, che a ogni nodo aggiunto faceva ricalcolare gli stili di tutta la pagina (frontend/styles/header.css).
-  scroll-margin sull'elemento raggiunto, MAI scroll-padding su <html>: le scroll timeline native (hero, parallax,
-  scroll gallery, frase rivelata) misurano l'area visibile meno lo scroll-padding, e a pagina ferma partirebbero già
-  avanzate. <style> semplice, non il tag style di Liquid: style[data-shopify] segnala le section con un proprio schema
-  di colori.
+  Header fisso: focus e ancore si fermano sotto l'header (WCAG 2.4.11). Stampato qui e non con html:has() nel CSS
+  (ricalcolo degli stili di tutta la pagina). Mai scroll-padding su <html>: falsa le scroll timeline native.
+  <style> semplice: style[data-shopify] segnala le section con un proprio schema di colori.
 {%- endcomment -%}
 {%- if section.settings.sticky_header != 'none' -%}
   <style>
@@ -68,9 +51,8 @@
 {%- endcapture -%}
 
 {%- comment -%}
-  data-layout: Impostazioni tema → Stile → Disposizione dell'header. Impostazione globale e non della section, perché
-  la cambiano gli stili del tema (i preset aggiornano solo le impostazioni del tema). Varianti in
-  frontend/entrypoints/style-header-<variante>.css, inlinato da head-styles solo per la variante scelta.
+  data-layout: impostazione del tema e non della section, perché i preset aggiornano solo quelle del tema.
+  Varianti in frontend/entrypoints/style-header-<variante>.css, inlinate da head-styles.
 {%- endcomment -%}
 <site-header
   class="group/header relative block border-b border-border bg-background transition-[background-color,border-color] duration-300 ease-theme overlay:border-transparent overlay:bg-transparent overlay:[--color-foreground:var(--color-black)] motion-reduce:transition-none"
@@ -88,14 +70,11 @@
 >
   <header class="page-width flex h-18 items-center gap-3 md:h-auto md:min-h-20 md:gap-6 md:py-4">
     {%- comment -%}
-      Logo. Sopra una hero con testo chiaro: logo chiaro (se impostato) in dissolvenza incrociata.
-      Sotto i 990px può restringersi (min-w-0 + max-w-full sulle immagini): la larghezza scelta dal merchant è un
-      massimo, le icone hanno la precedenza. Con un logo largo 200px a 398px la riga sbordava di ~55px, il menu finiva
-      fuori dallo schermo e la pagina si allargava (segnalato il 2026-11-10).
+      Logo: sotto i 990px può restringersi (min-w-0 + max-w-full), la larghezza del merchant è un massimo;
+      altrimenti un logo largo spinge le icone fuori dallo schermo e allarga la pagina.
     {%- endcomment -%}
     {%- liquid
-      # Modalità scura automatica: l'header passa allo scuro se usa lo schema della pagina o uno schema chiaro e neutro
-      # (snippets/scheme-goes-dark.liquid); allora il logo chiaro sostituisce quello normale (variante auto-dark:)
+      # Modalità scura: se l'header passa allo scuro il logo chiaro sostituisce quello normale (auto-dark:)
       assign header_goes_dark = false
       if settings.dark_mode == 'auto' and settings.dark_mode_scheme != blank
         assign header_scheme = section.settings.color_scheme
@@ -132,11 +111,8 @@
       endif
       assign light_logo_class = 'absolute inset-0 h-auto w-(--logo-width) max-w-full opacity-0 transition-opacity duration-300 ease-theme overlay-light:opacity-100 motion-reduce:transition-none ' | append: light_logo_dark_class
 
-      # Logo chiaro: <img> solo sulla home con l'header trasparente, dove la hero sotto l'header è il caso tipico e il
-      # logo deve arrivare insieme al resto della prima schermata. Altrove è uno sfondo CSS: il browser lo scarica solo
-      # se la pagina ha davvero una hero chiara (overlay-light-page:) o è in modalità scura (auto-dark:). Come <img>
-      # si scaricava su ogni pagina con priorità alta anche se restava invisibile (Lighthouse mobile, collezione,
-      # 2026-11-11). L'header non può sapere quale section viene dopo: il controllo lo fa il CSS con :has().
+      # Logo chiaro come <img> solo sulla home con header trasparente; altrove sfondo CSS, scaricato solo se serve
+      # davvero (come <img> partiva ovunque con priorità alta anche se invisibile).
       assign light_logo_as_image = false
       if template.name == 'index' and section.settings.transparent_header
         assign light_logo_as_image = true
@@ -239,11 +215,9 @@
       </nav>
     {%- endif -%}
 
-    {%- comment -%} Azioni (SDS Header Auth + Button) {%- endcomment -%}
     {%- comment -%}
-      ms-auto sempre, senza varianti: da 990px il menu (flex-1) occupa lo spazio libero e il margine vale 0 da solo,
-      sotto spinge le icone a destra. Un `md:ms-0` (750px) non allineato al `lg:flex` del menu (990px) le lasciava
-      attaccate al logo tra 750 e 989px (segnalato il 2026-11-10).
+      ms-auto sempre, senza varianti: da 990px vale 0 da solo (il menu è flex-1); un md:ms-0 lasciava le icone
+      attaccate al logo tra 750 e 989px.
     {%- endcomment -%}
     <div data-header-actions class="ms-auto flex items-center gap-2">
       {%- comment -%} Paese/valuta e lingua (da 990px; sotto sono nel cassetto) {%- endcomment -%}
@@ -255,7 +229,7 @@
       {%- endif -%}
 
       {%- if section.settings.show_search -%}
-        {%- comment -%} Apre il pannello di ricerca (snippet header-search); data-search-trigger: header.js precarica il JS {%- endcomment -%}
+        {%- comment -%} data-search-trigger: header.js precarica il JS della ricerca {%- endcomment -%}
         <button
           type="button"
           popovertarget="HeaderSearch"
@@ -269,17 +243,12 @@
       {%- endif -%}
 
       {%- comment -%}
-        Account cliente: componente di Shopify (accesso senza uscire dal negozio, menu dell'account, aggiornato da
-        Shopify), caricato da content_for_header. Variabili di stile in frontend/styles/header.css.
-        data-lenis-prevent: il foglio dell'account scorre da solo. Senza JS resta un link normale.
+        Account: componente di Shopify (stili in frontend/styles/header.css). data-lenis-prevent: il foglio scorre da solo.
       {%- endcomment -%}
       {%- if account_enabled -%}
         {%- comment -%}
-          Cliente non connesso: il componente prepara all'avvio il login con Shop nel suo foglio chiuso (login-form,
-          shop-login, iframe di shop.app con ~30 script e un font da 65 KB: 4 task da ~60 ms, TBT 740 ms nel Lighthouse
-          mobile del 2026-11-12). Resta in un <template> e lo monta frontend/scripts/account-deferred.js all'intenzione
-          (mouse sopra, clic, tocco); fino ad allora si vede il link, identico al pulsante del componente.
-          Da connesso (avatar) e nel theme editor il componente è nella pagina da subito.
+          Da non connesso il componente prepara subito il login con Shop (iframe pesante, blocca il main thread):
+          resta in un <template> montato all'intenzione da frontend/scripts/account-deferred.js; fino ad allora il link.
         {%- endcomment -%}
         {%- liquid
           assign account_deferred = true
@@ -325,10 +294,7 @@
         {%- endif -%}
       {%- endif -%}
 
-      {%- comment -%}
-        data-header-cart: contenuto aggiornato dopo ogni modifica al carrello (frontend/scripts/cart-api.js).
-        Con il carrello a cassetto il link apre un dialog (aria-haspopup); senza JS porta alla pagina carrello.
-      {%- endcomment -%}
+      {%- comment -%} data-header-cart: aggiornato da frontend/scripts/cart-api.js dopo ogni modifica {%- endcomment -%}
       <a
         href="{{ routes.cart_url }}"
         class="button button-primary button-sm overlay-light:button-inverse overlay-light:focus-visible:outline-white"
@@ -342,7 +308,7 @@
         <span class="sr-only">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
         {%- if cart.item_count > 0 -%}
           <span
-            class="min-w-5 rounded-full bg-primary-foreground px-1.5 text-center text-body-sm leading-5 text-primary overlay-light:bg-foreground overlay-light:text-white"
+            class="min-w-5 rounded-round bg-primary-foreground px-1.5 text-center text-body-sm leading-5 text-primary overlay-light:bg-foreground overlay-light:text-white"
             aria-hidden="true"
           >
             {{- cart.item_count -}}
@@ -359,9 +325,8 @@
         </summary>
 
         {%- comment -%}
-          Altezza = dal bordo inferiore dell'header (--header-bottom, misurato da header.js all'apertura) al fondo
-          dello schermo; +1px perché il pannello parte sopra il filetto dell'header. Con 100% (altezza del solo header)
-          la barra annunci sopra lo spingeva oltre lo schermo e l'ultima riga (lingua) restava irraggiungibile.
+          Altezza dal fondo dell'header (--header-bottom, da header.js) al fondo dello schermo, +1px per il filetto:
+          con 100% la barra annunci lo spingeva oltre lo schermo e l'ultima riga era irraggiungibile.
         {%- endcomment -%}
         <div
           class="header-drawer__panel absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-var(--header-bottom)+1px)] flex-col overflow-y-auto overscroll-contain border-t border-border bg-background"
@@ -420,19 +385,16 @@
   </header>
 
   {%- comment -%}
-    Velo sulla pagina mentre un mega menu è aperto (da 990px). Il click sul velo è un click fuori dal popover:
-    lo chiude il browser (light dismiss), senza attivare i link sotto.
+    Velo del mega menu: il click è un light dismiss del popover, senza attivare i link sotto.
   {%- endcomment -%}
   <div
     aria-hidden="true"
     class="pointer-events-none fixed inset-x-0 top-(--header-bottom) bottom-0 z-30 hidden bg-overlay/50 opacity-0 transition-opacity duration-300 ease-theme lg:block motion-reduce:transition-none group-data-[menu-open=mega]/header:pointer-events-auto group-data-[menu-open=mega]/header:opacity-100"
   ></div>
 
-  {%- comment -%} Pannelli: prima quelli dei blocchi "Mega menu", poi quelli predefiniti delle altre voci con sottomenu {%- endcomment -%}
   {%- comment -%}
-    I pannelli sono popover (top layer): il contenitore non li influenza. Serve agli avvisi dell'editor dei
-    blocchi non collegati: sotto l'header, sopra la pagina, senza occupare spazio (h-0) né bloccare i click
-    (pointer-events solo sui figli).
+    I pannelli sono nel top layer: il contenitore serve solo agli avvisi dell'editor sui blocchi non collegati
+    (h-0 e pointer-events solo sui figli, per non occupare spazio né bloccare i click).
   {%- endcomment -%}
   <div class="absolute inset-x-0 top-full z-50 h-0">
     <div class="page-width pointer-events-none flex flex-col items-start gap-2 pt-3 *:pointer-events-auto">
@@ -462,7 +424,7 @@
     %}
   {%- endif -%}
 
-  {%- comment -%} Elenchi di paesi e lingue: una volta sola, aperti dal pulsante desktop o dalla riga del cassetto {%- endcomment -%}
+  {%- comment -%} Una volta sola: li aprono sia il pulsante desktop sia la riga del cassetto {%- endcomment -%}
   {%- if show_country -%}
     {% render 'header-localization', type: 'country', part: 'popover' %}
   {%- endif -%}

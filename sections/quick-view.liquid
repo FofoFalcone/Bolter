@@ -1,19 +1,8 @@
 {%- comment -%}
-  Contenuto dell'anteprima rapida del prodotto. Non si aggiunge dal theme editor (niente preset):
-  viene renderizzata solo con la Section Rendering API sull'URL del prodotto,
-  /products/<handle>?section_id=quick-view (anche con &option_values=… al cambio variante),
-  e inserita nel <dialog> di snippets/quick-view.liquid da frontend/entrypoints/quick-view.js.
-
-  - <product-page> (frontend/scripts/product-page.js) gestisce varianti, quantità e aggiunta al carrello
-    come nella pagina prodotto, con gli stessi snippet; la variante non va nell'URL (data-update-url).
-  - Standard events: shopify:product:view all'inserimento nel dialog e shopify:cart:lines-update,
-    entrambi con contesto "dialog".
-  - La struttura (media | informazioni) è la stessa dello scheletro di caricamento in snippets/quick-view.liquid:
-    tenerle allineate, l'immagine in volo atterra sul riquadro [data-quick-view-media].
-  - Sotto i 750px scorre tutto <product-page>: una tessera arrotondata con l'immagine intera (il prodotto non si taglia e
-    non restano bande ai lati) e poi le informazioni. Da 750px scorre solo la colonna delle informazioni. In entrambi i
-    casi il pulsante del carrello resta in vista (sticky_actions di product-buy-buttons). Le classi dell'immagine sono
-    le stesse di PANEL_IMAGE_CLASS in quick-view.js: tenerle allineate.
+  Contenuto dell'anteprima rapida: solo Section Rendering (/products/<handle>?section_id=quick-view), inserito
+  nel <dialog> di snippets/quick-view.liquid da frontend/entrypoints/quick-view.js. Niente preset.
+  Tenere allineati: struttura con lo scheletro di snippets/quick-view.liquid (l'immagine in volo atterra su
+  [data-quick-view-media]) e classi dell'immagine con PANEL_IMAGE_CLASS in quick-view.js.
 {%- endcomment -%}
 {%- if product != blank -%}
   {%- liquid
@@ -22,9 +11,7 @@
     assign product_form_id = 'ProductForm-' | append: section.id
     assign media_alt = featured_media.alt | default: product.title
 
-    # Anteprima aperta da una card di collezione (richiesta all'URL /collections/…/products/…, vedi link_collection in
-    # snippets/product-card.liquid): "Vedi dettagli" porta al prodotto dentro la stessa collezione, anche dopo un cambio
-    # di variante (data-section-url: product-page.js richiede la section a quell'URL, quindi `collection` resta definita)
+    # Aperta da una collezione: data-section-url tiene `collection` definita anche dopo un cambio di variante
     assign details_url = current_variant.url | default: product.url
     assign section_url = product.url
     if collection
@@ -54,7 +41,6 @@
       <script type="application/json" data-product-part="event-data" data-product-event-data>
         {{ product | standard_event_data: "view", context: "dialog" }}
       </script>
-      {%- comment -%} Regione live stabile: prezzo e disponibilità dopo il cambio variante (product-page.js) {%- endcomment -%}
       <p class="sr-only" aria-live="polite" data-product-status></p>
 
       <div
@@ -80,9 +66,8 @@
       </div>
 
       {%- comment -%}
-        Da 750px questa colonna è l'area che scorre: niente padding in basso, perché uno sticky si ferma al bordo
-        interno del padding e il contenuto passerebbe sotto la barra del carrello. Lo spazio finale lo dà ::after
-        (gap-6 + h-4 = i 40px degli altri lati).
+        Niente padding in basso: lo sticky si fermerebbe al padding e il contenuto passerebbe sotto la barra del
+        carrello. Lo spazio finale lo dà ::after.
       {%- endcomment -%}
       <div class="flex flex-col gap-6 p-6 md:min-h-0 md:overflow-y-auto md:p-10 md:pb-0 md:after:block md:after:h-4 md:after:shrink-0 md:after:content-['']">
         <div class="flex flex-col gap-2 md:pe-10">
@@ -99,7 +84,6 @@
 
         {% render 'product-variant-picker', product: product, section_id: section.id %}
         {% render 'product-quantity', product: product, variant: current_variant, section_id: section.id, form_id: product_form_id, inline: true %}
-        {%- comment -%} Pagamento rapido: si inizializza da solo anche inserito con la Section Rendering API (documentazione Shopify) {%- endcomment -%}
         {% render 'product-buy-buttons',
           product: product,
           variant: current_variant,
@@ -113,7 +97,6 @@
           <p class="text-body text-muted">{{ product.description | strip_html | truncatewords: 40 }}</p>
         {%- endif -%}
 
-        {%- comment -%} Pagina completa del prodotto, con la variante scelta {%- endcomment -%}
         <div data-product-part="details-link">
           <a
             href="{{ details_url }}"
@@ -123,8 +106,7 @@
             {% render 'icon', name: 'arrow-right', size: 20 %}
           </a>
           {%- comment -%}
-            Immagine principale della pagina prodotto: scaricata quando il cliente sta per aprirla (quick-view.js), così
-            all'arrivo è già in cache. Stessi widths e sizes di main-product: tenerli allineati, o sarebbe un altro file.
+            Precarica la foto della pagina prodotto all'intenzione: widths e sizes uguali a main-product, o sarebbe un altro file.
           {%- endcomment -%}
           {%- if featured_media.media_type == 'image' -%}
             <template data-quick-view-preload>

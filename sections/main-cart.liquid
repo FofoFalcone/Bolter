@@ -1,8 +1,6 @@
 {%- comment -%}
-  Pagina carrello (templates/cart.json).
-  Articoli (snippets/cart-line-items) e riepilogo (snippets/cart-summary), condivisi con il carrello a cassetto.
-  Funziona senza JS (form verso routes.cart_url: "Aggiorna carrello" e "Checkout").
-  JS: frontend/entrypoints/cart.js (<cart-items>): quantità e rimozioni senza ricaricare la pagina.
+  Pagina carrello: snippet cart-line-items e cart-summary condivisi con il cassetto. Funziona senza JS.
+  JS: frontend/entrypoints/cart.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'vite-tag', entry: 'cart.js' %}
@@ -11,8 +9,7 @@
   <p class="sr-only" aria-live="polite" data-cart-status data-updated="{{ 'sections.cart.updated' | t | escape }}"></p>
 
   {%- comment -%}
-    Standard event shopify:cart:view (Shopify) al caricamento della pagina. <s-view-event> sta fuori da
-    <cart-items> perché il contenuto di <cart-items> viene sostituito a ogni modifica (eventi duplicati).
+    Fuori da <cart-items>, che viene sostituito a ogni modifica: dentro duplicherebbe cart:view.
   {%- endcomment -%}
   <s-view-event class="contents" view-event-payload='{{ cart | standard_event_data: "view", context: "page" | escape }}'>
   <cart-items class="block" data-section-id="{{ section.id }}">

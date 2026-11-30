@@ -1,18 +1,8 @@
 {%- comment -%}
-  Elemento accordion: da usare dentro <accordion-group> (frontend/entrypoints/accordion.js).
-  Riga con filetto, come i filtri (facets-panel) e il menu mobile: testo allineato al resto della colonna, senza
-  riquadro. Non segue la card del SDS "Accordion Item" (scelta del 2026-11-06, stile del tema).
-  Elementi consecutivi = un unico elenco: filetto condiviso e, se il contenitore ha un gap, il contenitore lo dichiara
-  in --accordion-gap (es. gap-6 [--accordion-gap:--spacing(6)]) perché l'elemento lo annulli.
-  Il padding in basso sta dentro il contenuto: durante l'animazione ha overflow: hidden e non può avere margini
-  negativi, che taglierebbero la prima riga.
-
-  Parametri:
-  - title: testo del titolo
-  - content: HTML del contenuto (richtext)
-  - heading_tag: tag del titolo (default 'h3')
-  - open: true per aprirlo al caricamento
-  - attributes: attributi extra sul <details> (es. block.shopify_attributes)
+  Riga di accordion dentro <accordion-group>. Se il contenitore ha un gap lo dichiara in --accordion-gap
+  (es. gap-6 [--accordion-gap:--spacing(6)]), perché le righe consecutive condividano il filetto.
+  Padding in basso dentro il contenuto: con overflow: hidden un margine negativo taglierebbe la prima riga.
+  Parametri: title, content, heading_tag ('h3'), open, attributes.
 
   Uso: {% render 'accordion-item', title: block.settings.question, content: block.settings.answer, attributes: block.shopify_attributes %}
 {%- endcomment -%}

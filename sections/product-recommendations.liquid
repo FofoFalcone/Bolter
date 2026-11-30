@@ -1,14 +1,7 @@
 {%- comment -%}
-  Prodotti consigliati (template prodotto) con la Product Recommendations API di Shopify: la stessa section fa da
-  risposta, richiesta a routes.product_recommendations_url con product_id, section_id, limit e intent
-  (related = "Ti potrebbe piacere", complementary = "Abbinalo a", configurati nell'app Search & Discovery).
-
-  - Prima della risposta (recommendations.performed? falso): scheletro con lo spazio delle card, niente contenuto.
-  - <product-recommendations> (frontend/entrypoints/product-recommendations.js) richiede la section quando sta per
-    entrare nello schermo e sostituisce il contenuto; senza consigli la section sparisce (nell'editor resta un avviso).
-  - Card: product-card con contesto "recommendation" per shopify:product:view (quando la card entra nello schermo).
-  - Sotto i 750px le card scorrono in orizzontale (scroll-snap), da 750px sono in griglia.
-  Senza JS la section non mostra nulla: i consigli esistono solo come risposta dell'API.
+  Prodotti consigliati (Product Recommendations API): la stessa section fa da risposta a
+  routes.product_recommendations_url. Prima della risposta scheletro; <product-recommendations>
+  (frontend/entrypoints/product-recommendations.js) la richiede vicino alla vista. Senza JS non mostra nulla.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -35,9 +28,8 @@
   capture sizes
     echo '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 4rem - ' | append: columns | append: ' * 1.5rem) / ' | append: columns | append: '), (min-width: 750px) calc((100vw - 4rem) / ' | append: columns_md | append: '), 70vw'
   endcapture
-  # Sotto i 750px la fila scorre e taglierebbe l'ombra delle card: spazio sopra e sotto, compensato dai margini.
-  # Almeno 24px sotto anche senza ombra: l'ingresso fade-up sposta le card 24px in basso e, con overflow-x: auto,
-  # la fila scorrerebbe in verticale durante l'animazione, catturando il tocco e fermando la pagina (pb-6 -mb-4 = pb-2)
+  # Sotto i 750px la fila con overflow-x taglia le ombre e con il fade-up (24px) scorrerebbe in verticale
+  # catturando il tocco: padding compensato dai margini, almeno 24px sotto anche senza ombra.
   assign scroll_padding = 'pb-6 -mb-4 md:mb-0'
   if settings.product_card_shadow != 'none'
     assign scroll_padding = 'pt-2 pb-10 -mt-2 -mb-8 md:my-0 md:pt-0'
@@ -87,7 +79,7 @@
         </p>
       {%- endif -%}
     {%- else -%}
-      {%- comment -%} Scheletro: titolo e prima riga di card, così l'arrivo dei consigli non sposta la pagina {%- endcomment -%}
+      {%- comment -%} Scheletro: l'arrivo dei consigli non sposta la pagina {%- endcomment -%}
       <div class="flex flex-col gap-8" aria-hidden="true">
         <div class="skeleton h-8 w-64 max-w-full rounded-sm"></div>
         <div

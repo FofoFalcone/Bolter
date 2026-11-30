@@ -1,16 +1,7 @@
 {%- comment -%}
-  Casella di consenso obbligatoria (sections/contact-form.liquid: privacy o termini; sections/newsletter.liquid).
-  Validazione nativa (required) senza JS; bordo rosso solo dopo l'interazione (user-invalid). Il testo può contenere
-  il link alla policy: è dentro la label, che resta il nome accessibile della casella.
-
-  Parametri:
-  - id: id del form (base degli id dei campi)
-  - key: 'privacy' o 'terms' (completa l'id della casella)
-  - name: titolo del campo nell'email di notifica (contact[<name>]). Senza name la casella non invia nulla: blocca
-    solo l'invio finché non è spuntata
-  - value: valore inviato se la casella è spuntata
-  - text: testo della label (HTML con l'eventuale link)
-  - policy_missing: true se la policy non è impostata: avviso solo nel theme editor
+  Casella di consenso obbligatoria, validazione nativa (required, bordo rosso con user-invalid).
+  Parametri: id (del form), key ('privacy'|'terms'), name (titolo nell'email; senza, blocca solo l'invio),
+  value, text (HTML con l'eventuale link), policy_missing (avviso solo nel theme editor).
 
   Uso: {% render 'contact-form-checkbox', id: form_id, key: 'terms', name: …, value: …, text: …, policy_missing: false %}
 {%- endcomment -%}

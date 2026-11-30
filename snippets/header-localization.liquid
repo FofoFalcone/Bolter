@@ -1,15 +1,7 @@
 {%- comment -%}
-  Selettore di paese/valuta o di lingua dell'header (Impostazioni della section header → Paese e lingua).
-  Mostrato dalla section solo se c'è più di un'opzione (localization.available_countries / available_languages).
-
-  Ogni opzione è un pulsante submit del form 'localization' (name="country_code" | "language_code"):
-  il cambio funziona anche senza JS. L'elenco è un popover con la stessa base dei pannelli del menu
-  (utility header-popover): da 990px tendina sotto il pulsante, sotto 990px secondo livello del cassetto.
-  Bandiere: country | image_url (SVG ufficiali Shopify, 4:3).
-
-  Parametri:
-  - type: 'country' | 'language'
-  - part: 'trigger' (pulsante nell'header, da 990px) | 'row' (riga nel cassetto mobile) | 'popover' (elenco, una volta)
+  Selettore di paese/valuta o lingua dell'header: ogni opzione è un submit del form 'localization', quindi
+  funziona senza JS; l'elenco è un popover (tendina da 990px, secondo livello del cassetto sotto).
+  Parametri: type ('country'|'language'), part ('trigger'|'row'|'popover', quest'ultimo una volta sola).
 
   Uso: {% render 'header-localization', type: 'country', part: 'trigger' %}
 {%- endcomment -%}
@@ -84,7 +76,6 @@
       class="header-popover lg:left-(--panel-left) lg:right-auto lg:mt-2 lg:w-76 lg:overflow-hidden lg:rounded-lg lg:border lg:border-border lg:shadow-400"
     >
       <div class="flex flex-col gap-4 px-6 py-6 lg:gap-2 lg:p-2">
-        {%- comment -%} Sotto 990px: ritorno al cassetto e titolo {%- endcomment -%}
         <div class="flex flex-col items-start gap-4 lg:hidden">
           <button
             type="button"
@@ -101,7 +92,6 @@
 
         {%- form 'localization', id: form_id, class: 'flex flex-col gap-2' -%}
           {%- if type == 'country' -%}
-            {%- comment -%} Molti paesi: filtro (frontend/scripts/header.js), solo con JS {%- endcomment -%}
             {%- if localization.available_countries.size > 10 -%}
               <label class="relative hidden js:block">
                 <span class="sr-only">{{ 'general.localization.search' | t }}</span>
@@ -117,7 +107,6 @@
             {%- endif -%}
 
             <ul class="flex flex-col gap-0.5 lg:max-h-[min(60vh,22rem)] lg:overflow-y-auto" role="list" data-localization-list>
-              {%- comment -%} Paesi più usati dal negozio (country.popular?) in cima, poi gli altri {%- endcomment -%}
               {%- liquid
                 assign popular_count = 0
                 for country in localization.available_countries

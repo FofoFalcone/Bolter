@@ -1,15 +1,8 @@
 {%- comment -%}
-  Banner con conto alla rovescia verso una data reale scelta dal merchant (niente urgenza finta: senza data valida
-  non compare). Anche nel gruppo header, sopra l'header, come barra compatta.
-
-  - Data e ora: Shopify non ha un setting di tipo data, quindi due testi (AAAA-MM-GG, HH:MM) nel fuso del negozio.
-    Il fuso è quello di oggi ('now' | date: '%z'): se tra oggi e la scadenza cambia l'ora legale, la fine si sposta
-    di un'ora. Si scrive come ISO 8601 con l'offset, così server e browser leggono lo stesso istante.
-  - Scadenza: il server non stampa il banner già scaduto; dato che le pagine possono arrivare dalla cache, anche il JS
-    controlla e, alla fine, nasconde la section o mostra il messaggio scelto.
-  - Accessibilità: le cifre che cambiano sono aria-hidden; i lettori di schermo leggono una frase fissa con la data di
-    fine. Pulsante pausa (WCAG 2.2.2: contenuto che si aggiorna da solo). Senza JS restano le cifre del rendering.
-  - JS: frontend/entrypoints/countdown.js (<countdown-timer>).
+  Conto alla rovescia verso una data reale (senza data valida non compare). Shopify non ha setting di tipo data:
+  due testi nel fuso del negozio, con l'offset di oggi (se cambia l'ora legale la fine si sposta di un'ora).
+  Anche il JS controlla la scadenza: la pagina può arrivare dalla cache. Cifre aria-hidden, pausa per WCAG 2.2.2.
+  JS: frontend/entrypoints/countdown.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -25,7 +18,7 @@
   assign end_display = date_text | split: '-' | reverse | join: '/'
   assign end_iso = date_text | append: 'T' | append: time_text | append: ':00' | append: tz_iso
 
-  # Formato atteso: 2026-12-31 e 18:30. Un testo diverso non si converte in data e la section non compare
+  # Formato atteso: AAAA-MM-GG e HH:MM; un testo diverso nasconde la section
   assign end_epoch = 0
   assign date_parts = date_text | split: '-'
   assign time_parts = time_text | split: ':'

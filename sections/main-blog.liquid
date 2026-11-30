@@ -1,11 +1,6 @@
 {%- comment -%}
-  Pagina del blog (templates/blog.json): titolo, filtro per tag, articoli (il primo in evidenza, facoltativo) e
-  paginazione. Tutto con link normali: ogni tag e ogni pagina ha il suo URL (condivisibile e indicizzabile).
-
-  - Tag: blog.all_tags (tutti, anche fuori dalla pagina corrente); filtro = URL <blog>/tagged/<tag> (handle del tag),
-    tag attivo da current_tags, aria-current="page" sul link attivo.
-  - Articolo in evidenza: il primo della prima pagina, senza filtri (con un tag scelto si vedono tutti uguali).
-  - Immagine LCP: il primo articolo, eager + fetchpriority high se la section è la prima della pagina.
+  Pagina del blog. Filtro per tag con link normali (<blog>/tagged/<tag>): ogni tag ha un URL indicizzabile.
+  Articolo in evidenza solo nella prima pagina senza filtri.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}

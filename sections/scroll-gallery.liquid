@@ -1,11 +1,6 @@
 {%- comment -%}
-  Galleria orizzontale guidata dallo scroll verticale (lookbook, storytelling, collezioni).
-  Basata sugli esempi Motion "Scroll pinning" (https://motion.dev/examples/js-scroll-pinning)
-  e "Scroll horizontal" (https://motion.dev/examples/react-scroll-horizontal).
-
-  - Desktop + JS + movimento non ridotto: la galleria resta fissa e le card scorrono di lato con lo scroll.
-    L'altezza dell'area è calcolata in CSS (nessun salto di layout all'avvio del JS).
-  - Mobile, senza JS o con prefers-reduced-motion: carosello nativo scorrevole con scroll-snap.
+  Galleria orizzontale guidata dallo scroll (esempi Motion "Scroll pinning" e "Scroll horizontal").
+  Fissa solo da 750px con JS e movimento non ridotto, altrimenti carosello scroll-snap; altezza in CSS (niente CLS).
   JS: frontend/entrypoints/scroll-gallery.js — CSS: frontend/entrypoints/scroll-gallery.css
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
@@ -13,9 +8,7 @@
 {%- assign scroll_region_label = 'accessibility.scroll_region' | t -%}
 
 {%- comment -%}
-  Varianti: md:js-motion: = modalità "pinned" (desktop, JS attivo, movimento non ridotto),
-  la stessa condizione di PINNED_QUERY nel JS. Le variabili --card-width/--card-height/--gap
-  e l'altezza dell'area sono in scroll-gallery.css.
+  md:js-motion: = modalità fissa: stessa condizione di PINNED_QUERY nel JS, tenerle allineate.
 {%- endcomment -%}
 <div class="scroll-gallery py-8 md:py-16 md:js-motion:pb-0" style="--slides: {{ section.blocks.size }};">
   <div class="page-width">
@@ -29,10 +22,6 @@
   {%- if section.blocks.size > 0 -%}
     <scroll-gallery class="scroll-gallery__pin block">
       <div class="md:js-motion:sticky md:js-motion:top-0 md:js-motion:flex md:js-motion:h-svh md:js-motion:flex-col md:js-motion:justify-center md:js-motion:overflow-clip">
-        {%- comment -%}
-          data-scroll-region: come carosello nativo (mobile, senza JS, movimento ridotto) e senza link nelle card diventa
-          focusabile per scorrere da tastiera (frontend/scripts/scroll-regions.js)
-        {%- endcomment -%}
         <ul
           class="scroll-gallery__track flex snap-x snap-mandatory scroll-px-6 gap-(--gap) overflow-x-auto overscroll-x-contain px-6 pb-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:js-motion:snap-none md:js-motion:overflow-visible md:js-motion:px-[calc((100%-var(--card-width))/2)] md:js-motion:pb-0 md:js-motion:will-change-[translate]"
           role="list"
@@ -52,7 +41,6 @@
 
               {%- if block.settings.image != blank -%}
                 {%- liquid
-                  # Prima immagine della prima section della pagina: probabile LCP
                   assign loading = 'lazy'
                   assign fetchpriority = 'auto'
                   if section.index == 1 and forloop.first
@@ -72,8 +60,7 @@
                 }}
               {%- elsif request.design_mode -%}
                 {%- comment -%}
-                  Segnaposto solo nel theme editor: nel negozio la card resta sul fondo bg-surface con il velo del
-                  titolo (ogni SVG segnaposto pesava qualche KB di HTML, quattro sulla home del 2026-11-11).
+                  Segnaposto solo nell'editor: ogni SVG pesa qualche KB di HTML.
                 {%- endcomment -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full fill-subtle' }}
               {%- endif -%}
@@ -100,7 +87,7 @@
 
         {%- if section.settings.show_progress -%}
           <div
-            class="absolute inset-x-1/4 bottom-8 hidden h-0.5 overflow-hidden rounded-full bg-border md:js-motion:block"
+            class="absolute inset-x-1/4 bottom-8 hidden h-0.5 overflow-hidden rounded-round bg-border md:js-motion:block"
             aria-hidden="true"
           >
             <div class="scroll-gallery__progress-bar h-full origin-left scale-x-0 bg-primary"></div>

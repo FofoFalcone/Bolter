@@ -1,18 +1,7 @@
 {%- comment -%}
-  Dati strutturati JSON-LD del sito, resi nel <head> del layout (quelli del prodotto restano in main-product con il
-  filtro `structured_data` di Shopify):
-  - home: WebSite (nome del sito nei risultati di Google) e OnlineStore (il sottotipo di Organization che Google
-    consiglia per l'e-commerce: logo da Impostazioni → Brand del negozio, descrizione dalle preferenze del negozio,
-    email, telefono e indirizzo da Impostazioni → Dettagli del negozio, profili social da Impostazioni tema → Social
-    media, politica di reso standard con il solo link alla policy di rimborso, la forma minima ammessa da Google: i
-    dettagli restano nella policy, e Merchant Center ha la precedenza). Il telefono si stampa solo in formato
-    internazionale (inizia con "+"): Google chiede il prefisso del paese e il campo di Shopify è testo libero.
-    Niente spedizioni (hasShippingService): Liquid non espone zone e tariffe, restano a Merchant Center;
-  - prodotto, collezione, elenco collezioni, pagina, blog e articolo: BreadcrumbList da snippets/breadcrumbs.liquid, lo
-    stesso snippet del percorso visibile nelle section main-* (l'Article stesso è in main-article con il filtro
-    structured_data). Il prodotto ha la collezione nel percorso solo se è stato aperto da una collezione
-    (URL /collections/…/products/…).
-  Tutti i valori passano da `| json`: escape corretto e JSON sempre valido.
+  JSON-LD del sito nel <head>: WebSite e OnlineStore in home, BreadcrumbList altrove (prodotto e articolo hanno
+  il loro `structured_data` nella section). Reso solo con il link alla policy: forma minima ammessa da Google.
+  Niente hasShippingService: Liquid non espone zone e tariffe. Telefono solo se inizia con "+" (testo libero).
 
   Uso: {% render 'structured-data' %}
 {%- endcomment -%}
@@ -22,7 +11,7 @@
 
 {%- if request.page_type == 'index' -%}
   {%- liquid
-    # Solo i profili compilati (split ignora il separatore finale)
+    # split ignora il separatore finale
     assign social_links = ''
     assign candidates = settings.social_instagram_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_x_link | append: '|' | append: settings.social_linkedin_link | split: '|'
     for link in candidates

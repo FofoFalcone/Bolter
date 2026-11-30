@@ -1,23 +1,8 @@
 {%- comment -%}
-  Percorso di navigazione (breadcrumb): una sola fonte per la parte visibile e per i dati strutturati
-  BreadcrumbList, così le due versioni non possono divergere.
-
-  Percorsi (al massimo tre livelli, quindi niente elenchi: Home, genitore facoltativo, pagina corrente):
-  - prodotto: Home › Collezione › Prodotto, con la collezione solo se il prodotto è stato aperto da una collezione
-    (URL /collections/…/products/…, oggetto globale `collection`); altrimenti Home › Prodotto;
-  - collezione: Home › Collezione · elenco collezioni: Home › Collezioni · pagina: Home › Pagina;
-  - blog: Home › Blog, con un tag Home › Blog › Tag · articolo: Home › Blog › Articolo · ricerca: Home › Ricerca.
-  Gli URL dei dati strutturati sono quelli canonici (product.url, non l'URL dentro la collezione). L'ultima voce del
-  tag non ha `item`: Google lo ammette per l'ultima voce e usa l'URL della pagina.
-
-  Parte visibile (WAI-ARIA APG, pattern Breadcrumb): <nav> con nome, <ol>, pagina corrente con aria-current, separatori
-  decorativi. Sotto i 750px resta solo il link al livello superiore ("‹ Collezione"): il percorso completo andava a
-  capo su due righe sopra il titolo.
-
-  Parametri:
-  - format: 'html' (predefinito) o 'json-ld' (snippets/structured-data.liquid, nel <head>)
-  - align: 'start' (predefinito) o 'center'
-  - class: classi del <nav> (es. margini)
+  Percorso di navigazione: una sola fonte per la parte visibile e per BreadcrumbList, così non divergono.
+  Prodotto con la collezione solo se aperto da una collezione; nei dati strutturati URL canonici. L'ultima voce
+  del tag non ha `item` (Google usa l'URL della pagina). Sotto i 750px solo "‹ livello superiore" (due righe).
+  Parametri: format ('html'|'json-ld'), align ('start'|'center'), class.
 
   Uso: {% render 'breadcrumbs', class: 'mb-6' %}
 {%- endcomment -%}
@@ -105,7 +90,7 @@
       else
         assign list_class = ''
       endif
-      # Altezza minima 24px (WCAG 2.5.8); il focus segue gli angoli dei controlli piccoli
+      # min-h-6: WCAG 2.5.8
       assign link_class = 'inline-flex min-h-6 min-w-0 items-center gap-1 rounded-sm underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none'
     -%}
     <nav aria-label="{{ 'general.breadcrumbs.label' | t | escape }}" class="{{ class }}">

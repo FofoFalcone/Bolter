@@ -1,19 +1,8 @@
 {%- comment -%}
-  Un media della galleria di main-product, dentro un contenitore posizionato (frontend/scripts/product-media.js).
-
-  - Immagine: pulsante sopra l'immagine che apre il lightbox (solo con JS).
-  - Video, video esterno e modello 3D: anteprima con pulsante; il player vero sta in un <template> e si inserisce al
-    clic, come chiedono le linee guida Shopify (tutto inattivo finché il cliente non lo avvia). Così la pagina non
-    scarica video, e un YouTube o Vimeo non si collega finché il cliente non lo sceglie. L'anteprima è una <img> come
-    tutte le altre, quindi resta l'elemento LCP se è il primo media. Senza JS: player in <noscript>, il modello 3D
-    resta in anteprima perché <model-viewer> richiede comunque JS.
-
-  Parametri:
-  - media: oggetto media del prodotto
-  - product_title: titolo del prodotto, per le etichette
-  - alt: testo alternativo dell'immagine
-  - loading, priority, sizes: attributi dell'immagine
-  - open_index, open_label: solo per le immagini, indice nel lightbox ed etichetta del pulsante
+  Un media della galleria prodotto, in un contenitore posizionato. Video e 3D: anteprima <img> (resta candidata LCP)
+  e player in un <template> inserito al clic, come chiedono le linee guida Shopify. Senza JS player in <noscript>,
+  tranne il 3D: <model-viewer> richiede comunque JS.
+  Parametri: media, product_title, alt, loading, priority, sizes, open_index / open_label (solo immagini).
 {%- endcomment -%}
 {%- comment -%} Bianco e nero insieme: il focus si vede sopra qualsiasi foto {%- endcomment -%}
 {%- assign focus_class = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-black' -%}

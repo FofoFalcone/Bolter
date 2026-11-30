@@ -1,17 +1,7 @@
 {%- comment -%}
-  Modalità scura automatica (Impostazioni tema → Colori → Modalità scura): stampa "true" se, con il dispositivo in
-  modalità scura, lo schema va sostituito dallo schema scuro (settings.dark_mode_scheme), altrimenti nulla.
-
-  Passano allo scuro solo gli schemi chiari e neutri (bianco, panna, beige, cipria): resterebbero fasce abbaglianti in
-  una pagina scura. Gli schemi colorati (un arancione, un blu: accenti scelti apposta) e quelli già scuri restano.
-  "Neutro" = croma bassa (differenza tra il canale RGB più alto e il più basso sotto 32 su 255): la saturazione HSL
-  non serve, perché un panna quasi bianco come #fbf7f4 ha il 46% di saturazione. Chiaro = color_brightness ≥ 128,
-  la stessa soglia di color-scheme in snippets/color-scheme-vars.liquid.
-  Lo schema della pagina passa sempre allo scuro (snippets/head-styles.liquid): questo snippet serve alle section con
-  uno schema proprio (snippets/section-colors.liquid) e all'header (logo chiaro).
-
-  Parametri:
-  - scheme: oggetto color_scheme
+  Stampa "true" se con la modalità scura automatica lo schema va sostituito da quello scuro: solo schemi chiari e
+  neutri, i colorati sono accenti voluti. Neutro = croma < 32, non saturazione HSL (un panna come #fbf7f4 ha il 46%).
+  Parametri: scheme (color_scheme).
 
   Uso: {% capture goes_dark %}{% render 'scheme-goes-dark', scheme: scheme %}{% endcapture %}
        {% if goes_dark == 'true' %}…{% endif %}

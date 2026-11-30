@@ -1,17 +1,8 @@
 {%- comment -%}
-  Schema di colori di una section (setting color_scheme, schemi in Impostazioni tema → Colori): imposta i colori
-  dello schema (snippets/color-scheme-vars.liquid) sul wrapper .shopify-section, così coprono tutta la larghezza senza toccare il markup. Con lo
-  schema della pagina (il primo, snippets/head-styles.liquid) non stampa nulla. Gli altri token si ricalcolano da soli
-  (frontend/styles/tokens.css): lo <style> deve restare figlio diretto del wrapper, quindi questo render va fuori da
-  ogni elemento e da ogni condizione. Card e badge seguono lo schema della section.
-  Sfondo sfumato dello schema (background_gradient, facoltativo) come background-image sopra il colore pieno, che
-  resta il riferimento dei contrasti. Modalità scura automatica: se lo schema è chiaro e neutro
-  (snippets/scheme-goes-dark.liquid) la section prende lo schema scuro con prefers-color-scheme: dark. Con lo schema
-  della pagina non serve: cambia :root (snippets/head-styles.liquid).
-
-  Parametri:
-  - section_id: section.id
-  - scheme: section.settings.color_scheme (oggetto color_scheme; nil se settings_data.json non ha gli schemi)
+  Colori dello schema della section sul wrapper .shopify-section; con lo schema della pagina non stampa nulla.
+  Lo <style> deve restare figlio diretto del wrapper (tokens.css lo cerca con :has(> style)): render fuori da ogni
+  elemento e condizione.
+  Parametri: section_id, scheme (nil se settings_data.json non ha gli schemi).
 
   Uso: {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- endcomment -%}

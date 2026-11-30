@@ -1,14 +1,8 @@
 {%- comment -%}
-  Video: video ospitato su Shopify (setting video) oppure YouTube/Vimeo (setting video_url), con titolo e testo.
-
-  - Modalità "Al clic" (default): copertina (immagine scelta o anteprima del video) con pulsante; il player sta in un
-    <template> e si inserisce al clic, come nella galleria prodotto. Nessun video né iframe di terzi si scarica prima:
-    YouTube usa il dominio youtube-nocookie.com, Vimeo il parametro dnt. Senza JS: player in <noscript>.
-  - Modalità "Sfondo" (solo video Shopify): muto, in loop, senza controlli; parte solo con movimento consentito e senza
-    risparmio dati, quando è in vista. Pulsante pausa/riproduzione (WCAG 2.2.2). La copertina resta sotto: se il video
-    non parte si vede quella, e se è la prima section è l'elemento LCP.
-  - JS: frontend/entrypoints/video-section.js (<video-section>): inserimento del player, pausa uscendo dalla vista.
-  - Sotto i 750px il video arriva ai bordi dello schermo.
+  Video Shopify o YouTube/Vimeo. "Al clic": il player sta in un <template> e si inserisce al clic, così nessun
+  iframe di terzi si scarica prima (YouTube su youtube-nocookie.com, Vimeo con dnt); senza JS in <noscript>.
+  "Sfondo": la copertina resta sotto, così se il video non parte resta lei (ed è l'LCP). Pausa: WCAG 2.2.2.
+  JS: frontend/entrypoints/video-section.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -44,7 +38,6 @@
     else
       assign ratio = '16 / 9'
   endcase
-  # Verticale e quadrato: su schermi larghi non occupano tutta la larghezza
   assign frame_class = ''
   if s.ratio == '9_16'
     assign frame_class = 'md:mx-auto md:max-w-sm'
@@ -52,7 +45,6 @@
     assign frame_class = 'md:mx-auto md:max-w-2xl'
   endif
 
-  # Nome del video: descrizione del merchant, poi titolo della section, poi testo generico
   assign video_name = s.description | default: video.alt | default: s.heading
   if video_name != blank
     assign play_label = 'sections.video.play_named' | t: name: video_name
@@ -134,8 +126,7 @@
 
       {%- if ambient -%}
         {%- comment -%}
-          Decorativo: il contenuto è descritto dal testo nascosto, i controlli sono il pulsante pausa. Invisibile finché
-          non riproduce (data-ready dal JS), come nella hero; playsinline lo aggiunge Shopify
+          Decorativo (descritto dal testo nascosto, controllo = pulsante pausa); invisibile finché non riproduce.
         {%- endcomment -%}
         {{
           video

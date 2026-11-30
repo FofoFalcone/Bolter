@@ -1,7 +1,6 @@
 {%- comment -%}
-  Colonne: vantaggi, servizi o punti di forza, ognuno con immagine o icona, titolo, testo e link.
-  Le colonne non superano mai i blocchi presenti, così una riga incompleta riempie comunque la larghezza.
-  A 4 colonne, da 750 a 989px, la griglia è 2 x 2: 3 colonne lascerebbero un elemento da solo.
+  Colonne: mai più dei blocchi presenti, così una riga incompleta riempie la larghezza.
+  A 4 colonne, da 750 a 989px, griglia 2 x 2: con 3 un elemento resterebbe da solo.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -13,7 +12,6 @@
     assign page_max = '100vw'
     assign full_width = true
   endif
-  # A tutta larghezza servono formati più grandi; su "Pagina" restano fuori, così non si scaricano per sbaglio
   assign image_max = 1200
   assign image_widths = '300, 450, 600, 800, 1000, 1200'
   if full_width
@@ -65,7 +63,6 @@
       assign ratio_class = 'aspect-4/3'
   endcase
 
-  # Senza titolo della section le colonne restano al livello h2: niente salti nella gerarchia
   assign title_tag = 'h3'
   if s.heading == blank
     assign title_tag = 'h2'
@@ -98,8 +95,7 @@
         <li class="flex flex-col gap-4 {{ column_class }} {{ align_class }}" {{ block.shopify_attributes }}>
           {%- if b.image != blank -%}
             {%- comment -%}
-              Forma da Impostazioni tema → Stile → Forma delle immagini (snippets/head-styles.liquid): arco solo sulle
-              immagini verticali o quadrate, su un'orizzontale sarebbe un mezzo disco
+              Arco (forma delle immagini) solo su verticali o quadrate: su un'orizzontale sarebbe un mezzo disco
             {%- endcomment -%}
             <div
               class="media-loading relative w-full overflow-hidden rounded-md bg-surface {{ ratio_class }}"

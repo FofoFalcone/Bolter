@@ -1,16 +1,8 @@
 {%- comment -%}
-  Quante unità di una variante si possono ancora aggiungere al carrello. Stampa solo il numero, oppure niente se non c'è
-  limite: si usa con {% capture %} (i render non restituiscono variabili). Unico punto di calcolo per product-quantity,
-  product-buy-buttons e cart-line-items.
-
-  Limite = il più basso tra il massimo della regola di quantità e la giacenza, meno le unità già nel carrello.
-  La giacenza conta solo se Shopify la traccia e la vendita si ferma a esaurimento (inventory_policy "deny"):
-  senza tracciamento o con "continua a vendere" inventory_quantity non è un limite.
-  Il numero finisce nell'HTML (attributo max del campo quantità): nascondere il messaggio non lo toglie dalla pagina.
-  La verifica definitiva resta del server: la giacenza può cambiare dopo il rendering.
-
-  Parametri:
-  - variant: variante (può essere vuota: combinazione inesistente, riga senza variante)
+  Unità di una variante ancora aggiungibili (minimo tra regola e giacenza, meno il carrello); niente se senza limite.
+  Si usa con {% capture %}: i render non restituiscono variabili. La giacenza conta solo se tracciata e con
+  inventory_policy "deny". Il numero finisce nell'HTML (max) anche se il messaggio è nascosto.
+  Parametri: variant (può essere vuota).
 
   Uso: {%- capture limit -%}{% render 'variant-quantity-limit', variant: variant %}{%- endcapture -%}
 {%- endcomment -%}

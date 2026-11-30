@@ -1,27 +1,19 @@
 {%- comment -%}
-  Prodotto in evidenza: un prodotto scelto dal merchant, con galleria, varianti e acquisto, in qualsiasi pagina.
-
-  Riusa la pagina prodotto: galleria (snippets/product-gallery.liquid), selettore varianti, quantità e pulsanti
-  d'acquisto (stessi snippet di main-product) dentro <product-page> (frontend/scripts/product-page.js).
-  - Varianti con la Section Rendering API: la section si richiede all'URL del prodotto con il suo id dinamico
-    (template--…__…), che Shopify rende con le impostazioni salvate nel template. La variante non va nell'URL
-    (data-update-url="false"); un valore di un altro prodotto (combined listing) apre la sua pagina (data-product-swap).
-  - Standard events: shopify:product:view quando entra nello schermo (nessun contesto ammesso descrive una section
-    di contenuto, quindi omesso), shopify:cart:lines-update all'aggiunta (contesto "product").
-  - Senza JS: <select name="id"> e form verso /cart/add, come nella pagina prodotto.
-  - Senza prodotto scelto: segnaposto solo nel theme editor, nel negozio la section non stampa nulla.
+  Prodotto in evidenza: stessi snippet di main-product dentro <product-page> (frontend/scripts/product-page.js).
+  Varianti: la section si richiede all'URL del prodotto con il suo id dinamico, che Shopify rende con le
+  impostazioni del template. product:view senza contesto: nessuno di quelli ammessi descrive una section di contenuto.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
 {%- liquid
   assign s = section.settings
   assign featured = s.product
-  # Richiesta della Section Rendering API all'URL del prodotto: è lo stesso prodotto, con la variante scelta
+  # Section Rendering all'URL del prodotto: usa `product`, che porta la variante scelta
   if request.page_type == 'product' and product.id == featured.id
     assign featured = product
   endif
 
-  # sizes: metà della pagina meno margini (2 × 1,5rem) e spazio tra le colonne (4rem); non accettano var()
+  # sizes: metà della pagina meno margini (2 × 1,5rem) e spazio tra le colonne (4rem)
   assign page_max = settings.layout_page_width | append: 'px'
   if s.section_width == 'full'
     assign page_max = '100vw'
@@ -75,7 +67,6 @@
       <script type="application/json" data-product-part="event-data" data-product-event-data>
         {{ featured | standard_event_data: "view" }}
       </script>
-      {%- comment -%} Regione live stabile: prezzo e disponibilità dopo il cambio variante (product-page.js) {%- endcomment -%}
       <p class="sr-only" aria-live="polite" data-product-status></p>
 
       <div class="min-w-0 {{ media_order }}">
@@ -173,7 +164,6 @@
 
             {%- when 'details_link' -%}
               {%- if block.settings.label != blank -%}
-                {%- comment -%} Pagina completa con la variante scelta: l'URL segue la parte aggiornata al cambio variante {%- endcomment -%}
                 <div data-product-part="details-link-{{ block.id }}" {{ block.shopify_attributes }}>
                   <a
                     href="{{ current_variant.url | default: featured.url }}"
@@ -198,7 +188,6 @@
   {% render 'vite-tag-deferred', entry: 'product.js', section_index: section.index %}
 
 {%- elsif request.design_mode -%}
-  {%- comment -%} Segnaposto solo nel theme editor: nel negozio pubblicato niente prodotti finti {%- endcomment -%}
   <div class="page-width grid items-start gap-8 py-8 md:py-16 lg:grid-cols-2 lg:gap-16">
     <div class="aspect-square overflow-hidden rounded-lg bg-surface {{ media_order }}">
       {{ 'product-1' | placeholder_svg_tag: 'size-full fill-subtle' }}

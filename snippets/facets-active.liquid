@@ -1,13 +1,6 @@
 {%- comment -%}
-  Filtri attivi come chip rimovibili (link url_to_remove) + "Cancella tutto". Condiviso da collezione e ricerca.
-  Senza JS sono link normali; con JS <product-facets> li intercetta (data-facets-link) e aggiorna i risultati.
-  Non stampa nulla se non ci sono filtri attivi.
-
-  Parametri:
-  - results: collection o search
-  - clear_url: URL senza filtri (mantiene ordinamento e ricerca)
-  - show_filter_label: true per mostrare anche il nome del filtro (es. "Colore: Rosso"), utile se valori
-    uguali compaiono in filtri diversi
+  Filtri attivi come chip (link url_to_remove, intercettati con JS da <product-facets>) e "Cancella tutto".
+  Parametri: results, clear_url, show_filter_label (per valori uguali in filtri diversi).
 
   Uso: {% render 'facets-active', results: collection, clear_url: clear_url, show_filter_label: true %}
 {%- endcomment -%}

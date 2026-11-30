@@ -1,15 +1,7 @@
 {%- comment -%}
-  Pagina articolo (templates/article.json): intestazione (ritorno al blog, tag, titolo, autore, data, tempo di
-  lettura), immagine in evidenza (LCP), contenuto, condivisione, autore, articolo precedente/successivo e commenti.
-
-  - Dati strutturati: filtro structured_data (schema.org Article); il percorso Home › Blog › Articolo è in
-    snippets/structured-data.liquid.
-  - Commenti (se attivi sul blog): {% form 'new_comment', article %} nativo, senza JS (hCaptcha automatico per i form
-    con action /blogs); esito dopo il ricaricamento con il messaggio che prende il focus (autofocus). Con la
-    moderazione il commento compare solo dopo l'approvazione: il messaggio lo dice. Elenco paginato (20 per pagina).
-  - Condivisione: <share-button> (frontend/entrypoints/share-button.js), solo con JS: condivisione nativa del
-    dispositivo o copia del link.
-  - Tempo di lettura: parole del contenuto / 200 al minuto (stima, arrotondata per eccesso).
+  Pagina articolo. BreadcrumbList in snippets/structured-data.liquid. Commenti con form nativo senza JS
+  (esito dopo il ricaricamento, messaggio con autofocus). Condivisione: frontend/entrypoints/share-button.js.
+  Tempo di lettura: parole / 200 al minuto.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -34,7 +26,7 @@
   {%- endif -%}
 
   <header class="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-    {%- comment -%} Con il percorso spento resta il link al blog, che sotto i 750px è anche ciò che mostra il percorso {%- endcomment -%}
+    {%- comment -%} Con il percorso spento resta il link al blog {%- endcomment -%}
     {%- if s.show_breadcrumbs -%}
       {% render 'breadcrumbs', align: 'center', class: 'w-full' %}
     {%- else -%}
@@ -71,7 +63,7 @@
             {{
               article.user.image
               | image_url: width: 80, height: 80, crop: 'center'
-              | image_tag: alt: '', class: 'size-8 rounded-full object-cover', loading: 'eager'
+              | image_tag: alt: '', class: 'size-8 rounded-round object-cover', loading: 'eager'
             }}
           {%- endif -%}
           {{ article.author | escape }}
@@ -136,7 +128,7 @@
           {{
             article.user.image
             | image_url: width: 128, height: 128, crop: 'center'
-            | image_tag: alt: '', class: 'size-16 shrink-0 rounded-full object-cover', loading: 'lazy'
+            | image_tag: alt: '', class: 'size-16 shrink-0 rounded-round object-cover', loading: 'lazy'
           }}
         {%- endif -%}
         <div class="flex flex-col gap-1">

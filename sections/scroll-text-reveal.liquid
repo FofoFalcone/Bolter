@@ -1,15 +1,8 @@
 {%- comment -%}
-  Frase del brand rivelata parola per parola durante lo scroll.
-  Riscrittura in JS vanilla dell'esempio Motion "Text scroll word reveal"
-  (https://motion.dev/examples/react-text-scroll-word-reveal).
-
-  - Le parole sono divise lato server; la frase completa resta leggibile per gli screen reader
-    (testo sr-only) mentre le parole animate sono aria-hidden.
-  - Con JS e movimento non ridotto: area sticky alta ~2 viewport, le parole passano da opache a piene.
-  - Senza JS o con prefers-reduced-motion: frase statica, completamente visibile.
-  Stile: utility Tailwind (nessun CSS dedicato); js-motion: = modalità animata, stessa condizione
-  di MOTION_QUERY nel JS. Le parole partono a opacity 15% (= START_OPACITY) per evitare un flash.
-  JS: frontend/entrypoints/scroll-text-reveal.js
+  Frase rivelata parola per parola con lo scroll (esempio Motion "Text scroll word reveal", in JS vanilla).
+  Frase intera in sr-only, parole animate aria-hidden. js-motion: = stessa condizione di MOTION_QUERY nel JS;
+  opacità iniziale 15% = START_OPACITY, tenerle allineate. JS: frontend/entrypoints/scroll-text-reveal.js.
+  Variante ombre nette: frontend/entrypoints/style-shadow-hard.css (classi scroll-text-reveal__*).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 
@@ -27,14 +20,14 @@
     <div class="flex items-center py-12 js-motion:sticky js-motion:top-0 js-motion:min-h-svh js-motion:py-12">
       <div class="page-width grid gap-8{% if section.settings.show_progress %} md:js-motion:grid-cols-[1px_minmax(0,1fr)] md:js-motion:gap-12{% endif %}">
         {%- if section.settings.show_progress -%}
-          <div class="relative hidden h-28 w-px overflow-hidden bg-border md:js-motion:block" aria-hidden="true">
+          <div class="scroll-text-reveal__track relative hidden h-28 w-px overflow-hidden bg-border md:js-motion:block" aria-hidden="true">
             <span class="scroll-text-reveal__progress-bar absolute inset-0 origin-top scale-y-0 bg-foreground"></span>
           </div>
         {%- endif -%}
 
         <div class="max-w-4xl">
           {%- if section.settings.kicker != blank -%}
-            <p class="mb-6 text-body-sm font-semibold text-muted">{{ section.settings.kicker | escape }}</p>
+            <p class="scroll-text-reveal__kicker mb-6 text-body-sm font-semibold text-muted">{{ section.settings.kicker | escape }}</p>
           {%- endif -%}
 
           <h2 class="{{ heading_class }} text-headings">

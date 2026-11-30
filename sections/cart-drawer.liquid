@@ -1,9 +1,6 @@
 {%- comment -%}
-  Carrello a cassetto: section statica resa nel layout quando Impostazioni tema → Carrello = "Cassetto".
-  <dialog> nativo aperto con showModal(): focus intrappolato, Esc, sfondo inerte e ritorno del focus
-  sono gestiti dal browser; closedby="any" chiude anche cliccando sullo sfondo.
-  Senza JS il cassetto non si apre: il link al carrello dell'header porta alla pagina carrello.
-  JS: frontend/entrypoints/cart.js (<cart-drawer>, <cart-items>) — CSS: frontend/entrypoints/cart.css
+  Carrello a cassetto: section statica resa nel layout. <dialog> nativo: focus, Esc e sfondo inerte dal browser.
+  JS: frontend/entrypoints/cart.js — CSS: frontend/entrypoints/cart.css
 {%- endcomment -%}
 {% render 'inline-css', entry: 'cart.css' %}
 
@@ -19,8 +16,7 @@
 
     <cart-items class="flex h-full flex-col" data-section-id="{{ section.id }}">
       {%- comment -%}
-        Standard event shopify:cart:view (Shopify) all'apertura del cassetto (trigger "dialog").
-        È dentro <cart-items>, così il payload è sempre quello del carrello aggiornato.
+        Dentro <cart-items>, così il payload di cart:view è sempre quello del carrello aggiornato.
       {%- endcomment -%}
       <s-view-event
         view-event-trigger="dialog"

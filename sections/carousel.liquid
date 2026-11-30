@@ -1,17 +1,8 @@
 {%- comment -%}
-  Carosello con slide miste: i prodotti di una collezione, singoli prodotti e immagini con testo, nell'ordine dei blocchi.
-  Codice originale con API native: dagli esempi "Carousel" di Motion+ solo le idee.
-
-  - Scorrimento nativo (scroll-snap): senza JS la traccia si scorre comunque, frecce e paginazione non compaiono.
-  - Larghezze in cqw sul contenitore: stessa griglia della pagina (--carousel-content) anche con il carosello a tutta
-    larghezza, dove le slide escono dalla griglia solo verso destra.
-  - Le immagini con testo hanno un'altezza minima dalle proporzioni scelte, calcolata su una slide normale anche per
-    quelle doppie (elemento [aria-hidden]), e si allungano con la riga: accanto alle card prodotto restano allineate.
-  - shopify:product:view: lo emette product-card quando la card entra nello schermo. Contesto `collection` anche per i
-    prodotti singoli: il campo è obbligatorio e questo è il valore previsto per una card in un elenco.
-  - Blocchi senza contenuto: nel negozio spariscono; nell'editor resta un segnaposto.
-  JS: frontend/entrypoints/carousel.js; effetti e barra: frontend/entrypoints/carousel-effects.js (solo se usati).
-  Slide immagine con testo: snippets/carousel-image-slide.liquid.
+  Carosello con slide miste (collezione, prodotti, immagini con testo). Codice originale: da Motion+ solo idee.
+  Scroll-snap nativo: senza JS la traccia scorre comunque. Larghezze in cqw sul contenitore (--carousel-content).
+  Evento product:view con contesto `collection` anche per i prodotti singoli: il campo è obbligatorio.
+  JS: frontend/entrypoints/carousel.js, carousel-effects.js (solo se usati). Slide: snippets/carousel-image-slide.liquid.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -47,9 +38,7 @@
     assign use_quick_view = true
   endif
 
-  # Immagini inserite a uno schermo dal carosello (snippets/deferred-media.liquid), come nella galleria: con
-  # loading="lazy" Chrome le scaricava a 0,4 s anche a ~3400px dall'alto, insieme alla foto della hero (Lighthouse
-  # mobile, 2026-11-11: ~173 KiB prima dell'LCP). Non nelle prime due section (con Section Rendering index è vuoto).
+  # deferred-media (CLAUDE.md → JavaScript); mai nelle prime due section. Con Section Rendering section.index è vuoto.
   assign defer_media = false
   if section.index > 2
     assign defer_media = true
@@ -68,12 +57,8 @@
   capture sizes
     echo '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 3rem) / ' | append: per_view | append: '), (min-width: 750px) calc((100vw - 3rem) / ' | append: per_view_md | append: '), calc((100vw - 3rem) / ' | append: per_view_mobile | append: ')'
   endcapture
-  comment
-    Card prodotto: larghezza esatta della slide, spazi tra le slide compresi (--carousel-slide). Senza gli spazi, 4 card
-    in una pagina da 1280px erano 308px invece di 296: con DPR 2 scaricavano 800 invece di 600. Le slide immagine
-    tengono `sizes` / `sizes_wide`: object-cover e l'effetto parallax (scale 1.15) mostrano la foto più grande della
-    slide, quindi il margine in più non è uno spreco.
-  endcomment
+  # Card prodotto: larghezza esatta della slide, spazi compresi. Le slide immagine tengono sizes più larghi: la
+  # parallasse (scale 1.15) mostra la foto più grande della slide
   assign gaps_lg = per_view | minus: 1 | times: s.gap
   assign gaps_md = per_view_md | minus: 1 | times: s.gap
   assign gaps_sm = per_view_mobile | times: 10 | round | minus: 10 | times: s.gap | divided_by: 10.0
@@ -101,16 +86,13 @@
     assign snap_class = ''
   endif
 
-  # Ingresso delle slide (data-animate-stagger sulla traccia): non nella prima section né con il coverflow
   assign animate_slides = true
   if section.index == 1 or effect == 'coverflow'
     assign animate_slides = false
   endif
 
-  # La traccia ha overflow-x: auto, quindi scorre anche in verticale se qualcosa esce dal suo padding.
-  # Coverflow e ombra delle card prodotto: verrebbero tagliati. Ingresso fade-up: le slide partono 24px più in basso,
-  # la traccia diventa scorrevole in verticale per la durata dell'animazione e cattura rotella e tocco, fermando lo
-  # scorrimento della pagina proprio mentre la section entra nello schermo. 24px di padding, compensati dai margini.
+  # overflow-x: auto taglia ciò che esce dal padding (coverflow, ombre) e con il fade-up la traccia diventa
+  # scorrevole in verticale e cattura la rotella: 24px di padding, compensati dai margini.
   assign track_padding_class = 'py-1 -my-1'
   if animate_slides or effect == 'coverflow' or settings.product_card_shadow != 'none'
     assign track_padding_class = 'py-6 -my-6'
@@ -137,7 +119,7 @@
     assign show_pagination = true
   endif
 
-  # Riga dei comandi. Con le frecce ai lati, da 750px sotto restano solo indicatore e pausa
+  # Con le frecce ai lati, da 750px nella riga sotto restano solo indicatore e pausa
   assign side_arrows = false
   if s.show_arrows and s.arrows_position == 'sides'
     assign side_arrows = true
@@ -159,7 +141,6 @@
 
   assign arrow_class = 'button button-neutral button-icon'
 
-  # Solo la prima schermata della prima section è caricata subito, e solo la sua prima immagine ha la priorità
   assign slide_index = 0
 -%}
 
@@ -373,11 +354,11 @@
               <template data-carousel-dot-template>
                 <button
                   type="button"
-                  class="group/dot flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
+                  class="group/dot flex size-6 items-center justify-center rounded-round focus-visible:outline-2 focus-visible:outline-primary"
                   aria-controls="{{ track_id }}"
                   aria-label="{{ 'sections.carousel.page' | t: page: '__page__', total: '__total__' | escape }}"
                 >
-                  <span class="block size-2 scale-(--dot-scale,1) rounded-full bg-foreground/50 transition-[scale,background-color] duration-200 ease-theme group-hover/dot:bg-foreground group-aria-[current=true]/dot:bg-foreground motion-reduce:transition-none"></span>
+                  <span class="block size-2 scale-(--dot-scale,1) rounded-round bg-foreground/50 transition-[scale,background-color] duration-200 ease-theme group-hover/dot:bg-foreground group-aria-[current=true]/dot:bg-foreground motion-reduce:transition-none"></span>
                 </button>
               </template>
               <p class="text-body-sm text-foreground/80 tabular-nums" aria-hidden="true" data-carousel-count hidden>
@@ -388,8 +369,8 @@
                 <span data-carousel-current>1</span> / <span data-carousel-total>{{ slide_index }}</span>
               </p>
             {%- when 'progress' -%}
-              <div class="h-1 max-w-64 flex-1 overflow-hidden rounded-full bg-foreground/15" aria-hidden="true">
-                <div class="h-full origin-left rounded-full bg-foreground" data-carousel-progress></div>
+              <div class="h-1 max-w-64 flex-1 overflow-hidden rounded-round bg-foreground/15" aria-hidden="true">
+                <div class="h-full origin-left rounded-round bg-foreground" data-carousel-progress></div>
               </div>
           {%- endcase -%}
 

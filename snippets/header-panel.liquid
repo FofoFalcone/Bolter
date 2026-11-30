@@ -1,19 +1,7 @@
 {%- comment -%}
-  Pannello di una voce del menu principale (sections/header.liquid, blocks/_header-mega-menu.liquid).
-
-  Popover nativo (attributo popover, aperto dai pulsanti con popovertarget): apertura, chiusura con Esc o
-  click esterno e un solo pannello aperto alla volta funzionano anche senza JS. frontend/scripts/header.js
-  aggiunge apertura al passaggio del mouse, posizione (--header-bottom, --panel-left) e stato dell'header.
-
-  - Desktop (da 990px): 'columns' e 'tiles' = mega menu a tutta larghezza sotto l'header; 'compact' = tendina sotto la voce.
-  - Mobile e tablet: lo stesso pannello è il secondo livello del menu: entra da destra sopra il cassetto, con "Indietro".
-  - Contenuto in entrata con un leggero ritardo progressivo (solo CSS, @starting-style).
-
-  Parametri:
-  - link: voce di 1° livello del menu (obbligatorio)
-  - layout: 'columns' (titoli di colonna + link), 'tiles' (riquadri con immagine), 'compact' (elenco)
-  - cards: HTML delle card promo (blocchi _header-menu-card), facoltativo
-  - attributes: attributi extra sul pannello (block.shopify_attributes)
+  Pannello di una voce del menu principale: popover nativo (funziona senza JS); da 990px mega menu o tendina,
+  sotto secondo livello del cassetto. Hover e posizione in frontend/scripts/header.js.
+  Parametri: link, layout ('columns'|'tiles'|'compact'), cards (HTML delle card promo), attributes.
 
   Uso: {% render 'header-panel', link: link, layout: 'columns' %}
 {%- endcomment -%}
@@ -48,7 +36,6 @@
   {{ attributes }}
 >
   <div class="flex flex-col gap-6 px-6 py-6{% if layout == 'compact' %} lg:p-0{% else %} lg:page-width lg:flex-row lg:gap-12 lg:py-10{% endif %}">
-    {%- comment -%} Mobile: ritorno al primo livello e titolo della voce {%- endcomment -%}
     <div class="flex flex-col items-start gap-4 lg:hidden">
       <button
         type="button"
@@ -63,7 +50,7 @@
     </div>
 
     <div class="flex flex-col gap-8 lg:flex-1{% if layout == 'compact' %} lg:gap-1{% endif %}">
-      {%- comment -%} Voce senza sottomenu con un blocco Mega menu: solo "Vedi tutto" e card, niente lista vuota {%- endcomment -%}
+      {%- comment -%} Una voce senza sottomenu può avere un mega menu (solo card) {%- endcomment -%}
       {%- if link.links.size > 0 -%}
       {%- case layout -%}
         {%- when 'tiles' -%}
@@ -195,7 +182,7 @@
     </div>
 
     {%- if cards != blank -%}
-      {%- comment -%} Card promo: scorrono in orizzontale su mobile, affiancate a destra su desktop (tra 990 e 1280px solo la prima, per lasciare spazio ai link) {%- endcomment -%}
+      {%- comment -%} Tra 990 e 1280px solo la prima card, per lasciare spazio ai link {%- endcomment -%}
       <div class="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] lg:mx-0 lg:snap-none lg:overflow-visible lg:p-0 lg:shrink-0 lg:max-xl:[&>*:nth-child(n+2)]:hidden">
         {{ cards }}
       </div>

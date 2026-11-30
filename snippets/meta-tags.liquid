@@ -1,9 +1,6 @@
 {%- comment -%}
-  Anteprime per social e app di messaggistica: Open Graph (Facebook, LinkedIn, WhatsApp, iMessage…) e Twitter/X.
-  Reso nel <head> del layout. Titolo, description e immagine dagli oggetti SEO di Shopify (page_title,
-  page_description, page_image: immagine del prodotto, della collezione, dell'articolo o quella di condivisione
-  impostata in Preferenze del negozio); URL = canonical della pagina (parametro `canonical`, quello calcolato dal
-  layout con il numero di pagina), altrimenti canonical_url.
+  Open Graph e Twitter/X nel <head>, dagli oggetti SEO di Shopify. URL = `canonical` del layout (con il numero
+  di pagina), altrimenti canonical_url.
 
   Uso: {% render 'meta-tags', canonical: seo_canonical %}
 {%- endcomment -%}

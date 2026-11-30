@@ -1,12 +1,6 @@
 {%- comment -%}
-  Testimonianze: citazioni di clienti con nome, dettaglio (città, da quanto sono clienti…), foto, valutazione e
-  prodotto acquistato facoltativi. Solo Liquid, nessun JS.
-
-  - Ogni citazione è un <figure> con <blockquote> e <figcaption>; la valutazione ha un testo per i lettori di schermo,
-    le stelle sono decorative.
-  - Sotto i 750px le card scorrono in orizzontale (la successiva si intravede); da 750px griglia a 2-4 colonne.
-  - Niente dati strutturati Review/AggregateRating: Google non li mostra per recensioni scelte e pubblicate dal
-    negozio stesso su di sé ("self-serving"). Le recensioni dei prodotti arrivano dalle app, nel metafield reviews.rating.
+  Testimonianze, solo Liquid. Niente dati strutturati Review: Google non li mostra per recensioni pubblicate
+  dal negozio su di sé ("self-serving").
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -45,9 +39,7 @@
 
   {%- if section.blocks.size > 0 -%}
     {%- comment -%}
-      data-scroll-region: sotto i 750px la lista scorre e diventa focusabile (frontend/scripts/scroll-regions.js).
-      pb-6 -mb-4 (stesso spazio di pb-2): l'ingresso fade-up sposta le card 24px in basso e, con overflow-x: auto,
-      senza quel padding la lista scorrerebbe in verticale durante l'animazione, catturando il tocco e fermando la pagina.
+      pb-6 -mb-4: senza, con il fade-up (24px) e overflow-x la lista scorrerebbe in verticale catturando il tocco.
     {%- endcomment -%}
     <ul
       class="-mx-(--page-gutter) -mb-4 flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:mb-0 md:grid md:grid-cols-[repeat(var(--columns-md),minmax(0,1fr))] md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]"
@@ -90,7 +82,7 @@
 
             <figcaption class="mt-auto flex items-center gap-3{% if s.align == 'center' %} flex-col{% endif %}">
               {%- if b.image != blank -%}
-                <div class="media-loading relative size-12 shrink-0 overflow-hidden rounded-full bg-surface">
+                <div class="media-loading relative size-12 shrink-0 overflow-hidden rounded-round bg-surface">
                   {{
                     b.image
                     | image_url: width: 96

@@ -1,25 +1,8 @@
 {%- comment -%}
-  Pannello dei filtri Search & Discovery (storefront filtering), condiviso da collezione e ricerca.
-
-  - Sotto i 990px: cassetto da sinistra = popover nativo (popover + popovertarget, si apre anche senza JS);
-    da 990px il popover è sempre visibile come barra laterale ('sidebar') o barra orizzontale di tendine ('toolbar').
-  - Senza JS: form GET con "Mostra N prodotti". Con JS (frontend/entrypoints/collection.js, <product-facets>)
-    ogni modifica aggiorna i risultati con la Section Rendering API: le parti marcate data-facets-part vengono
-    sostituite, gli id restano stabili (focus e gruppi aperti ripristinati).
-  - Tipi di filtro: list (valori come testo, swatch o immagine secondo filter.presentation), boolean, price_range.
-    Valori senza risultati disattivati (se non attivi); oltre 10 valori il resto è in "Mostra altri".
-  - Le etichette in data-filter-label / data-value-label servono a <product-facets> per il payload dello
-    standard event shopify:collection:update (productFilters).
-
-  Parametri:
-  - results: collection o search (filters, products_count / results_count)
-  - results_count: numero di prodotti con i filtri attuali (testo del pulsante "Mostra")
-  - section_id: id della section (id univoci)
-  - layout: 'sidebar' (default) o 'toolbar' (disposizione da 990px)
-  - action: URL del form (collection.url o routes.search_url)
-  - clear_url: URL senza filtri (mantiene ordinamento e ricerca)
-  - sort_by: ordinamento attuale, mantenuto nel form senza JS
-  - terms: termini di ricerca (solo nella ricerca: input nascosto q)
+  Filtri Search & Discovery di collezione e ricerca: popover nativo (cassetto sotto i 990px), form GET senza JS,
+  Section Rendering sulle parti data-facets-part con JS (frontend/entrypoints/collection.js). Id stabili: focus.
+  Parametri: results (collection|search), results_count, section_id, layout ('sidebar'|'toolbar'), action,
+  clear_url, sort_by, terms (solo ricerca).
 
   Uso: {% render 'facets-panel', results: collection, results_count: collection.products_count, section_id: section.id, layout: 'sidebar', action: collection.url, clear_url: clear_url, sort_by: collection.sort_by %}
 {%- endcomment -%}
@@ -34,7 +17,7 @@
   assign submit_id = 'FacetsSubmit-' | append: section_id
   assign visible_values = 10
 
-  # "Cancella tutto" solo con almeno un filtro attivo (stessa condizione di snippets/facets-active.liquid)
+  # Stessa condizione di snippets/facets-active.liquid
   assign has_active = false
   for filter in results.filters
     if filter.active_values.size > 0
@@ -134,7 +117,7 @@
             <span class="flex items-center gap-2">
               {{- filter.label | escape -}}
               {%- if active_count > 0 -%}
-                <span class="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-body-sm leading-5 font-semibold text-primary-foreground tabular-nums" aria-hidden="true">
+                <span class="inline-flex min-w-5 items-center justify-center rounded-round bg-primary px-1.5 text-body-sm leading-5 font-semibold text-primary-foreground tabular-nums" aria-hidden="true">
                   {{- active_count -}}
                 </span>
                 <span class="sr-only">({{ 'sections.collection.selected_count' | t: count: active_count }})</span>
@@ -170,9 +153,7 @@
                   assign min_id = group_id | append: '-min'
                   assign max_id = group_id | append: '-max'
 
-                  # Slider: unità intere da 0 al prezzo più alto arrotondato per eccesso (raggiungibile con step 1).
-                  # Posizioni iniziali in % sulla stessa scala dello slider (centesimi / unità = percentuale):
-                  # nessun salto all'avvio del JS.
+                  # Massimo arrotondato per eccesso (raggiungibile con step 1); posizioni in % già qui: nessun salto col JS
                   assign slider_max = filter.range_max | divided_by: 100.0 | ceil
                   assign slider_min_value = min_value | default: 0
                   assign slider_max_value = max_value | default: slider_max
@@ -188,7 +169,7 @@
                   endif
                   assign min_money = filter.min_value.value | default: 0 | money
                   assign max_money = filter.max_value.value | default: filter.range_max | money
-                  # Placeholder: solo testo da leggere, nel formato del negozio (36,50). range_max resta col punto per max e URL
+                  # Placeholder nel formato del negozio (36,50); max e URL vogliono il punto
                   assign max_placeholder = filter.range_max | money_without_currency | strip_html
                 -%}
                 <fieldset class="flex flex-col gap-3" data-facets-price>
@@ -196,17 +177,12 @@
 
                   {%- if slider_max > 0 -%}
                     {%- comment -%}
-                      Slider a due maniglie (linee guida UX di Shopify: slider + campi numerici): componente del tema
-                      <price-range> (frontend/scripts/price-range.js, pattern WAI-ARIA "Multi-Thumb Slider"). Solo con
-                      JS; non invia nulla: collection.js lo sincronizza con i campi Da/A, che restano quelli inviati.
-                      Maniglia a un estremo = nessun limite su quel lato. Maniglie centrate sui valori: sia la parte
-                      colorata sia le maniglie stanno nella barra rientrata di 10px per lato (metà maniglia).
-                      Transizioni di posizione solo per i tocchi sulla barra e i tasti: niente ritardo mentre si trascina.
+                      Lo slider non invia nulla: collection.js lo sincronizza con i campi Da/A. Niente transizione di
+                      posizione mentre si trascina (ritardo).
                     {%- endcomment -%}
                     {%- capture thumb_class -%}
-                      absolute top-1/2 size-5 -translate-1/2 cursor-grab touch-none rounded-full border-2 border-primary bg-background shadow-200 transition-[left,scale] duration-150 ease-theme before:absolute before:-inset-3 before:content-[''] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing data-front:z-10 group-data-dragging/range:transition-[scale] motion-reduce:transition-none
+                      absolute top-1/2 size-5 -translate-1/2 cursor-grab touch-none rounded-round border-2 border-primary bg-background shadow-200 transition-[left,scale] duration-150 ease-theme before:absolute before:-inset-3 before:content-[''] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing data-front:z-10 group-data-dragging/range:transition-[scale] motion-reduce:transition-none
                     {%- endcapture -%}
-                    {%- comment -%} --tooltip-x segue la maniglia: a inizio barra l'etichetta è allineata a sinistra, a fine barra a destra, e resta nel pannello {%- endcomment -%}
                     {%- capture thumb_value_class -%}
                       tooltip tabular-nums group-data-dragging/range:in-data-front:opacity-100
                     {%- endcapture -%}
@@ -217,8 +193,8 @@
                       data-currency="{{ cart.currency.iso_code }}"
                       data-price-range
                     >
-                      <div class="absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2 cursor-pointer rounded-full bg-border" data-price-range-track>
-                        <div class="absolute inset-y-0 right-[calc(100%-var(--range-max))] left-(--range-min) rounded-full bg-primary transition-[left,right] duration-150 ease-theme group-data-dragging/range:transition-none motion-reduce:transition-none"></div>
+                      <div class="absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2 cursor-pointer rounded-round bg-border" data-price-range-track>
+                        <div class="absolute inset-y-0 right-[calc(100%-var(--range-max))] left-(--range-min) rounded-round bg-primary transition-[left,right] duration-150 ease-theme group-data-dragging/range:transition-none motion-reduce:transition-none"></div>
                         <span
                           id="{{ min_id }}-thumb"
                           class="{{ thumb_class }} left-(--range-min)"
@@ -306,10 +282,6 @@
                   <p class="text-body-sm text-muted">
                     {{- 'sections.collection.price_max' | t: price: range_max_money -}}
                   </p>
-                  {%- comment -%}
-                    Importo non valido (negativo, oltre il massimo): collection.js mostra il messaggio, lo collega al campo
-                    con aria-describedby e imposta aria-invalid; i risultati non si aggiornano finché non è corretto.
-                  {%- endcomment -%}
                   <p id="{{ group_id }}-error" class="text-body-sm text-danger-foreground" role="alert" data-price-error hidden>
                     {{- 'sections.collection.price_invalid' | t -}}
                   </p>
@@ -317,10 +289,8 @@
 
               {%- else -%}
                 {%- liquid
-                  # list e boolean: filter.values contiene tutti i valori (per boolean: vero e falso, se presenti)
                   assign values = filter.values
 
-                  # "Mostra altri" aperto se uno dei valori nascosti è attivo
                   assign more_open = false
                   for filter_value in values offset: visible_values
                     if filter_value.active
@@ -373,13 +343,8 @@
     </div>
 
     {%- comment -%}
-      Azioni: sempre nel cassetto; da 990px solo senza JS (con JS i risultati si aggiornano a ogni modifica).
-      Con JS "Mostra N prodotti" chiude il cassetto: i risultati sono già aggiornati.
-      Sempre in colonna, con l'azione principale in basso sotto il pollice: i pulsanti non vanno a capo e affiancati non
-      ci stanno nel cassetto (331px contro 279 a 375px di schermo). A riga con un flex-wrap la disposizione cambierebbe
-      con il numero di prodotti nell'etichetta, a ogni filtro.
-      "Cancella tutto" è una parte aggiornata anche se vuota: il contenitore deve esistere perché il link possa
-      comparire al primo filtro. Quando sparisce il focus passa a "Mostra N prodotti" (id stabile, collection.js).
+      In colonna: affiancati i pulsanti non ci stanno nel cassetto, e con flex-wrap la disposizione cambierebbe a ogni
+      filtro. La parte "clear" esiste anche vuota, perché il link possa comparire al primo filtro.
     {%- endcomment -%}
     <div class="flex flex-col gap-2 border-t border-border bg-background px-6 py-3 lg:mt-4 lg:border-0 lg:p-0 lg:js:hidden">
       <div class="contents" data-facets-part="clear">

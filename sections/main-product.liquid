@@ -1,13 +1,7 @@
 {%- comment -%}
-  Pagina prodotto (templates/product.json).
-  Layout: galleria a sinistra (carosello scroll-snap su mobile; griglia o foto grande con miniature da 990px; lightbox al clic),
-  informazioni a destra (sticky su desktop) composte da blocchi riordinabili dal merchant. Stile: token Simple Design System.
-
-  Funziona senza JS: varianti con <select name="id"> nativo, aggiunta al carrello con form verso /cart/add.
-  JS (frontend/entrypoints/product.js → frontend/scripts/product-page.js): varianti con Section Rendering
-  API (option_values), aggiunta al carrello senza ricaricare, animazione "vola nel carrello". Le parti
-  aggiornate al cambio variante hanno l'attributo data-product-part.
-  Selettore varianti, quantità e form sono snippet condivisi con l'anteprima rapida (sections/quick-view.liquid).
+  Pagina prodotto. Funziona senza JS (<select name="id">, form verso /cart/add).
+  JS: frontend/entrypoints/product.js → frontend/scripts/product-page.js; al cambio variante sostituisce le parti
+  data-product-part. Snippet condivisi con l'anteprima rapida (sections/quick-view.liquid).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -17,8 +11,8 @@
 -%}
 
 {%- comment -%}
-  Percorso di navigazione fuori da <product-page>: i combined listings sostituiscono tutto il prodotto, e la collezione
-  di provenienza deve restare (product-page.js aggiorna solo il nome del prodotto, [data-breadcrumb-current]).
+  Fuori da <product-page>: i combined listings sostituiscono tutto il prodotto, e la collezione di provenienza
+  deve restare (product-page.js aggiorna solo [data-breadcrumb-current]).
 {%- endcomment -%}
 {%- if section.settings.show_breadcrumbs -%}
   <div class="page-width pt-6 md:pt-8">
@@ -26,10 +20,6 @@
   </div>
 {%- endif -%}
 
-{%- comment -%}
-  Standard event shopify:product:view (Shopify): <s-view-event> lo emette quando l'elemento entra in pagina.
-  display: contents → nessun effetto sul layout.
-{%- endcomment -%}
 <s-view-event
   class="contents"
   view-event-payload='{{ product | standard_event_data: "view", context: "page" | escape }}'
@@ -44,16 +34,14 @@
   data-product-handle="{{ product.handle }}"
 >
   {%- comment -%}
-    Dati della variante corrente nel formato degli standard events: letti dal JS dopo il cambio variante
-    per risolvere l'evento shopify:product:select.
+    Letti dal JS dopo il cambio variante per risolvere shopify:product:select.
   {%- endcomment -%}
   <script type="application/json" data-product-part="event-data" data-product-event-data>
     {{ product | standard_event_data: "view", context: "page" }}
   </script>
-  {%- comment -%} Regione live stabile (fuori dalle parti sostituite): prezzo e disponibilità dopo il cambio variante {%- endcomment -%}
+  {%- comment -%} Regione live fuori dalle parti sostituite {%- endcomment -%}
   <p class="sr-only" aria-live="polite" data-product-status></p>
 
-  {%- comment -%} Galleria (snippets/product-gallery.liquid, condivisa con il prodotto in evidenza) {%- endcomment -%}
   {% render 'product-gallery',
     product: product,
     featured_media: featured_media,
@@ -62,7 +50,6 @@
     eager: true
   %}
 
-  {%- comment -%} Informazioni: blocchi in ordine scelto dal merchant {%- endcomment -%}
   <accordion-group
     allow-multiple
     class="flex flex-col gap-6 [--accordion-gap:--spacing(6)]{% if section.settings.sticky_info %} lg:sticky lg:top-8 lg:self-start{% endif %}"
@@ -94,9 +81,8 @@
             <div class="flex flex-col gap-1" data-product-part="price">
               {% render 'price', product: product, variant: current_variant, size: 'lg' %}
               {%- comment -%}
-                Shop Pay a rate: il prezzo è fuori dal form d'acquisto, quindi un secondo form come da documentazione.
-                Sta nella parte aggiornata al cambio variante, così il campo id è sempre quello giusto. Se Shop Pay a
-                rate non è attivo o non è disponibile nel paese, Shopify non mostra nulla.
+                Shop Pay a rate: il prezzo è fuori dal form d'acquisto, quindi un secondo form (documentazione);
+                nella parte aggiornata al cambio variante, così il campo id resta giusto.
               {%- endcomment -%}
               {%- if block.settings.show_installments and current_variant != blank -%}
                 {%- assign installments_form_id = 'ProductInstallments-' | append: section.id -%}

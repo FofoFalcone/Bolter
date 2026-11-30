@@ -1,21 +1,8 @@
 {%- comment -%}
-  Attributi del carrello (snippets/cart-summary.liquid, pagina e cassetto): confezione regalo, messaggio regalo, data di
-  consegna preferita. Si attivano da Impostazioni tema → Carrello; con tutti spenti non stampa nulla. I valori arrivano
-  nei dettagli dell'ordine in admin e non aggiungono costi.
-
-  - Senza JS: i campi puntano al form del carrello (attribute form) e si salvano con "Aggiorna carrello" o al checkout.
-    L'hidden prima della casella invia un valore vuoto se non è spuntata: un valore vuoto rimuove l'attributo.
-  - Con JS: <cart-attributes> (frontend/entrypoints/cart.js) salva con cart/update.js ed emette
-    shopify:cart:attributes-update.
-  - Chiavi fisse in italiano: sono il nome che il merchant legge nell'ordine, non devono cambiare con la lingua del
-    cliente. Non sono testo mostrato al cliente.
-  - Il messaggio regalo si mostra solo con la confezione spuntata (CSS, group-has-checked), o sempre se la
-    confezione non è attiva.
-  - Una data salvata e ormai troppo vicina non viene riproposta: il campo vuoto la rimuove al checkout.
-
-  Parametri:
-  - section_id: id della section (il form è "CartForm-<section_id>")
-  - collapsed: true per i campi richiudibili (cassetto)
+  Attributi del carrello (Impostazioni tema → Carrello); senza JS legati al form con `form`, con JS <cart-attributes>.
+  L'hidden prima della casella invia un vuoto se non è spuntata, che rimuove l'attributo.
+  Chiavi fisse in italiano: sono i nomi che il merchant legge nell'ordine, non testo per il cliente.
+  Parametri: section_id (form "CartForm-<section_id>"), collapsed (cassetto).
 
   Uso: {% render 'cart-attributes', section_id: section.id, collapsed: true %}
 {%- endcomment -%}
@@ -121,7 +108,7 @@
               data-attribute="{{ date_key }}"
               data-attribute-date
             >
-            {%- comment -%} Su bg-surface: foreground/80, come il resto del riepilogo {%- endcomment -%}
+            {%- comment -%} Su bg-surface: foreground/80, non text-muted {%- endcomment -%}
             <p id="CartDeliveryDateHint-{{ section_id }}" class="text-body-sm text-foreground/80">
               {{- 'sections.cart.attributes.delivery_date_hint' | t -}}
             </p>
@@ -129,7 +116,7 @@
         {%- endif -%}
 
         <p id="{{ error_id }}" class="text-body-sm text-danger-foreground empty:hidden" role="alert" data-attributes-error></p>
-        {%- comment -%} min-h: la riga è sempre riservata, il testo di stato non sposta il riepilogo {%- endcomment -%}
+        {%- comment -%} min-h: il testo di stato non sposta il riepilogo {%- endcomment -%}
         <p class="hidden min-h-5 text-body-sm text-foreground/80 js:block" role="status" data-attributes-status></p>
       </div>
     {%- endcapture -%}

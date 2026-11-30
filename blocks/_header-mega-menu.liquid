@@ -1,10 +1,6 @@
 {%- comment -%}
-  Contenuto del mega menu di una voce del menu principale (solo nella section header).
-  Collega la voce per titolo: i link restano quelli del menu Shopify (Contenuti → Menu), il blocco sceglie
-  il layout del pannello e aggiunge le card promo (blocchi figli _header-menu-card).
-  L'id del setting è "title" di proposito: il theme editor usa heading/title/text come nome del blocco
-  nell'elenco, così ogni Mega menu si riconosce dalla sua voce (es. "Skincare") e non resta "Mega menu".
-  Il pannello è lo snippet header-panel; il pulsante che lo apre è nella section (stesso id).
+  Collegato alla voce del menu per titolo: i link restano quelli del menu Shopify.
+  Setting "title" di proposito: l'editor lo usa come nome del blocco nell'elenco.
 {%- endcomment -%}
 {%- liquid
   assign key = block.settings.title | handleize
@@ -32,11 +28,7 @@
     attributes: block.shopify_attributes
   %}
 {%- elsif request.design_mode -%}
-  {%- comment -%}
-    Solo nell'editor: il blocco non è ancora collegato (voce vuota o inesistente). L'avviso elenca le voci
-    di primo livello da copiare; sta nel contenitore degli avvisi dell'header (sotto l'header, sopra la
-    pagina), quindi non sposta il layout. Cliccandolo si seleziona il blocco.
-  {%- endcomment -%}
+  {%- comment -%} Blocco non collegato: avviso nel contenitore degli avvisi dell'header, non sposta il layout {%- endcomment -%}
   {%- capture menu_items -%}
     {%- for link in section.settings.menu.links -%}
       «{{ link.title | escape }}»{% unless forloop.last %}, {% endunless %}

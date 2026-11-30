@@ -1,14 +1,8 @@
 {%- comment -%}
-  Risultati della ricerca predittiva. Non si aggiunge dal theme editor (niente preset): Shopify la renderizza
-  su /search/suggest?q=…&section_id=predictive-search (Predictive Search API + Section Rendering API) e
-  frontend/scripts/predictive-search.js la inserisce nel pannello di ricerca dell'header.
-
-  - Elenco unico role="listbox" con gruppi (suggerimenti, prodotti, collezioni, pagine e articoli):
-    ogni risultato è un link con role="option" e id, navigabile con le frecce dal campo (aria-activedescendant).
-    Il ruolo sta sull'<a> (dentro <li role="presentation">): un link dentro un'opzione sarebbe un elemento
-    interattivo annidato (axe "nested-interactive"). Opzione attiva con contorno visibile, non solo uno sfondo.
-  - Mai il "body" delle risorse: nei negozi multilingua mescola le lingue (indicazione Shopify).
-  - Comparsa dei risultati con leggero ritardo progressivo (solo CSS, @starting-style).
+  Risultati della ricerca predittiva: solo Section Rendering su /search/suggest, inseriti da
+  frontend/scripts/predictive-search.js nel pannello dell'header. Niente preset.
+  role="option" sull'<a>, non sul <li>: un link dentro un'opzione è un interattivo annidato (axe).
+  Mai il "body" delle risorse: nei negozi multilingua mescola le lingue.
 {%- endcomment -%}
 {%- if predictive_search.performed -%}
   {%- liquid
@@ -18,7 +12,7 @@
     assign collections = resources.collections
     assign pages = resources.pages
     assign articles = resources.articles
-    # I tipi senza risultati possono essere nil (non elenchi vuoti): conteggi con il filtro size, che vale 0 su nil
+    # I tipi senza risultati possono essere nil: size vale 0 su nil
     assign query_count = queries | size
     assign product_count = products | size
     assign collection_count = collections | size
@@ -40,7 +34,6 @@
   {%- endcapture -%}
 
   <div data-predictive-results data-total="{{ total }}" data-terms="{{ terms }}">
-    {%- comment -%} Testo per la regione live del pannello (frontend/scripts/predictive-search.js) {%- endcomment -%}
     <p hidden data-predictive-announcement>{{ 'general.predictive_search.results_count' | t: count: total }}</p>
 
     {%- if total == 0 -%}
@@ -55,7 +48,6 @@
         aria-label="{{ 'general.predictive_search.results_label' | t }}"
         class="grid gap-8{% if side_count > 0 and product_count > 0 %} lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-12{% endif %}"
       >
-        {%- comment -%} Colonna sinistra: suggerimenti di ricerca, collezioni, pagine e articoli {%- endcomment -%}
         {%- if side_count > 0 -%}
           {%- comment -%} -mx-3: testi allineati al bordo, lo sfondo di hover/selezione sporge verso l'esterno {%- endcomment -%}
           <div class="-mx-3 flex flex-col gap-6">
@@ -133,7 +125,7 @@
                       class="{{ option_class }} flex flex-col"
                     >
                       {{- article.title | escape -}}
-                      {%- comment -%} text-foreground/80: resta ≥ 4.5:1 anche sullo sfondo bg-surface di hover e selezione {%- endcomment -%}
+                      {%- comment -%} Non text-muted: sotto 4.5:1 sullo sfondo di hover/selezione {%- endcomment -%}
                       <span class="text-body-sm text-foreground/80">{{ article.blog.title | escape }}</span>
                     </a>
                   </li>
@@ -143,9 +135,8 @@
           </div>
         {%- endif -%}
 
-        {%- comment -%} Prodotti: griglia con immagine, titolo e prezzo {%- endcomment -%}
         {%- if product_count > 0 -%}
-          {%- comment -%} Etichetta fuori dalla griglia (allineata alle immagini); <ul> di presentazione: opzioni dentro il gruppo {%- endcomment -%}
+          {%- comment -%} <ul> di presentazione: le opzioni devono stare direttamente nel gruppo {%- endcomment -%}
           <div
             role="group"
             aria-labelledby="PredictiveSearchProducts"
@@ -193,7 +184,7 @@
       </div>
     {%- endif -%}
 
-    {%- comment -%} Tutti i risultati nella pagina di ricerca (anche con zero risultati: la pagina suggerisce alternative) {%- endcomment -%}
+    {%- comment -%} Anche con zero risultati: la pagina di ricerca suggerisce alternative {%- endcomment -%}
     <div class="mt-8 border-t border-border pt-4">
       {%- comment -%} Stesso effetto di Invio nel campo senza un risultato attivo {%- endcomment -%}
       <a
