@@ -1,9 +1,6 @@
 {%- comment -%}
-  FAQ accordion: domande e risposte come blocchi.
-  Basata sull'esempio Motion "Accordion" (https://motion.dev/examples/js-accordion),
-  adattata con <details>/<summary> nativi: funziona anche senza JS, Motion anima apertura e chiusura.
-  Componente condiviso: snippets/accordion-item.liquid + frontend/entrypoints/accordion.js
-  (CSS in frontend/styles/accordion.css, dentro theme.css: pochi byte, niente richiesta che blocca il rendering)
+  FAQ con <details> nativi (esempio Motion "Accordion"): funziona senza JS.
+  Componente condiviso: snippets/accordion-item.liquid + frontend/entrypoints/accordion.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 
@@ -31,7 +28,6 @@
             assign open_item = true
           endif
         -%}
-        {%- comment -%} Titoli senza salti: domande h3 sotto il titolo della section (h2), altrimenti h2 {%- endcomment -%}
         {%- if section.settings.heading != blank -%}
           {%- assign question_tag = 'h3' -%}
         {%- else -%}

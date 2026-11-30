@@ -1,13 +1,7 @@
 /**
- * Punti sull'immagine — custom element <shop-the-look> (sections/shop-the-look.liquid).
- *
- * Punti e righe sono link alla pagina prodotto; qui si aggiungono:
- * - clic: anteprima rapida (<quick-view> della section), partendo dalla miniatura se è visibile;
- *   se quick-view.js non è ancora caricato, o con Ctrl/Cmd, resta la navigazione del link;
- * - passaggio del puntatore o focus: punto e riga dello stesso prodotto si evidenziano insieme (data-active)
- *   e il contenuto dell'anteprima parte in anticipo;
- * - theme editor: il blocco selezionato evidenzia il suo punto;
- * - ingresso nello schermo: tre impulsi per far notare i punti (meno di 5 secondi, WCAG 2.2.2), una volta sola.
+ * Punti sull'immagine: custom element <shop-the-look> (sections/shop-the-look.liquid). Punti e righe sono link
+ * alla pagina prodotto: finché quick-view.js non è arrivato, o con Ctrl/Cmd, resta la navigazione.
+ * Gli impulsi all'ingresso durano meno di 5 secondi e partono una volta sola (WCAG 2.2.2: nessuna pausa richiesta).
  */
 
 import { animate } from 'motion/mini';
@@ -73,7 +67,7 @@ class ShopTheLook extends HTMLElement {
     if (this.querySelector(`[data-hotspot="${event.detail.blockId}"]`)) this.setActive(event.detail.blockId);
   };
 
-  /** <quick-view> della section, quando definito (quick-view.js si carica a parte). */
+  // quick-view.js si carica a parte: null finché non è definito
   get quickView() {
     const element = this.dataset.quickView && document.getElementById(this.dataset.quickView);
     return element && typeof element.show === 'function' ? element : null;

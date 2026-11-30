@@ -1,18 +1,8 @@
 /**
- * Galleria della pagina prodotto — custom element <product-media> (sections/main-product.liquid).
- *
- * Sta dentro la parte [data-product-part="media"]: al cambio variante viene sostituita e si reinizializza da sola.
- * - Carosello (sotto i 990px, e anche sopra con il layout a miniature): contatore, frecce e miniature seguono
- *   l'elemento al centro. Lo scorrimento resta nativo.
- * - Clic su un'immagine: lightbox (frontend/scripts/product-lightbox.js). Il codice si scarica all'intenzione di aprirlo
- *   (puntatore sopra, tocco o focus), così al clic è già pronto; se non arriva si apre l'immagine stessa.
- * - Video e modelli 3D (snippets/product-media-item.liquid): il player si inserisce al clic. Ne gira uno solo alla
- *   volta e si ferma quando esce dalla vista (linee guida Shopify sui media). YouTube e Vimeo si fermano con
- *   postMessage: i loro iframe accettano i comandi perché Shopify li genera con l'API attiva.
- * - Modelli 3D: <model-viewer> e "Vedi nel tuo spazio" sono funzioni di Shopify, caricate con Shopify.loadFeatures solo
- *   se il prodotto ne ha.
- *
- * Senza JS i pulsanti non si vedono (js:…), i video sono in <noscript> e la galleria si scorre comunque.
+ * <product-media>: galleria prodotto, dentro [data-product-part="media"] (sostituita al cambio variante). Carosello
+ * nativo, lightbox scaricato all'intenzione di aprirlo, player inseriti al clic: uno solo alla volta, fermo fuori
+ * vista (linee guida Shopify). YouTube/Vimeo si fermano con postMessage (Shopify genera gli iframe con l'API attiva).
+ * 3D e AR con Shopify.loadFeatures solo se il prodotto ne ha.
  */
 
 import { prefersReducedMotion } from './reduced-motion.js';
@@ -21,11 +11,11 @@ import { watchCenteredItem } from './centered-item.js';
 const MODEL_VIEWER_UI_CSS = 'https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css';
 const YOUTUBE_PAUSE = '{"event":"command","func":"pauseVideo","args":""}';
 const VIMEO_PAUSE = '{"method":"pause"}';
-const VISIBLE_RATIO = 0.5; // Sotto questa quota in vista, il video si ferma
+const VISIBLE_RATIO = 0.5; // sotto questa quota in vista il video si ferma
 
 const loadLightbox = () => import('./product-lightbox.js');
 
-/** Una funzione di Shopify (window.Shopify.loadFeatures, da content_for_header). */
+/** Shopify.loadFeatures arriva da content_for_header. */
 function loadFeature(name) {
   return new Promise((resolve, reject) => {
     if (!window.Shopify?.loadFeatures) {
@@ -60,7 +50,7 @@ class ProductMedia extends HTMLElement {
 
     this.addEventListener('click', this.onClick, { signal });
     for (const type of ['pointerover', 'pointerdown', 'focusin']) this.addEventListener(type, this.onIntent, { signal });
-    // `play` non risale il DOM ma si cattura
+    // `play` non risale il DOM: si cattura
     this.addEventListener('play', this.onPlay, { signal, capture: true });
 
     if (this.items.length > 1) this.itemObserver = watchCenteredItem(this.list, (index) => this.setIndex(index));
@@ -94,8 +84,8 @@ class ProductMedia extends HTMLElement {
     const itemRect = item.getBoundingClientRect();
     const listRect = this.list.getBoundingClientRect();
     const offset = itemRect.left + itemRect.width / 2 - (listRect.left + listRect.width / 2);
-    // scrollTo, non scrollBy: con lo snap obbligatorio uno scorrimento relativo aggancia lo snap successivo nella sua
-    // direzione anche per mezzo pixel (misure frazionarie delle slide all'85%); uno assoluto aggancia il più vicino
+    // scrollTo, non scrollBy: con lo snap obbligatorio uno scorrimento relativo, anche di mezzo pixel, aggancia lo
+    // snap successivo; uno assoluto quello più vicino
     this.list.scrollTo({ left: this.list.scrollLeft + offset, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   }
 
@@ -108,7 +98,7 @@ class ProductMedia extends HTMLElement {
     if (!element) return;
 
     this.pauseAll();
-    // L'iframe parte da solo: il clic è già la scelta del cliente. Nel frammento non ha ancora caricato nulla
+    // Autoplay: il clic è già la scelta del cliente
     if (element.matches('iframe')) {
       const url = new URL(element.src);
       url.searchParams.set('autoplay', '1');
@@ -120,7 +110,7 @@ class ProductMedia extends HTMLElement {
     button.remove();
     this.observePlayer(element);
 
-    if (element.matches('video')) element.play().catch(() => {}); // Rifiutato dal browser: restano i controlli nativi
+    if (element.matches('video')) element.play().catch(() => {}); // rifiutato: restano i controlli nativi
     if (element.matches('model-viewer')) this.setupModel(element);
     element.focus({ preventScroll: true });
   }
@@ -176,7 +166,7 @@ class ProductMedia extends HTMLElement {
       if (window.ShopifyXR) addModels();
       else document.addEventListener('shopify_xr_initialized', addModels, { once: true, signal: this.abort.signal });
     } catch (error) {
-      console.error('[product-media] realtà aumentata non disponibile', error); // Il pulsante resta nascosto
+      console.error('[product-media] realtà aumentata non disponibile', error); // il pulsante resta nascosto
     }
   }
 

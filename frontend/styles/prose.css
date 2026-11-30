@@ -1,14 +1,7 @@
 /*
- * Testi richtext del merchant (descrizioni di prodotto e collezione, testi delle section, FAQ): utility `prose` del
- * tema al posto del plugin @tailwindcss/typography. Il plugin generava stili per decine di elementi e varianti
- * (circa 2 kB gzip nel CSS globale, caricato su ogni pagina); qui solo ciò che un richtext Shopify può contenere.
- *
- * Stessa interfaccia del plugin, il markup non cambia:
- * - classi `prose prose-theme` (colori del tema in prose-theme, frontend/styles/components.css);
- * - colori nelle variabili --tw-prose-*, sovrascrivibili dal markup (es. [--tw-prose-body:var(--color-muted)]);
- * - varianti prose-p:, prose-ul:, prose-ol:, prose-li:, prose-headings:, prose-a: (es. prose-p:max-w-2xl).
- * Dimensione e interlinea vengono dalle utility di testo del contenitore (text-body, text-subheading…): le
- * spaziature sono in em e le seguono. Selettori in :where(), come nel plugin: qualsiasi utility li sovrascrive.
+ * `prose` al posto di @tailwindcss/typography, troppo pesante per il CSS globale: solo ciò che un richtext Shopify
+ * può contenere, stessa interfaccia del plugin (--tw-prose-*, varianti prose-*:).
+ * Spaziature in em: seguono la utility di testo del contenitore. Selettori in :where(): qualsiasi utility vince.
  */
 
 @custom-variant prose-p (& :where(p));
@@ -154,7 +147,7 @@
     max-width: 100%;
   }
 
-  /* In fondo: i selettori hanno tutti la stessa specificità, e prima di p, ul, h2… queste due regole non avrebbero effetto */
+  /* In fondo: a parità di specificità, prima di p, ul, h2… non avrebbero effetto */
   & > :where(:first-child) {
     margin-top: 0;
   }

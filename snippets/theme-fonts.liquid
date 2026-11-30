@@ -14,9 +14,8 @@
 -%}
 
 {%- comment -%}
-  Preload dei pesi usati in prima schermata: testo (400), pulsanti e barra annunci (600), titoli (peso scelto).
-  Il 600 senza preload veniva scoperto dal CSS con priorità massima: Lighthouse lo contava tra le risorse che
-  bloccano il primo disegno (report mobile del 2026-11-11). Ogni file una volta sola (gli URL si confrontano).
+  Preload di 400, 600 e peso dei titoli: senza, il 600 si scopre dal CSS e blocca il primo disegno.
+  Ogni file una volta sola (gli URL si confrontano).
 {%- endcomment -%}
 {%- unless body_font.system? -%}
   {%- liquid

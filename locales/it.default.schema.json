@@ -1071,6 +1071,20 @@
         "color_scheme": {
           "label": "Schema di colori",
           "info": "Gli schemi si modificano in Impostazioni tema → Colori."
+        },
+        "layout": {
+          "label": "Disposizione",
+          "info": "Con le disposizioni diverse da \"Testo sulla foto\" il testo sta su un fondo pieno dello schema di colori e la foto in una cornice o a lato.",
+          "options": {
+            "overlay": "Testo sulla foto",
+            "block": "Blocco di colore con foto",
+            "framed": "Foto incorniciata",
+            "split": "Divisa con etichetta"
+          }
+        },
+        "sticker": {
+          "label": "Etichetta",
+          "info": "Testo breve a cavallo tra testo e foto, es. \"Nuovo drop\". Vuota = nessuna etichetta."
         }
       },
       "presets": {

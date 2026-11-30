@@ -1,15 +1,7 @@
 /**
- * Collezioni in tab — custom element <collection-tabs>.
- *
- * Adattato dall'esempio Motion "Tab select" (https://motion.dev/examples/js-tab-select):
- * - pattern ARIA tabs (frecce, Home/End, roving tabindex, attivazione automatica);
- * - indicatore che scorre sotto la tab attiva animato con motion/mini
- *   (l'esempio usa animateLayout del pacchetto completo, molto più pesante);
- * - i prodotti della nuova tab entrano a onda dal centro della griglia (stagger con `grid`,
- *   come nell'esempio "Stagger grid");
- * - prefers-reduced-motion: cambio istantaneo.
- *
- * Caricato dalla section con {% render 'vite-tag', entry: 'collection-tabs.js' %}.
+ * Collezioni in tab: <collection-tabs> (sections/collection-tabs.liquid). Adattato dall'esempio Motion "Tab select":
+ * pattern ARIA tabs con roving tabindex; indicatore con motion/mini invece di animateLayout (pacchetto completo,
+ * molto più pesante); card della nuova tab a onda dal centro (esempio "Stagger grid").
  */
 
 import { animate } from 'motion/mini';
@@ -17,15 +9,14 @@ import { stagger } from 'motion';
 
 const TRANSITION = { duration: 0.3, ease: [0.4, 0, 0.2, 1] };
 
-// Copia locale, non import da reduced-motion.js: l'import aggiungeva un file all'entrypoint (5 → 6), cioè una
-// richiesta in più per una riga (misurato il 2026-11-11).
+// Copia locale, non import da reduced-motion.js: l'import aggiunge un file (una richiesta) all'entrypoint
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 class CollectionTabs extends HTMLElement {
   connectedCallback() {
     this.tablist = this.querySelector(':scope > [role="tablist"]');
-    if (!this.tablist) return; // una sola collezione: niente tab
+    if (!this.tablist) return;
 
     this.tabs = Array.from(this.tablist.querySelectorAll('[role="tab"]'));
     this.panels = this.tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
@@ -39,13 +30,11 @@ class CollectionTabs extends HTMLElement {
     this.tablist.addEventListener('keydown', this.handleKeydown);
     document.addEventListener('shopify:block:select', this.handleBlockSelect);
 
-    // Stato iniziale: solo scritture. L'indicatore si posiziona alla prima notifica del ResizeObserver
     const selected = this.tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
     this.select(Math.max(0, selected), { animated: false });
 
-    // Misure delle tab lette solo qui, a layout appena calcolato (la prima notifica arriva prima del primo paint):
-    // in connectedCallback, dopo le scritture di select(), forzerebbero il layout della pagina ancora in costruzione.
-    // Osservate anche le singole tab: con il font caricato cambiano larghezza anche se la barra no (scorre).
+    // Misure solo nel ResizeObserver (prima del primo paint): qui, dopo le scritture, forzerebbero il layout.
+    // Anche le singole tab: col font caricato cambiano larghezza anche se la barra (che scorre) no.
     this.resizeObserver = new ResizeObserver(() => this.measureTabs());
     this.resizeObserver.observe(this.tablist);
     for (const tab of this.tabs) this.resizeObserver.observe(tab);
@@ -86,8 +75,7 @@ class CollectionTabs extends HTMLElement {
   select(index, { animated = true, focus = false } = {}) {
     if (index === this.current) return;
     const shouldAnimate = animated && !prefersReducedMotion();
-    // Letture prima delle scritture: colonne dalla griglia ancora visibile (stesse classi in ogni pannello).
-    // Lette dopo aver mostrato il nuovo pannello forzerebbero il layout.
+    // Colonne lette dal pannello ancora visibile (stesse classi), prima delle scritture: dopo forzerebbero il layout
     const columns = shouldAnimate ? this.countColumns(this.panels[this.current]) : 1;
     this.current = index;
 
@@ -105,10 +93,8 @@ class CollectionTabs extends HTMLElement {
     if (shouldAnimate) {
       const grid = this.panels[index].querySelector('.collection-tabs__grid');
       const items = grid.querySelectorAll('.collection-tabs__item');
-      // Le card del primo pannello compaiono anche allo scroll (data-animate-scroll, animations.js): entrate con il
-      // cambio di tab, non devono animarsi una seconda volta quando arrivano nello schermo
+      // Già entrate col cambio di tab: non devono animarsi di nuovo allo scroll
       items.forEach((item) => item.removeAttribute('data-animate-scroll'));
-      // Onda dal centro della griglia (esempio Motion "Stagger grid")
       animate(
         items,
         { opacity: [0, 1], scale: [0.92, 1] },
@@ -121,23 +107,18 @@ class CollectionTabs extends HTMLElement {
     }
   }
 
-  /** Colonne della griglia di un pannello visibile, dal CSS attuale. */
   countColumns(panel) {
     const grid = panel?.querySelector('.collection-tabs__grid');
     if (!grid) return 1;
     return Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
   }
 
-  /** Dal ResizeObserver: tutte le letture, poi la scrittura dell'indicatore. */
   measureTabs() {
     this.tabBoxes = this.tabs.map((tab) => ({ left: tab.offsetLeft, width: tab.offsetWidth }));
     this.moveIndicator({ animated: false });
   }
 
-  /**
-   * Posizione dalla cache di measureTabs(): qui si arriva dopo le scritture di select(). La tab attiva cambia solo
-   * colore (aria-selected:text-neutral), quindi le misure restano valide al cambio di tab.
-   */
+  /** Misure in cache: la tab attiva cambia solo colore, quindi restano valide al cambio di tab. */
   moveIndicator({ animated }) {
     const box = this.tabBoxes?.[this.current];
     if (!box || !this.indicator) return;

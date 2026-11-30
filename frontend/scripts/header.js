@@ -1,36 +1,18 @@
 /**
- * Header del negozio — custom element <site-header> (sections/header.liquid).
- * Importato staticamente da frontend/entrypoints/theme.js: l'header è su ogni pagina.
+ * <site-header> (sections/header.liquid), importato da theme.js. Il markup funziona senza JS (popover nativi,
+ * <details>): qui apertura al passaggio del mouse, posizione dei pannelli, header a scomparsa e trasparente,
+ * ricerca caricata all'intenzione, filtro dei paesi, blocchi del theme editor, --header-height.
  *
- * Il markup funziona senza JS: menu mobile con <details>, pannelli delle voci come popover nativi
- * (snippet header-panel). Qui solo i miglioramenti:
- * - pannelli: apertura al passaggio del mouse con un breve ritardo (data-hover-open, solo mouse: sul touch
- *   resta il tocco), posizione sotto l'header (--header-bottom) e sotto la voce (--panel-left, tendine
- *   compatte), stato su <site-header data-menu-open="mega|compact"> per il velo sulla pagina;
- * - evidenziazione del menu desktop che scorre tra le voci e resta su quella aperta;
- * - menu mobile: blocco dello scroll della pagina, Esc chiude e riporta il focus, chiusura passando a desktop;
- * - header "a scomparsa" (data-sticky="scroll-up"): nascosto scorrendo verso il basso, visibile risalendo;
- * - header trasparente sopra la hero: data-solid quando deve tornare pieno (la trasparenza è decisa in CSS);
- * - ricerca: il modulo della ricerca predittiva si scarica solo all'intenzione di cercare;
- * - paese/lingua: filtro dell'elenco dei paesi;
- * - theme editor: selezionando un blocco Mega menu (o una sua card) il pannello si apre;
- * - altezza dell'header in --header-height su :root (default in frontend/styles/tokens.css);
- * - avatar di <shopify-account> da cliente connesso (account-avatar.js);
- * - <shopify-account> montato all'intenzione per i clienti non connessi (account-deferred.js).
- * Animazioni solo CSS (frontend/styles/header.css e utility nel markup): nessuna libreria su ogni pagina.
- *
- * Layout: niente misure all'avvio (connectedCallback gira mentre la pagina fa il primo layout, e ogni lettura lo
- * forzava). Altezze e posizione di scroll iniziale dal ResizeObserver (dalle entry, nella prima callback della
- * pagina, quando il layout è appena stato calcolato), hero sotto l'header da un IntersectionObserver; negli eventi
- * le letture vengono prima delle scritture, e gli attributi cambiano solo quando cambia lo stato.
+ * Layout: niente misure in connectedCallback (forzerebbero il primo layout): misure dal ResizeObserver e
+ * dall'IntersectionObserver; negli eventi prima le letture, poi le scritture, solo se lo stato cambia.
  */
 
 import { refineAccountAvatar } from './account-avatar.js';
 import { setupDeferredAccount } from './account-deferred.js';
 import { wrapFocus } from './focus-wrap.js';
 
-const DESKTOP_QUERY = '(min-width: 990px)'; // = breakpoint lg: da qui menu orizzontale, sotto il cassetto
-// --header-height predefinita in frontend/styles/tokens.css (da tenere allineata): 4.5rem + 1px, 5rem + 1px da 750px
+const DESKTOP_QUERY = '(min-width: 990px)'; // = breakpoint lg
+// Allineata a --header-height di tokens.css
 const HEADER_HEIGHT_DEFAULT = { narrow: 4.5, wide: 5 }; // rem, più 1px di bordo
 const HEADER_HEIGHT_WIDE_QUERY = '(width >= 46.875rem)';
 const SCROLL_THRESHOLD = 8; // px di scroll minimi per cambiare stato (evita tremolii)
@@ -53,12 +35,9 @@ class SiteHeader extends HTMLElement {
     this.drawer?.addEventListener('toggle', () => this.onDrawerToggle(), { signal });
     document.addEventListener('keydown', (event) => this.onKeydown(event), { signal });
     this.desktopQuery.addEventListener('change', () => this.onBreakpointChange(), { signal });
-    // Direttamente nell'evento: i browser lo inviano al più una volta per fotogramma, all'inizio dell'aggiornamento
-    // della pagina e prima dei requestAnimationFrame. Qui le letture (window.scrollY, posizione del pannello aperto)
-    // trovano il layout ancora pulito; in un requestAnimationFrame arrivavano dopo gli stili scritti dalle animazioni
-    // legate allo scroll (Motion, Lenis) e lo forzavano.
+    // Nell'evento, non in un requestAnimationFrame: lì le letture arriverebbero dopo gli stili scritti da Motion e
+    // Lenis e forzerebbero il layout.
     window.addEventListener('scroll', () => this.onScroll(), { passive: true, signal });
-    // Posizione di partenza (per l'header a scomparsa): letta alla prima notifica del ResizeObserver (onResize)
 
     this.panels.forEach((panel) => {
       panel.addEventListener('beforetoggle', (event) => event.newState === 'open' && this.positionPanel(panel), { signal });
@@ -76,9 +55,6 @@ class SiteHeader extends HTMLElement {
     document.addEventListener('shopify:block:select', (event) => this.onBlockSelect(event, true), { signal });
     document.addEventListener('shopify:block:deselect', (event) => this.onBlockSelect(event, false), { signal });
 
-    // --header-height su :root (es. hero "Tutto lo schermo"), aggiornata se l'header cambia altezza; altezza
-    // dell'header per l'header a scomparsa e per quello trasparente. Si osserva anche <site-header> se non coincide
-    // con la section.
     this.resizeObserver = new ResizeObserver((entries) => this.onResize(entries));
     this.resizeObserver.observe(this.section);
     if (this.section !== this) this.resizeObserver.observe(this);
@@ -97,9 +73,8 @@ class SiteHeader extends HTMLElement {
   /* ------------------------------------------------------------- Altezza */
 
   /**
-   * Prima notifica subito dopo il primo layout: è il primo ResizeObserver della pagina (header.js è il primo modulo
-   * di theme.js), quindi qui il layout è ancora pulito e window.scrollY non lo ricalcola. Prima tutte le letture,
-   * poi le scritture: le callback degli altri observer (scrollbar-width.js, scroll-regions.js, section) vengono dopo.
+   * Primo ResizeObserver della pagina (header.js è il primo modulo di theme.js): qui il layout è pulito. Prima tutte
+   * le letture, poi le scritture, perché le callback degli altri observer vengono dopo.
    */
   onResize(entries) {
     this.lastScrollY ??= window.scrollY;
@@ -109,18 +84,16 @@ class SiteHeader extends HTMLElement {
       if (entry.target === this.section) sectionHeight = height;
       if (entry.target === this) this.ownHeight = Math.round(height);
     }
-    // Cassetto aperto e header che cambia altezza (es. rotazione dello schermo): lettura prima delle scritture
     const drawerBottom = this.drawer?.open ? this.measureHeaderBottom() : null;
     if (sectionHeight !== null) this.writeHeaderHeight(sectionHeight);
     if (drawerBottom !== null) this.writeHeaderBottom(drawerBottom);
-    // L'header trasparente torna pieno quando la hero passa sotto il suo bordo: margine dell'observer = altezza
+    // Il margine dell'observer della hero è l'altezza dell'header
     if (this.overlayTarget && this.ownHeight !== this.overlayHeight) this.observeOverlay();
   }
 
   /**
-   * Scrive --header-height solo se diversa da quella già in vigore. Finché l'header ha l'altezza predefinita di
-   * tokens.css (il caso normale) non scrive nulla: una variabile su :root ricalcola lo stile di tutta la pagina, e
-   * all'avvio rendeva forzate le misure degli observer successivi.
+   * Scrive --header-height solo se diversa da quella in vigore (anche dal default di tokens.css): una variabile su
+   * :root ricalcola lo stile di tutta la pagina.
    */
   writeHeaderHeight(height) {
     const root = document.documentElement;
@@ -128,7 +101,6 @@ class SiteHeader extends HTMLElement {
     const inline = root.style.getPropertyValue('--header-height');
     if (inline === value) return;
     if (!inline) {
-      // Lettura di solo stile (dimensione del rem), prima di qualsiasi scrittura
       const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
       const wide = window.matchMedia(HEADER_HEIGHT_WIDE_QUERY).matches;
       const fallback = (wide ? HEADER_HEIGHT_DEFAULT.wide : HEADER_HEIGHT_DEFAULT.narrow) * rem + 1;
@@ -151,12 +123,8 @@ class SiteHeader extends HTMLElement {
     return this.triggers.find((trigger) => trigger.getAttribute('popovertarget') === panel.id);
   }
 
-  /**
-   * Pannello sotto il bordo inferiore dell'header (che può essere sticky, nascosto o già scrollato).
-   * Tutte le misure prima delle scritture: scrivere --header-bottom e poi misurare la voce forzava il layout.
-   */
+  /** Pannello sotto il bordo dell'header. Tutte le misure prima delle scritture (altrimenti layout forzato). */
   positionPanel(panel) {
-    // Letture
     const bottom = this.measureHeaderBottom();
     let left = null;
     if (panel.dataset.headerPanel === 'compact') {
@@ -173,7 +141,6 @@ class SiteHeader extends HTMLElement {
       }
     }
 
-    // Scritture, solo se il valore cambia (durante lo scroll con un pannello aperto di solito resta uguale)
     this.writeHeaderBottom(bottom);
     if (left !== null && left !== this.panelLeft) {
       this.panelLeft = left;
@@ -181,12 +148,10 @@ class SiteHeader extends HTMLElement {
     }
   }
 
-  /** Bordo inferiore dell'header nella viewport (sotto la barra annunci, se è in vista). */
   measureHeaderBottom() {
     return Math.max(0, Math.round(this.getBoundingClientRect().bottom));
   }
 
-  /** --header-bottom per pannelli e cassetto mobile, scritta solo se cambia. */
   writeHeaderBottom(bottom) {
     if (bottom === this.headerBottom) return;
     this.headerBottom = bottom;
@@ -196,8 +161,7 @@ class SiteHeader extends HTMLElement {
   /** Stato letto dal DOM (gli eventi toggle arrivano dopo, anche passando da un pannello all'altro). */
   syncMenuState() {
     const open = this.openPanel;
-    // Prima l'evidenziazione, che misura le voci: le scritture qui sotto (rotazione della freccia, header mostrato)
-    // non ne cambiano le posizioni relative, ma misurando dopo forzavano il layout.
+    // Prima l'evidenziazione, che misura le voci: dopo le scritture forzerebbe il layout
     if (!this.pointerInNav) this.moveHighlight(open && this.triggerFor(open));
     this.triggers.forEach((trigger) => trigger.toggleAttribute('data-open', this.panelFor(trigger) === open));
     if (open) {
@@ -254,8 +218,7 @@ class SiteHeader extends HTMLElement {
     clearTimeout(this.closeTimer);
     this.closeTimer = setTimeout(() => {
       const open = this.openPanel;
-      // Si chiude da solo solo il pannello aperto dal passaggio del mouse: quelli aperti con clic, tocco o
-      // tastiera (e i selettori di paese/lingua) restano finché l'utente non li chiude. Mai con il focus dentro.
+      // Solo il pannello aperto dal mouse: quelli aperti con clic, tocco o tastiera restano. Mai con il focus dentro.
       if (open && open === this.openedByHover && !open.contains(document.activeElement)) open.hidePopover();
     }, delay);
   }
@@ -312,10 +275,7 @@ class SiteHeader extends HTMLElement {
 
   /* -------------------------------------------------------------- Ricerca */
 
-  /**
-   * Ricerca predittiva (frontend/scripts/predictive-search.js): il modulo si scarica all'intenzione di cercare
-   * (puntatore, focus o pressione sull'icona) o all'apertura del pannello, non al caricamento della pagina.
-   */
+  /** predictive-search.js si scarica all'intenzione di cercare o all'apertura del pannello. */
   setupSearch(signal) {
     const panel = document.getElementById('HeaderSearch');
     if (!panel?.querySelector('predictive-search[data-url]')) return;
@@ -330,7 +290,6 @@ class SiteHeader extends HTMLElement {
 
   /* --------------------------------------------------- Paese e lingua (filtro) */
 
-  /** Elenco dei paesi lungo: filtro per nome o codice ISO (data-name), separatore dei più usati nascosto filtrando. */
   setupLocalizationFilter(signal) {
     const input = this.querySelector('[data-localization-filter]');
     const list = this.querySelector('[data-localization-list]');
@@ -360,17 +319,13 @@ class SiteHeader extends HTMLElement {
 
   /* ------------------------------------------------------ Header trasparente */
 
-  /**
-   * La trasparenza è decisa in CSS (varianti overlay: in theme.css): qui solo quando tornare pieno
-   * (data-solid): hero già passata sotto l'header, menu o cassetto aperti, focus da tastiera nell'header.
-   */
+  /** La trasparenza è decisa in CSS (varianti overlay:): qui solo quando tornare pieno (data-solid). */
   setupOverlay(signal) {
     if (!this.hasAttribute('data-transparent')) return;
-    this.overlayTarget = null; // a ogni connessione: l'observer della hero va ricreato (disconnectedCallback)
+    this.overlayTarget = null; // a ogni connessione: l'observer della hero va ricreato
     this.findOverlayTarget();
     this.addEventListener('focusin', () => this.updateSolid(), { signal });
     this.addEventListener('focusout', () => requestAnimationFrame(() => this.updateSolid()), { signal });
-    // Theme editor: la hero può essere aggiunta, spostata o ricaricata
     document.addEventListener('shopify:section:load', () => (this.findOverlayTarget(), this.updateSolid()), { signal });
     document.addEventListener('shopify:section:reorder', () => (this.findOverlayTarget(), this.updateSolid()), { signal });
     this.updateSolid();
@@ -379,8 +334,7 @@ class SiteHeader extends HTMLElement {
   findOverlayTarget() {
     const target = document.querySelector('main > .shopify-section:first-child [data-header-overlay]');
     if (target === this.overlayTarget) return;
-    // Senza hero l'header è pieno; con una hero nuova si parte dall'header sopra di essa (pagina in cima), finché
-    // l'observer non dice dove si trova. Una hero ricaricata al suo posto tiene lo stato di prima.
+    // Hero nuova: si parte trasparenti finché l'observer non risponde; una hero ricaricata tiene lo stato
     if (!target) this.overlayPassed = true;
     else if (!this.overlayTarget) this.overlayPassed = false;
     this.overlayTarget = target;
@@ -388,11 +342,8 @@ class SiteHeader extends HTMLElement {
   }
 
   /**
-   * Hero passata sotto l'header = non interseca più l'area della finestra sotto l'header. IntersectionObserver
-   * invece di getBoundingClientRect a ogni scroll e all'avvio (che forzava il primo layout della pagina). Margine
-   * superiore negativo pari all'altezza di <site-header>, quindi l'observer si ricrea quando cambia (onResize);
-   * prima della prima misura resta lo stato iniziale. `root: document`: dentro l'iframe del theme editor la radice
-   * implicita sarebbe la finestra dell'editor, dove rootMargin non vale.
+   * Hero passata = non interseca più la finestra sotto l'header (margine negativo = altezza, observer ricreato
+   * quando cambia). `root: document`: nell'iframe del theme editor la radice implicita ignorerebbe rootMargin.
    */
   observeOverlay() {
     this.overlayObserver?.disconnect();
@@ -420,8 +371,7 @@ class SiteHeader extends HTMLElement {
   /* ------------------------------------------------------------- Menu mobile */
 
   onKeydown(event) {
-    // Sotto i 990px pannelli e cassetto coprono la pagina: Tab gira dentro quello in primo piano (il pannello
-    // aperto, altrimenti il cassetto). Da 990px tendine e mega menu restano non modali.
+    // Sotto i 990px pannelli e cassetto coprono la pagina: Tab gira dentro quello in primo piano
     if (event.key === 'Tab' && !this.desktopQuery.matches) {
       wrapFocus(event, this.openPanel ?? (this.drawer?.open ? this.drawer : null));
       return;
@@ -434,12 +384,11 @@ class SiteHeader extends HTMLElement {
   onDrawerToggle() {
     const open = this.drawer.open;
     if (open) {
-      // Il cassetto arriva al fondo dello schermo partendo dal bordo dell'header, che con la barra annunci in vista
-      // è più in basso della sola altezza dell'header (lo scroll è bloccato finché resta aperto)
+      // Il bordo dell'header, non la sua altezza: la barra annunci può essere in vista
       this.writeHeaderBottom(this.measureHeaderBottom());
-      this.show(); // l'header deve restare visibile con il menu aperto
+      this.show();
     }
-    else this.hidePanels(); // chiudendo il cassetto si chiude anche il secondo livello
+    else this.hidePanels(); // anche il secondo livello
     this.updateSolid();
   }
 
@@ -451,12 +400,10 @@ class SiteHeader extends HTMLElement {
   /* ------------------------------------------------------- Header a scomparsa */
 
   onScroll() {
-    // Letture prima di ogni scrittura (posizione di scroll, poi il pannello aperto). L'header trasparente non
-    // si aggiorna qui: ci pensa l'IntersectionObserver della hero (observeOverlay).
+    // Letture prima di ogni scrittura. L'header trasparente lo segue observeOverlay.
     const open = this.openPanel;
     const scrollUp = this.dataset.sticky === 'scroll-up';
     const y = scrollUp ? window.scrollY : 0;
-    // Un pannello aperto segue il bordo dell'header (header non sticky che esce dallo schermo)
     if (open) this.positionPanel(open);
 
     if (!scrollUp) return;
@@ -473,7 +420,7 @@ class SiteHeader extends HTMLElement {
     else if (delta < 0) this.show();
   }
 
-  // Attributo scritto solo quando cambia: scorrendo, hide() arrivava a ogni fotogramma
+  // Attributo scritto solo quando cambia: hide() arriva a ogni fotogramma di scroll
   hide() {
     if (!this.section.hasAttribute('data-header-hidden')) this.section.setAttribute('data-header-hidden', '');
   }

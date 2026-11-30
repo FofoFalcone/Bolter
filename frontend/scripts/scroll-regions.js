@@ -1,18 +1,8 @@
 /**
- * Contenitori scorrevoli accessibili da tastiera (WCAG 2.1.1, regola axe/Lighthouse "scrollable-region-focusable").
- *
- * Un elenco che scorre in orizzontale (media del prodotto su mobile, scroll gallery come carosello) senza elementi
- * focusabili all'interno non si può scorrere da tastiera. Gli elementi [data-scroll-region] (con aria-label nel
- * markup) diventano focusabili (tabindex="0") solo quando scorrono davvero e non contengono già link o pulsanti:
- * su desktop, dove sono griglie o animati dallo scroll, non aggiungono passaggi inutili con Tab.
- *
- * Avvio: initScrollRegions(root) da theme.js, anche dopo shopify:section:load.
- *
- * Layout: le misure si leggono nella callback del ResizeObserver (dopo il layout), prima per tutti gli elenchi e poi
- * le scritture, e tabindex cambia solo se serve. Leggere e scrivere un elenco alla volta faceva ricalcolare il layout
- * a ogni elenco dopo il primo. L'observer nasce alla prima chiamata, dopo quello di scrollbar-width.js (theme.js):
- * le callback girano nell'ordine di creazione degli observer, e quelle che scrivono stili sulla radice devono venire
- * dopo le letture o le renderebbero forzate.
+ * [data-scroll-region] diventa focusabile (WCAG 2.1.1) solo se scorre davvero e non contiene già elementi focusabili:
+ * niente passaggi di Tab inutili dove è una griglia. initScrollRegions(root) da theme.js, anche dopo section:load.
+ * Prima le letture di tutti gli elenchi, poi le scritture. L'observer nasce dopo quello di scrollbar-width.js: le
+ * callback girano in ordine di creazione, e la sua scrittura sulla radice renderebbe forzate queste letture.
  */
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -24,9 +14,7 @@ function isScrollable(region) {
 let observer = null;
 
 function onResize(entries) {
-  // Letture
   const states = entries.map(({ target }) => [target, isScrollable(target) && !target.querySelector(FOCUSABLE)]);
-  // Scritture
   for (const [region, focusable] of states) {
     if (focusable) {
       if (region.getAttribute('tabindex') !== '0') region.tabIndex = 0;

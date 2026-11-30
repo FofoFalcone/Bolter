@@ -1,17 +1,7 @@
 {%- comment -%}
-  Slide "immagine con testo" della section carousel (blocco `image`). Separata dalla section perché le sue condizioni
-  la portavano oltre il limite di complessità di Theme Check.
-
-  Parametri:
-  - block: blocco `image` del carosello
-  - slide_class: classi della <li> (larghezza, snap)
-  - ratio_class: proporzioni minime della slide
-  - align: allineamento delle slide ('start' | 'center')
-  - per_view: slide per pagina da 990px
-  - effect: effetto del carosello
-  - sizes / sizes_wide: attributo sizes per la slide normale / doppia
-  - loading / fetchpriority: caricamento dell'immagine
-  - defer_media: true per inserire l'immagine solo quando la section si avvicina (snippets/deferred-media.liquid)
+  Slide "immagine con testo" del carousel, separata per il limite di complessità di Theme Check.
+  Parametri: block, slide_class, ratio_class, align ('start'|'center'), per_view, effect, sizes / sizes_wide,
+  loading / fetchpriority, defer_media.
 {%- endcomment -%}
 {%- liquid
   assign b = block.settings
@@ -26,7 +16,6 @@
     assign image_sizes = sizes_wide
   endif
 
-  # Sopra la foto i colori sono fissi; senza foto la slide segue la palette
   assign has_image = false
   if b.image != blank
     assign has_image = true
@@ -68,19 +57,16 @@
     assign has_button = true
   endif
 
-  # Parallasse su un contenitore che c'è da subito: con defer_media l'<img> arriva dopo che
-  # frontend/entrypoints/carousel-effects.js ha collegato l'effetto ([data-carousel-parallax])
+  # Parallasse su [data-carousel-parallax]: con defer_media l'<img> arriva dopo il collegamento dell'effetto
   assign image_class = 'absolute inset-0 size-full object-cover'
   if has_link and effect != 'parallax'
     assign image_class = image_class | append: ' transition-[scale] duration-500 ease-theme motion-safe:group-hover/slide:scale-105'
   endif
 
-  # Senza testo alternativo la foto è decorativa (titolo e link della slide la descrivono): alt=""
-  # esplicito, perché con un valore nil image_tag non scrive l'attributo (segnalato da Lighthouse)
+  # alt="" esplicito: con nil image_tag non scrive l'attributo
   assign slide_alt = b.image.alt | default: ''
   assign link_label = b.heading | default: b.image.alt
-  # Senza titolo né alt: nome del prodotto o della collezione a cui punta il link. "Scopri di più"
-  # da solo è un testo di link generico (Lighthouse SEO, link-text, 2026-11-11).
+  # Nome del prodotto o della collezione: "Scopri di più" da solo è un testo di link generico
   if link_label == blank and b.link contains '/products/'
     assign link_handle = b.link | split: '/products/' | last | split: '?' | first | split: '/' | first
     assign link_label = all_products[link_handle].title

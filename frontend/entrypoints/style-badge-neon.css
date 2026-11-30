@@ -1,12 +1,9 @@
 /*
- * Impostazioni tema → Stile → Forma dei badge → "Chip neon" (badge di snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ * Impostazioni tema → Stile → Forma dei badge → "Chip neon" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  *
- * Contorno e alone nel colore del badge, interno scuro e testo bianco, come un'insegna luminosa (stile Retro).
- * Interno e testo fissi, non dello schema: il badge sta sopra la foto, e un 75% di nero sotto il bianco tiene il
- * contrasto sopra i 4.5:1 su qualsiasi immagine (come i colori fissi sopra foto e video, CLAUDE.md). Il colore del
- * badge fa solo da contorno: come testo, su alcune palette (es. rosso scuro) non avrebbe contrasto sul nero.
- * "Esaurito" (data-badge-tone="neutral"): contorno bianco attenuato, senza alone.
+ * Interno nero al 75% e testo bianco fissi: sopra la foto tengono 4.5:1 su qualsiasi immagine. Il colore del badge
+ * fa solo da contorno: come testo, su alcune palette non avrebbe contrasto sul nero.
  */
 @layer theme, base, components, utilities;
 

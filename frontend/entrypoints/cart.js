@@ -1,23 +1,8 @@
 /**
- * Carrello — custom element <cart-items> (pagina carrello e cassetto) e <cart-drawer>.
- * Markup: sections/main-cart.liquid, sections/cart-drawer.liquid, snippets/cart-line-items.liquid,
- * snippets/cart-summary.liquid. Senza JS tutto funziona con il form verso routes.cart_url.
- *
- * <cart-items>
- * - quantità (input + pulsanti −/+) aggiornate con cart/change.js dopo una breve pausa (debounce);
- * - rimozione: il link url_to_remove viene intercettato; la riga si chiude con un'animazione
- *   (esempio Motion "Layout animation", con motion/mini) mentre la richiesta è in corso;
- * - nota per l'ordine salvata con cart/update.js;
- * - codici sconto: <cart-discount> (cart/update.js con `discount`, standard event shopify:cart:discount-update);
- * - attributi: <cart-attributes> (cart/update.js con `attributes`, standard event shopify:cart:attributes-update);
- * - dopo ogni modifica Shopify restituisce l'HTML aggiornato di header e carrelli (cart-api.js);
- * - barra della spedizione gratuita (snippets/cart-free-shipping.liquid): arriva già con il valore nuovo e qui si anima
- *   dal valore precedente, anche per le modifiche di app e prodotto che passano da renderCartSections.
- *
- * <cart-drawer>
- * - si apre dopo l'aggiunta al carrello (evento cart:item-added da product.js), cliccando il carrello
- *   dell'header e con l'azione standard Shopify.actions.openCart (app e agenti);
- * - <dialog> nativo: focus, Esc e sfondo inerte gestiti dal browser; animazioni in cart.css.
+ * Carrello: <cart-items> (pagina e cassetto), <cart-discount>, <cart-attributes>, <cart-drawer>.
+ * Markup: sections/main-cart.liquid, sections/cart-drawer.liquid, snippets/cart-*.liquid. Senza JS tutto
+ * funziona con il form verso routes.cart_url. Le chiamate passano da scripts/cart-api.js.
+ * Il cassetto è un <dialog> nativo; Shopify.actions.openCart è configurata in scripts/standard-events.js.
  */
 
 import { animate } from 'motion/mini';
@@ -38,7 +23,7 @@ const NOTE_DEBOUNCE_MS = 600;
 // Senza rimbalzo: a fine barra scoprirebbe un tratto vuoto a sinistra
 const PROGRESS_SPRING = { type: spring, visualDuration: 0.6, bounce: 0 };
 
-/** Testo della barra della spedizione gratuita, da annunciare insieme all'esito di una modifica. */
+/** Annunciato insieme all'esito di una modifica. */
 function freeShippingText() {
   return document.querySelector('[data-free-shipping-text]')?.textContent.trim().replace(/\s+/g, ' ') ?? '';
 }
@@ -70,7 +55,7 @@ class CartItems extends HTMLElement {
     return bar ? Number(bar.dataset.progress) : 0;
   }
 
-  /** La barra è appena stata sostituita con il valore nuovo: parte dal precedente, prima che il browser la disegni. */
+  /** La barra arriva già col valore nuovo: si anima dal precedente prima che il browser la disegni. */
   onSectionsRendered() {
     const from = this.shippingProgress;
     const to = this.currentShippingProgress();
@@ -110,7 +95,6 @@ class CartItems extends HTMLElement {
       'note',
       setTimeout(
         () =>
-          // shopify:cart:note-update (standard event)
           withCartEvent({
             target: this,
             eventClass: 'CartNoteUpdateEvent',
@@ -122,7 +106,6 @@ class CartItems extends HTMLElement {
     );
   }
 
-  /** Contesto per gli standard events: 'dialog' nel cassetto, 'cart' nella pagina carrello. */
   get eventContext() {
     return this.closest('dialog') ? 'dialog' : 'cart';
   }
@@ -142,7 +125,7 @@ class CartItems extends HTMLElement {
       if (step.dataset.quantityStep === 'up') input.stepUp();
       else input.stepDown();
       input.dispatchEvent(new Event('change', { bubbles: true }));
-      // Subito, senza aspettare la risposta del server: il debounce lascerebbe il pulsante attivo oltre il limite
+      // Subito: il debounce lascerebbe il pulsante attivo oltre il limite
       syncQuantitySteps(box);
     }
   }
@@ -156,7 +139,6 @@ class CartItems extends HTMLElement {
     const collapsing = quantity === 0 ? this.collapse(line) : null;
 
     try {
-      // shopify:cart:lines-update (standard event); cart/change.js restituisce il carrello completo
       const data = await withCartEvent({
         target: this,
         eventClass: 'CartLinesUpdateEvent',
@@ -173,7 +155,7 @@ class CartItems extends HTMLElement {
       document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
     } catch (error) {
       await collapsing;
-      // Ripristina lo stato reale del carrello, poi mostra l'errore sulla riga (se esiste ancora)
+      // Stato reale del carrello prima dell'errore: la riga può essere stata chiusa
       await refreshCartSections().catch(() => {});
       const restored = document.getElementById(line.id) ?? line;
       const box = restored.querySelector('[data-line-error]');
@@ -187,7 +169,6 @@ class CartItems extends HTMLElement {
     }
   }
 
-  /** Chiude la riga in altezza e opacità (esempio Motion "Layout animation"). */
   collapse(line) {
     if (prefersReducedMotion()) return Promise.resolve();
     const height = line.getBoundingClientRect().height;
@@ -201,12 +182,9 @@ class CartItems extends HTMLElement {
 }
 
 /**
- * Codici sconto (snippets/cart-discount.liquid): cart/update.js con `discount` = elenco completo dei codici
- * (sostituisce quelli presenti). shopify:cart:discount-update parte all'invio con lo stesso elenco; la promise si
- * risolve col carrello, dove un codice non applicabile ha applicable: false (non è un errore della richiesta).
- * Un codice non valido o non applicabile viene tolto subito dal carrello (senza evento: non è una scelta del
- * cliente) e spiegato sotto il campo. Il contenuto di <cart-items> viene ri-renderizzato a ogni modifica: il
- * messaggio e il focus si applicano al nuovo componente, ritrovato con l'id del campo.
+ * Codici sconto: `discount` è l'elenco completo (sostituisce i presenti). Un codice non applicabile non è un errore
+ * della richiesta (applicable: false): si toglie subito, senza evento (non è una scelta del cliente).
+ * <cart-items> viene ri-renderizzato: messaggio e focus vanno al nuovo componente, ritrovato con l'id del campo.
  */
 class CartDiscount extends HTMLElement {
   connectedCallback() {
@@ -272,7 +250,7 @@ class CartDiscount extends HTMLElement {
     this.update([...this.codes, code], { added: code });
   }
 
-  /** Applica l'elenco `codes`. `added`: codice appena inserito (da controllare); `announce`: messaggio di esito. */
+  /** `added`: codice appena inserito, da controllare. */
   async update(codes, { added = null, announce: message = '' } = {}) {
     if (this.getAttribute('aria-busy') === 'true') return;
     const inputId = this.input?.id;
@@ -305,7 +283,6 @@ class CartDiscount extends HTMLElement {
       this.setBusy(false);
     }
 
-    // Componente nuovo (ri-renderizzato) o lo stesso se la richiesta è fallita
     const current = (inputId && document.getElementById(inputId)?.closest('cart-discount')) || this;
     if (error) {
       if (added && current.input) current.input.value = added;
@@ -341,10 +318,8 @@ class CartDiscount extends HTMLElement {
 }
 
 /**
- * Attributi del carrello (snippets/cart-attributes.liquid): si salvano da soli con cart/update.js, senza ricaricare le
- * section per non perdere il cursore. La richiesta manda solo i campi del tema (Shopify unisce gli altri), mentre
- * shopify:cart:attributes-update vuole l'elenco completo finale, attributi delle app compresi.
- * Se un'altra modifica ri-renderizza <cart-items> mentre si scrive, il messaggio in sospeso viene salvato comunque.
+ * Attributi: salvati senza ricaricare le section, per non perdere il cursore. La richiesta manda solo i campi del
+ * tema (Shopify unisce gli altri), l'evento vuole l'elenco completo, attributi delle app compresi.
  */
 class CartAttributes extends HTMLElement {
   connectedCallback() {
@@ -357,6 +332,7 @@ class CartAttributes extends HTMLElement {
   disconnectedCallback() {
     this.removeEventListener('change', this.onChange);
     this.removeEventListener('input', this.onInput);
+    // Ri-rendering durante la digitazione: il messaggio in sospeso si salva comunque
     if (this.timer) this.enqueueSave();
   }
 
@@ -372,7 +348,7 @@ class CartAttributes extends HTMLElement {
     return this.querySelectorAll('[data-attribute]');
   }
 
-  /** Valori correnti dei campi. Senza confezione spuntata il messaggio non vale, anche se il testo resta nel campo. */
+  /** Senza confezione spuntata il messaggio non vale, anche se il testo resta nel campo. */
   collect() {
     const values = {};
     this.fields.forEach((field) => {
@@ -396,7 +372,7 @@ class CartAttributes extends HTMLElement {
     if (event.target.matches('[data-attribute]')) this.enqueueSave();
   }
 
-  /** Una richiesta alla volta: due modifiche ravvicinate non possono arrivare a Shopify in ordine inverso. */
+  /** Una richiesta alla volta: due modifiche ravvicinate non arrivano in ordine inverso. */
   enqueueSave() {
     clearTimeout(this.timer);
     this.timer = null;
@@ -440,7 +416,7 @@ class CartAttributes extends HTMLElement {
         if (other !== this) other.applyValues(next);
       });
     } catch {
-      // Stato precedente per casella e data; il messaggio resta nel campo, per non far riscrivere il cliente
+      // Il messaggio resta nel campo, per non far riscrivere il cliente
       this.applyValues(saved, { keepText: true });
       this.setStatus('');
       this.showError(this.dataset.error);
@@ -475,10 +451,8 @@ class CartDrawer extends HTMLElement {
 
     document.addEventListener('click', this.onDocumentClick);
     document.addEventListener('cart:item-added', this.open);
-    // Shopify.actions.openCart è configurata centralmente (frontend/scripts/standard-events.js)
 
-    // Uscendo dalla pagina (es. "Vai al carrello") il cassetto si chiude: tornando indietro, la pagina
-    // ripristinata dalla back/forward cache non deve riapparire con il cassetto aperto.
+    // La pagina ripristinata dal bfcache non deve riapparire con il cassetto aperto
     this.onPageHide = () => this.close();
     window.addEventListener('pagehide', this.onPageHide);
   }
@@ -502,7 +476,7 @@ class CartDrawer extends HTMLElement {
       this.close();
       return;
     }
-    // Il link al carrello dell'header apre il cassetto (Ctrl/Cmd+clic apre comunque la pagina)
+    // Ctrl/Cmd+clic apre comunque la pagina
     const trigger = event.target.closest('[data-header-cart]');
     if (trigger && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
       event.preventDefault();

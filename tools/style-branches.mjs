@@ -1,22 +1,13 @@
 /**
- * Branch degli stili del tema: uno per preset (style/essential, style/graphic, style/soft, style/editorial,
- * style/retro), sullo stesso negozio di sviluppo, con contenuti e immagini pensati per quello stile.
+ * Branch degli stili (style/<preset>): il codice si scrive solo su main e arriva con `update`; sugli stili si
+ * cambiano solo i contenuti. Mai un merge da uno stile a main.
  *
- * Regola: il codice si scrive solo su main e arriva negli stili con `update`; sui branch degli stili si cambiano solo
- * i contenuti (template, gruppi di section, impostazioni scelte nell'editor, testi). Mai un merge da uno stile a main.
+ *   npm run styles:setup    registra il merge driver "bolter-style" (una volta per clone: non viaggia col repository)
+ *   npm run styles:create   crea i branch mancanti da main con le impostazioni del preset (commit locale, niente push)
+ *   npm run styles:update   merge di main in ogni stile; con conflitti annulla e li elenca (niente push)
+ *   npm run styles:status   commit di main da portare e commit propri di ogni stile
  *
- * Uso:
- *   npm run styles:setup    registra il merge driver "bolter-style" (tools/style-merge.mjs) in .git/config.
- *                           Serve una volta per ogni clone: la configurazione dei driver non viaggia con il repository.
- *   npm run styles:create   crea i branch mancanti da main, con `current` di settings_data.json = valori del preset
- *                           dello stile (il negozio si apre già nello stile giusto). Commit locale, niente push.
- *   npm run styles:update   porta main in ogni branch di stile (merge). Si ferma e annulla il merge di uno stile se ci
- *                           sono conflitti, e li elenca. Niente push.
- *   npm run styles:status   commit di main non ancora portati in ogni stile, e commit propri dello stile.
- *
- * I branch si preparano in un worktree temporaneo (git worktree): la cartella del progetto e le sue modifiche non
- * vengono toccate. Unica eccezione: lo stile attualmente aperto nella cartella del progetto, aggiornato lì solo se
- * non ha modifiche non committate.
+ * Si lavora in worktree temporanei; lo stile aperto nel progetto si aggiorna lì solo se non ha modifiche.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -43,9 +34,8 @@ const currentBranch = () => git(['rev-parse', '--abbrev-ref', 'HEAD']);
 const isClean = (cwd = root) => git(['status', '--porcelain'], { cwd }) === '';
 
 /**
- * Percorso assoluto dello script: git lancia il driver nella cartella del merge, che può essere un worktree
- * temporaneo o un branch dove tools/style-merge.mjs non c'è ancora. Barre normali: git lo esegue con sh anche su
- * Windows. Se il progetto cambia cartella, rilanciare `npm run styles:setup`.
+ * Percorso assoluto: git lancia il driver nella cartella del merge, dove lo script può non esserci. Barre normali:
+ * git lo esegue con sh anche su Windows. Se il progetto cambia cartella, rilanciare `npm run styles:setup`.
  */
 function setup() {
   const driver = path.join(root, 'tools', 'style-merge.mjs').split(path.sep).join('/');
@@ -53,7 +43,6 @@ function setup() {
   git(['config', 'merge.bolter-style.driver', `node "${driver}" %O %A %B %P`]);
 }
 
-/** Esegue fn in un worktree temporaneo sul branch indicato (creato da `from` se serve), poi lo rimuove. */
 function inWorktree(branch, { from } = {}, fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bolter-style-'));
   fs.rmSync(dir, { recursive: true, force: true });
@@ -84,7 +73,7 @@ function create() {
       const { header, data, tail } = readSettings(dir);
       const preset = data.presets?.[style];
       if (!preset) fail(`Preset "${style}" non trovato in config/settings_data.json.`);
-      // Impostazioni della pagina = quelle del preset; restano le section e i contenuti già salvati in current
+      // Restano le section e i contenuti già salvati in current
       data.current = { ...data.current, ...structuredClone(preset) };
       fs.writeFileSync(path.join(dir, 'config/settings_data.json'), header + JSON.stringify(data, null, 2) + tail);
       git(['add', 'config/settings_data.json'], { cwd: dir });

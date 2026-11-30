@@ -1,15 +1,8 @@
 /**
- * Traduzioni dell'editor del tema: sposta i testi degli schema in locales/*.schema.json.
+ * Sposta i testi degli schema (sections, blocks, settings_schema.json) in locales/it.default.schema.json come
+ * chiavi "t:…" ed elenca quelle che mancano in en.schema.json. Idempotente.
  *
  * Uso: npm run schema:i18n
- *
- * Per ogni sections/*.liquid e blocks/*.liquid ({% schema %}) e per config/settings_schema.json:
- * - sostituisce i testi letterali (name, label, info, content, placeholder, opzioni, default dei
- *   campi di testo, valori dei preset) con chiavi "t:…";
- * - salva i testi originali (italiano, lingua di default) in locales/it.default.schema.json;
- * - elenca le chiavi che mancano in locales/en.schema.json (da tradurre a mano).
- *
- * Idempotente: i testi che iniziano già con "t:" non vengono toccati.
  */
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -20,12 +13,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_LOCALE = join(root, 'locales', 'it.default.schema.json');
 const EN_LOCALE = join(root, 'locales', 'en.schema.json');
 
-// Il sync del theme editor può aggiungere un commento "auto-generated" in testa ai file: non è JSON valido
+// Il sync del theme editor può aggiungere in testa un commento "auto-generated", che JSON.parse rifiuta
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8').replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '')) : {});
 const it = readJson(DEFAULT_LOCALE);
 const en = readJson(EN_LOCALE);
 
-// Tipi di setting il cui "default" è testo da tradurre (negli altri è un valore tecnico)
+// Negli altri tipi "default" è un valore tecnico, non testo
 const TEXT_DEFAULT_TYPES = new Set(['text', 'textarea', 'richtext', 'inline_richtext']);
 const TEXT_FIELDS = ['label', 'info', 'content', 'placeholder', 'unit'];
 
@@ -61,8 +54,8 @@ function convertSettings(settings = [], base) {
   for (const setting of settings) {
     let id = setting.id;
     if (!id) {
-      // Setting senza id (header, paragraph): numerati per tipo. Un testo nuovo salta le chiavi che contengono già un
-      // altro testo: un header inserito sopra quelli esistenti prenderebbe la loro chiave, e quindi il loro testo.
+      // Senza id: numerati per tipo, e un testo nuovo salta le chiavi occupate, altrimenti un header inserito sopra
+      // gli altri prenderebbe la loro chiave, e quindi il loro testo.
       const isNew = TEXT_FIELDS.some((field) => typeof setting[field] === 'string' && setting[field] && !setting[field].startsWith('t:'));
       const taken = () =>
         TEXT_FIELDS.some((field) => {
@@ -112,7 +105,7 @@ function convertSectionSchema(schema, base) {
   });
 }
 
-// --- Section e theme blocks (blocks/: chiavi "blocks.<nome>", es. _header-mega-menu → blocks.header_mega_menu) ---
+// --- Section e theme blocks ---
 const SCHEMA_RE = /(\{%-?\s*schema\s*-?%\})([\s\S]*?)(\{%-?\s*endschema\s*-?%\})/;
 
 for (const folder of ['sections', 'blocks']) {
@@ -140,8 +133,7 @@ const settingsSchema = JSON.parse(readFileSync(settingsPath, 'utf8'));
 const beforeSettings = converted;
 for (const group of settingsSchema) {
   if (group.name === 'theme_info') continue;
-  // Chiave del gruppo: quella già usata (se convertito), altrimenti il prefisso del primo setting
-  // (es. cart_type → "cart"), così le chiavi restano in inglese anche se il nome è in italiano.
+  // Chiave dal prefisso del primo setting (cart_type → "cart"): resta in inglese anche se il nome è in italiano
   const existingKey = group.name.startsWith('t:') ? group.name.slice(2).split('.')[1] : null;
   const firstId = group.settings?.find((s) => s.id)?.id;
   const base = `settings_schema.${existingKey ?? (firstId ? slug(firstId.split('_')[0]) : slug(group.name))}`;

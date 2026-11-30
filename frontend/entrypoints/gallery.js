@@ -1,31 +1,8 @@
 /**
- * Galleria animata — custom element <animated-gallery> (sections/gallery.liquid).
- *
- * Otto disposizioni 3D con trascinamento e inerzia, frecce, tastiera, scorrimento orizzontale del
- * trackpad e apertura dell'elemento dentro la galleria. Le molle usano la fisica di Motion
- * (frontend/scripts/spring-value.js): si interrompono afferrando di nuovo la galleria e partono con
- * la velocità del trascinamento.
- *
- * Disposizioni: un entrypoint ciascuna (frontend/entrypoints/gallery-<nome>.js, base comune in
- * frontend/scripts/gallery-arrangements.js), importato qui in modo dinamico. La section stampa anche il
- * vite-tag della disposizione scelta, così il file si scarica insieme a questo e l'import non aggiunge
- * richieste; nel theme editor, se cambia la disposizione, l'import lo scarica al momento.
- * Con una disposizione diversa sotto i 750px (config.arrangementMobile) si usa quella della larghezza
- * attuale e si passa all'altra quando la finestra attraversa il breakpoint (switchArrangement).
- * Finché la disposizione non è pronta resta visibile solo il primo elemento (gallery.css, data-ready).
- *
- * - Senza JS: carosello nativo con scroll-snap (markup della section).
- * - prefers-reduced-motion: stesse disposizioni, ma ogni spostamento è immediato (niente molle
- *   né inerzia) e i video non partono da soli.
- * - Griglia ripetuta: le celle oltre la prima copia sono cloni degli elementi (aria-hidden,
- *   fuori dall'ordine di tabulazione), ricreati quando cambia la dimensione della scena.
- * - Theme editor: la selezione di un blocco porta in primo piano l'elemento corrispondente.
- * - Swipe col tocco: niente inerzia nativa fantasma che "mangia" il tocco successivo (frontend/scripts/touch-fling.js).
- * - Card prodotto: il clic sulla card in primo piano apre l'anteprima rapida (<quick-view> della section,
- *   frontend/entrypoints/quick-view.js) partendo dalla card; il contenuto viene richiesto in anticipo
- *   quando il puntatore o il focus arrivano sulla card in primo piano.
- *
- * Caricato dalla section con {% render 'vite-tag', entry: 'gallery.js' %}.
+ * Galleria animata <animated-gallery> (sections/gallery.liquid): disposizioni 3D con trascinamento,
+ * molle di Motion, tastiera, trackpad e apertura dell'elemento. Una disposizione per entrypoint
+ * (gallery-<nome>.js), importata in modo dinamico; sotto i 750px può valerne un'altra.
+ * Senza JS è un carosello con scroll-snap; con movimento ridotto gli spostamenti sono immediati.
  */
 
 import { frame } from 'motion';
@@ -46,7 +23,7 @@ const ARRANGEMENTS = {
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-// Da qui in su vale "Disposizione", sotto "Disposizione su mobile" (breakpoint md del tema, come l'altezza della scena)
+// Sotto vale "Disposizione su mobile" (breakpoint md, come l'altezza della scena)
 const WIDE_QUERY = '(min-width: 750px)';
 const SPRING = { stiffness: 260, damping: 34, restDelta: 0.001, restSpeed: 0.01 };
 const OPEN_SPRING = { stiffness: 320, damping: 36, restDelta: 0.001 };
@@ -72,10 +49,7 @@ function applyPose(element, pose) {
   element.style.visibility = pose.opacity < 0.01 ? 'hidden' : '';
 }
 
-/**
- * Copia di un elemento (griglia ripetuta, lista e coverflow con ciclo): decorativa, cliccabile ma non
- * raggiungibile da tastiera. Nelle disposizioni lineari l'originale è sempre la card più vicina al centro.
- */
+/** Copia decorativa (griglia ripetuta, ciclo): cliccabile ma non raggiungibile da tastiera. */
 function makeClone(item) {
   const clone = item.cloneNode(true);
   for (const attribute of Array.from(clone.attributes)) {
@@ -110,7 +84,6 @@ class AnimatedGallery extends HTMLElement {
     this.config = JSON.parse(configScript.textContent);
     this.abort = new AbortController();
 
-    // Disposizione diversa sotto i 750px: si cambia al volo quando la finestra attraversa quella larghezza
     const { arrangement, arrangementMobile } = this.config;
     if (arrangementMobile && arrangementMobile !== arrangement) {
       this.wideQuery = window.matchMedia(WIDE_QUERY);
@@ -136,10 +109,7 @@ class AnimatedGallery extends HTMLElement {
     });
   }
 
-  /**
-   * Cambio di disposizione (finestra che attraversa i 750px): chiude l'elemento aperto, interrompe molle e
-   * trascinamento, toglie le copie della disposizione precedente e riparte dall'elemento in primo piano.
-   */
+  /** Finestra che attraversa i 750px: riparte dall'elemento in primo piano con la nuova disposizione. */
   switchArrangement(arrangement, options) {
     this.u.stop();
     this.v.stop();
@@ -177,7 +147,7 @@ class AnimatedGallery extends HTMLElement {
     this.isOpen = false;
     this.inView = false;
 
-    // Pausa dei video (WCAG 2.2.2): scelta dell'utente valida per tutta la galleria; con movimento ridotto in pausa
+    // Pausa dei video (WCAG 2.2.2), unica per la galleria
     this.videoToggle = this.querySelector('[data-gallery-video-toggle]');
     this.setVideosPaused(reducedMotion.matches);
 
@@ -206,11 +176,8 @@ class AnimatedGallery extends HTMLElement {
     this.addEventListener('focusin', this.onIntent, { signal });
     document.addEventListener('shopify:block:select', this.onBlockSelect, { signal });
 
-    // Misure dal ResizeObserver, mai lette all'avvio: la prima notifica arriva dopo il primo layout e prima
-    // del disegno (la galleria compare già disposta, come con una misura immediata), e le dimensioni vengono
-    // dalle entry, non da offsetWidth/clientWidth: niente layout forzato nemmeno se un altro observer della
-    // pagina ha appena scritto stili (es. --header-height di header.js). Si osserva anche il primo elemento,
-    // la cui misura dà larghezza e altezza di tutti.
+    // Misure solo dalle entry del ResizeObserver, mai lette all'avvio né con offsetWidth: niente layout
+    // forzato. Il primo elemento dà la misura di tutti.
     this.size = { width: 0, height: 0, stageWidth: 0, stageHeight: 0 };
     this.resizeObserver = new ResizeObserver(this.onResize);
     this.resizeObserver.observe(this.stage);
@@ -234,12 +201,7 @@ class AnimatedGallery extends HTMLElement {
 
   /* ------------------------------------------------------------ Misure e resa */
 
-  /**
-   * Dimensioni dalle entry del ResizeObserver (arrivano solo quelle cambiate: le altre restano in this.size).
-   * Arrotondate come offsetWidth (primo elemento, bordo compreso) e clientWidth (scena: senza bordi né padding,
-   * overflow-clip senza barra di scorrimento, quindi coincide con il content box). Ripiego sulle proprietà
-   * del DOM solo nei browser senza borderBoxSize/contentBoxSize.
-   */
+  /** Arrivano solo le entry cambiate. Arrotondate come offsetWidth/clientWidth (la scena non ha bordi né padding). */
   onResize = (entries) => {
     for (const entry of entries) {
       if (entry.target === this.stage) {
@@ -255,7 +217,6 @@ class AnimatedGallery extends HTMLElement {
     this.measure();
   };
 
-  /** Aggiorna il contesto dalle misure di elementi e scena; alla prima misura valida imposta lo stato iniziale. */
   measure() {
     const { width, height, stageWidth, stageHeight } = this.size;
     if (!width) return; // section nascosta: riprova il ResizeObserver quando diventa visibile
@@ -273,8 +234,7 @@ class AnimatedGallery extends HTMLElement {
     };
     ctx.layout = this.arrangement.prepare?.(ctx) ?? {};
     this.ctx = ctx;
-    // La prospettiva (CSS: dipende dalla larghezza dell'elemento) serve solo con un elemento aperto:
-    // si rilegge alla prossima apertura, non a ogni misura (getComputedStyle forzerebbe il ricalcolo degli stili)
+    // Prospettiva riletta solo alla prossima apertura: getComputedStyle forzerebbe il ricalcolo degli stili
     this.perspective = null;
     this.stage.style.touchAction = this.arrangement.touchAction(ctx);
     this.syncClones();
@@ -332,10 +292,10 @@ class AnimatedGallery extends HTMLElement {
       this.openElement !== null && progress > 0
         ? { element: this.openElement, progress, scale: this.openScale }
         : null;
-    // Solo se la scena è cambiata di misura con un elemento aperto: lettura prima delle scritture di questa resa
+    // Lettura prima delle scritture di questa resa
     if (ctx.open && this.perspective === null) this.perspective = this.readPerspective();
 
-    // Rotazione della scena (camera): si annulla mentre un elemento si apre, così resta frontale
+    // La rotazione della camera si annulla mentre un elemento si apre
     const plane = { rx: 0, ry: 0, rz: 0, pivot: 0, ...arrangement.plane?.(ctx) };
     const keep = 1 - progress;
     this.plane.style.transform =
@@ -361,7 +321,6 @@ class AnimatedGallery extends HTMLElement {
     poses.forEach((pose, element) => applyPose(this.elements[element], pose));
   };
 
-  /** Distanza della camera (perspective calcolata della scena, in px). */
   readPerspective() {
     return parseFloat(getComputedStyle(this.stage).perspective) || 0;
   }
@@ -371,11 +330,8 @@ class AnimatedGallery extends HTMLElement {
   }
 
   /**
-   * Stato a fine movimento (destinazione delle molle in corso). La navigazione parte da qui e non dalla
-   * posizione intermedia: a fine molla lo stato è ancora a un soffio dalla destinazione, e nella pila con
-   * ciclo l'elemento precedente sta proprio sul punto di giunzione (wrapStart -1). Partendo dalla posizione
-   * intermedia "precedente" poteva risultare dall'altro lato e fare il giro lungo; così inoltre più clic
-   * rapidi si sommano invece di ripartire da metà animazione.
+   * Destinazione delle molle: la navigazione parte da qui, non dalla posizione intermedia, che nella pila
+   * con ciclo può cadere oltre il punto di giunzione e fare il giro lungo. Più clic rapidi si sommano.
    */
   targetState() {
     return { u: this.u.getTarget(), v: this.v.getTarget() };
@@ -408,11 +364,10 @@ class AnimatedGallery extends HTMLElement {
     const index = normalizeIndex(this.focusIndex + delta, this.ctx.count, this.arrangement.loops(this.ctx));
     const keyboardFocus = document.activeElement?.closest('[data-gallery-control]');
     this.goTo(index);
-    // Navigazione da tastiera su un elemento: il focus segue l'elemento in primo piano
+    // Da tastiera il focus segue l'elemento in primo piano
     if (keyboardFocus && this.contains(keyboardFocus)) this.controlOf(index)?.focus({ preventScroll: true });
   }
 
-  /** Allinea l'elemento più vicino dopo trascinamento o scorrimento, proseguendo con l'inerzia. */
   settle(velocity) {
     const target = this.arrangement.release(this.state(), velocity, this.ctx);
     this.setFocus(this.arrangement.focusOf(target, this.ctx));
@@ -425,8 +380,7 @@ class AnimatedGallery extends HTMLElement {
 
   setFocus(index, announce = true) {
     this.focusIndex = index;
-    // Da tastiera si raggiunge solo l'elemento in primo piano: il suo controllo principale e, nelle
-    // card prodotto, anche link del titolo e colori (che tornano al loro ordine naturale)
+    // Da tastiera si raggiunge solo l'elemento in primo piano
     this.items.forEach((item, i) => {
       const active = i === index;
       item.toggleAttribute('data-active', active);
@@ -460,8 +414,7 @@ class AnimatedGallery extends HTMLElement {
         this.link.textContent = item.dataset.linkLabel || this.link.dataset.defaultLabel;
       }
     }
-    // Annuncio per i lettori di schermo solo quando lo spostamento si è fermato
-    // (data-label: didascalia, testo alternativo o nome del prodotto)
+    // Annuncio solo quando lo spostamento si è fermato
     if (announce && this.status) {
       const label = item.dataset.label || caption;
       clearTimeout(this.statusTimer);
@@ -483,7 +436,6 @@ class AnimatedGallery extends HTMLElement {
   }
 
   updateVideos() {
-    // Il pulsante pausa/riproduzione compare quando l'elemento in primo piano è un video
     if (this.videoToggle) this.videoToggle.hidden = !this.videos?.[this.focusIndex];
     this.videos?.forEach((video, index) => {
       if (!video) return;
@@ -499,7 +451,7 @@ class AnimatedGallery extends HTMLElement {
   open(element) {
     if (!this.config.open || this.isOpen) return;
     const { width, height, stageWidth, stageHeight, room } = this.ctx;
-    // Letta qui, prima di ogni scrittura dell'apertura (stili ancora validi dall'ultimo fotogramma)
+    // Letta prima di ogni scrittura (stili ancora validi dall'ultimo fotogramma)
     this.perspective ??= this.readPerspective();
     if (this.openElement !== null && this.openElement !== element) this.openProgress.jump(0);
 
@@ -509,7 +461,7 @@ class AnimatedGallery extends HTMLElement {
 
     const opened = this.elements[element];
     opened.toggleAttribute('data-opened', true);
-    // Immagine abbastanza definita alla dimensione ingrandita (srcset sceglie la variante più grande)
+    // srcset sceglie la variante adatta alla dimensione ingrandita
     opened.querySelectorAll('img').forEach((img) => (img.sizes = `${Math.ceil(width * this.openScale)}px`));
     this.elements.forEach((other, e) => (other.inert = e !== element));
     this.toggleAttribute('data-open', true);
@@ -558,7 +510,6 @@ class AnimatedGallery extends HTMLElement {
 
     if (!pointer.moved) {
       if (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < DRAG_THRESHOLD) return;
-      // Inizio del trascinamento: ferma le molle e riparte dalla posizione attuale
       pointer.moved = true;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
@@ -641,7 +592,7 @@ class AnimatedGallery extends HTMLElement {
     }
     const quickViewTrigger = target.closest('[data-quick-view-url]');
     if (quickViewTrigger) {
-      // Card prodotto: anteprima rapida che parte dalla card cliccata (anche una copia della griglia)
+      // Anteprima rapida dalla card cliccata (anche una copia)
       this.quickView?.show({
         url: quickViewTrigger.dataset.quickViewUrl,
         origin: item.querySelector('[data-card-media]'),
@@ -678,13 +629,13 @@ class AnimatedGallery extends HTMLElement {
     this.step(delta);
   };
 
-  /** <quick-view> della section, quando definito (quick-view.js si carica a parte). */
+  /** quick-view.js si carica a parte: può non essere ancora definito. */
   get quickView() {
     const element = this.dataset.quickView && document.getElementById(this.dataset.quickView);
     return element && typeof element.show === 'function' ? element : null;
   }
 
-  /** Puntatore o focus sulla card prodotto in primo piano: il contenuto dell'anteprima parte in anticipo. */
+  /** Prefetch dell'anteprima rapida per la card in primo piano. */
   onIntent = (event) => {
     const trigger = event.target.closest?.('[data-quick-view-url]');
     if (!trigger || this.pointer?.moved || !this.ctx) return;

@@ -1,24 +1,15 @@
 /**
- * Accordion — custom element <accordion-group> (FAQ, pannelli della pagina prodotto, …).
- * Markup: snippets/accordion-item.liquid dentro un <accordion-group>.
- *
- * Adattato dall'esempio Motion "Accordion" (https://motion.dev/examples/js-accordion):
- * - markup nativo <details>/<summary>: funziona e resta accessibile anche senza JS,
- *   e la ricerca nella pagina del browser apre automaticamente la risposta trovata;
- * - Motion (versione mini, WAAPI) anima solo l'apertura/chiusura, misurando l'altezza
- *   invece di usare `height: "auto"` dell'animate completo (bundle molto più leggero);
- * - con prefers-reduced-motion l'apertura è istantanea.
- *
- * Attributi: allow-multiple → più elementi aperti insieme (altrimenti aprirne uno chiude gli altri).
- * Caricato dalle section con {% render 'vite-tag', entry: 'accordion.js' %}.
+ * Accordion: <accordion-group> con snippets/accordion-item.liquid (FAQ, pannelli prodotto). Adattato dall'esempio
+ * Motion "Accordion": <details> nativo (senza JS funziona, e la ricerca nella pagina apre la risposta); motion/mini
+ * misura l'altezza invece di `height: "auto"` dell'animate completo, molto più pesante.
+ * Attributo allow-multiple: più elementi aperti insieme.
  */
 
 import { animate } from 'motion/mini';
 
 const TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] };
 
-// Copia locale, non import da reduced-motion.js: l'import aggiungeva un file all'entrypoint (4 → 5), cioè una
-// richiesta in più per una riga (misurato il 2026-11-11).
+// Copia locale, non import da reduced-motion.js: l'import aggiunge un file (una richiesta) all'entrypoint
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,7 +19,6 @@ class AccordionGroup extends HTMLElement {
     this.handleBlockSelect = this.handleBlockSelect.bind(this);
 
     this.addEventListener('click', this.handleClick);
-    // Theme editor: selezionando un blocco nel pannello, apri il relativo elemento.
     document.addEventListener('shopify:block:select', this.handleBlockSelect);
   }
 
@@ -41,7 +31,7 @@ class AccordionGroup extends HTMLElement {
     return this.hasAttribute('allow-multiple');
   }
 
-  /** Elementi di questo gruppo (esclusi quelli di eventuali accordion annidati). */
+  /** Esclusi quelli di accordion annidati. */
   get items() {
     return Array.from(this.querySelectorAll('details.accordion__item')).filter(
       (item) => item.closest('accordion-group') === this,
@@ -75,9 +65,7 @@ class AccordionGroup extends HTMLElement {
   open(details, { instant = false } = {}) {
     const content = details.querySelector('.accordion__content');
     const inner = content.firstElementChild;
-    const wasOpen = details.open; // true se stiamo interrompendo una chiusura in corso
-
-    // Altezza di partenza: 0 se era chiuso, altrimenti quella attuale della chiusura interrotta.
+    const wasOpen = details.open; // chiusura in corso interrotta: si riparte dall'altezza attuale
     const from = wasOpen ? content.getBoundingClientRect().height : 0;
 
     details.dataset.state = 'open';
@@ -97,7 +85,7 @@ class AccordionGroup extends HTMLElement {
 
     animate(content, { height: [`${from}px`, `${to}px`] }, TRANSITION).then(() => {
       if (details.dataset.state !== 'open') return;
-      content.style.height = ''; // torna ad altezza automatica (responsive)
+      content.style.height = '';
       content.style.overflow = '';
     });
     // Solo dissolvenza: una traslazione verso l'alto verrebbe tagliata da overflow: hidden

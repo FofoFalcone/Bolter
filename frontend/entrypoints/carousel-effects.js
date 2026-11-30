@@ -1,16 +1,8 @@
 /**
- * Effetti del carosello legati allo scorrimento (frontend/entrypoints/carousel.js).
- *
- * Entrypoint a parte: si scarica solo se la section usa un effetto o la barra di avanzamento.
- * Dove il browser ha le timeline native (ScrollTimeline/ViewTimeline) le animazioni WAAPI si collegano direttamente:
- * girano fuori dal main thread e si evitano le letture di clientWidth che scroll() di Motion fa per ogni slide subito
- * dopo aver creato l'animazione. Il costruttore di ViewTimeline invece aggiorna stile e layout del soggetto (Chromium,
- * view_timeline.cc: UpdateStyleAndLayoutForNode): linkEffect va chiamata con il layout già pulito (carousel.js la chiama
- * dal ResizeObserver, prima di ogni scrittura) e crea tutte le timeline prima di tutte le animazioni, così nessun
- * costruttore trova lo stile invalidato dall'animazione della slide precedente. ScrollTimeline non ha questo costo
- * (aggiorna l'albero solo in quirks mode).
- * Dove mancano, Motion le guida da JS con le stesse animazioni.
- * Nessun effetto con prefers-reduced-motion (controllo in carousel.js e varianti js-motion nel Liquid).
+ * Effetti di scorrimento di carousel.js, scaricati solo se servono. Con le timeline native animazioni WAAPI
+ * fuori dal main thread (senza le letture di clientWidth di scroll()); altrimenti le guida Motion.
+ * Il costruttore di ViewTimeline aggiorna stile e layout del soggetto: linkEffect va chiamata con il layout
+ * pulito e crea tutte le timeline prima di tutte le animazioni.
  */
 
 import { animate } from 'motion/mini';
@@ -18,7 +10,6 @@ import { scroll } from 'motion';
 
 // La slide attraversa la traccia: entra da destra (0), al centro (0.5), esce a sinistra (1)
 const CROSSING = ['start end', 'end start'];
-// Lo stesso intervallo come range della ViewTimeline (quello che Motion ricava da CROSSING)
 const CROSSING_RANGE = { rangeStart: 'entry-crossing 0%', rangeEnd: 'exit-crossing 100%' };
 const PERSPECTIVE = 'perspective(1200px)';
 
@@ -28,7 +19,7 @@ const supportsScrollTimeline = () => typeof window.ScrollTimeline === 'function'
 const EFFECTS = {
   parallax: (slide) => [
     {
-      // Contenitore dell'immagine, non l'<img>: con le immagini differite (deferred-media) arriva dopo il collegamento
+      // Contenitore, non l'<img>: con deferred-media l'immagine arriva dopo il collegamento
       element: slide.querySelector('[data-carousel-parallax]'),
       keyframes: { translate: ['-7% 0', '7% 0'] },
     },
@@ -48,13 +39,12 @@ const EFFECTS = {
   ],
 };
 
-/** Animazione WAAPI su una timeline nativa: solo scritture, nessuna misura. La durata `auto` copre il range. */
+/** Solo scritture, nessuna misura. */
 function linkNative(element, keyframes, options) {
   const animation = element.animate(keyframes, { easing: 'linear', fill: 'both', ...options });
   return () => animation.cancel();
 }
 
-/** Ripiego senza timeline native: Motion misura una volta per fotogramma, nella sua fase di lettura. */
 function linkWithMotion(element, keyframes, scrollOptions) {
   const animation = animate(element, keyframes, { ease: 'linear' });
   const stop = scroll(animation, scrollOptions);
@@ -73,13 +63,12 @@ export function linkEffect(name, track, slides) {
     .map((slide) => ({ slide, parts: describe(slide).filter(({ element }) => element) }))
     .filter(({ parts }) => parts.length > 0);
 
-  // Prima fase: solo timeline (una per slide, condivisa dai suoi elementi, come la cache di Motion). Con il layout pulito
-  // l'aggiornamento chiesto da ogni costruttore non ha nulla da ricalcolare.
+  // Prima tutte le timeline (una per slide), con il layout ancora pulito
   if (native) {
     for (const target of targets) target.timeline = new window.ViewTimeline({ subject: target.slide, axis: 'x' });
   }
 
-  // Seconda fase: solo animazioni (scritture di stile), nessun costruttore dopo di loro
+  // Poi le animazioni: nessun costruttore dopo di loro
   const stops = targets.flatMap(({ slide, parts, timeline }) =>
     parts.map(({ element, keyframes }) =>
       native
@@ -93,7 +82,7 @@ export function linkEffect(name, track, slides) {
   };
 }
 
-/** Barra di avanzamento: `start` è la quota già visibile a inizio corsa, così non parte mai vuota. */
+/** `start` è la quota già visibile: la barra non parte mai vuota. */
 export function linkProgress(bar, track, start) {
   const keyframes = { scale: [`${start} 1`, '1 1'] };
   if (supportsScrollTimeline()) {

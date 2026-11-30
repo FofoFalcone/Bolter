@@ -1,16 +1,8 @@
 {%- comment -%}
-  Immagini del prodotto a schermo intero, aperte dalla galleria di main-product.
-  Tutto in un <template>: finché il cliente non apre il lightbox nessuna immagine viene scaricata. JS in
-  frontend/scripts/product-lightbox.js, importato da <product-media> solo all'intenzione di aprirlo.
-
-  La larghezza dell'immagine a riposo lascia libere le due barre di controlli (9,5rem: pulsanti da 44px + margini) e
-  `sizes` ripete lo stesso calcolo: il browser scarica ciò che serve davvero. Al primo ingrandimento il JS alza `sizes`
-  e il browser prende la versione più grande dello stesso srcset. srcset senza `widths`: Shopify lo genera fino a
-  max_width, che non supera mai l'originale.
-
-  Parametri:
-  - images: i media di tipo immagine, nello stesso ordine della galleria
-  - fallback_alt: testo alternativo per le immagini che non ne hanno uno
+  Lightbox delle immagini prodotto, in un <template>: nulla si scarica prima dell'apertura.
+  9,5rem = barre dei controlli; `sizes` ripete lo stesso calcolo della larghezza. Senza `widths`: Shopify genera
+  lo srcset fino a max_width, che non supera mai l'originale.
+  Parametri: images (stesso ordine della galleria), fallback_alt.
 {%- endcomment -%}
 <template data-product-lightbox>
   <dialog
@@ -20,7 +12,7 @@
   >
     <div data-lightbox-backdrop class="absolute inset-0 bg-background"></div>
 
-    {%- comment -%} Scorrimento nativo tra le immagini; touch-none durante lo zoom, quando il dito sposta l'immagine {%- endcomment -%}
+    {%- comment -%} touch-none durante lo zoom, quando il dito sposta l'immagine {%- endcomment -%}
     <ul
       data-lightbox-track
       data-lenis-prevent
@@ -87,7 +79,7 @@
           {% render 'icon', name: 'chevron-left', size: 20 %}
           <span class="tooltip" aria-hidden="true">{{ 'products.product.media.previous' | t }}</span>
         </button>
-        {%- comment -%} Con lo zoom i controlli stanno sopra la foto: il contatore ha un fondo come i pulsanti {%- endcomment -%}
+        {%- comment -%} Fondo pieno: con lo zoom sta sopra la foto {%- endcomment -%}
         <p class="flex h-11 min-w-16 items-center justify-center gap-1 rounded-button border border-border bg-background px-3 text-body-sm font-semibold text-foreground tabular-nums shadow-100" aria-live="polite" aria-atomic="true">
           <span class="sr-only">{{ 'products.product.media.image' | t }} </span>
           <span data-lightbox-index>1</span> / {{ images.size }}

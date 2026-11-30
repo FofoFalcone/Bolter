@@ -1,19 +1,9 @@
 /**
- * Immagine con testo parallax — custom element <parallax-section>.
+ * Immagine con testo parallax: custom element <parallax-section>. Adattato dall'esempio Motion "Parallax"
+ * (https://motion.dev/examples/js-parallax). L'immagine è più alta della cornice di 2 × offset.
  *
- * Adattato dall'esempio Motion "Parallax" (https://motion.dev/examples/js-parallax):
- * mentre la section attraversa la viewport (0 → 1):
- * - immagine: da -offset a +offset dentro la cornice (più alta della cornice di 2 * offset, vedi CSS);
- * - testo: da +offset/2 a -offset/2 (direzione opposta, più lento) → effetto profondità.
- * Animazioni `animate()` di motion/mini collegate allo scroll con `scroll(animation)`: dove il browser ha le
- * scroll timeline native girano fuori dal main thread (niente stili scritti a ogni fotogramma), come nella hero.
- * Attivo solo con prefers-reduced-motion: no-preference.
- *
- * Letture di layout: scroll() di Motion misura in modo sincrono section e viewport (clientHeight) dopo aver
- * agganciato l'animazione: un solo scroll() per entrambe le animazioni, agganciato dopo il primo layout
- * (afterLayout) invece che in connectedCallback, dove durante il caricamento forzava il layout.
- *
- * Caricato dalla section con {% render 'vite-tag', entry: 'image-with-text-parallax.js' %}.
+ * scroll() di Motion misura in modo sincrono section e viewport: un solo scroll() per entrambe le animazioni,
+ * agganciato dopo il primo layout e non in connectedCallback, dove forzerebbe il layout.
  */
 
 import { animate } from 'motion/mini';
@@ -22,13 +12,10 @@ import { scroll, GroupAnimation } from 'motion';
 const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 
 /**
- * Esegue `callback` nel primo callback di un ResizeObserver su `element`, che arriva subito dopo il layout del
- * fotogramma e prima del paint: lì le letture di layout non forzano nulla. Restituisce la funzione che annulla.
- * Non scatta finché l'elemento non è visualizzato (display: none), e allora non serve.
- * Va bene solo perché con l'offset 'start end'/'end start' scroll() non registra ResizeObserver di Motion
- * (a * b > 0 in attach-animation.mjs). Con un offset come 'start start'/'end end' li registrerebbe su section e
- * <html> durante la consegna delle osservazioni ("ResizeObserver loop completed with undelivered notifications"
- * su window): in quel caso aggancio nel fotogramma dopo, come in scroll-text-reveal.js.
+ * Esegue `callback` nel primo callback di un ResizeObserver: dopo il layout, prima del paint, le letture non
+ * forzano nulla. Va bene solo perché con l'offset 'start end'/'end start' scroll() non registra ResizeObserver
+ * propri; con 'start start'/'end end' darebbe "ResizeObserver loop…": allora si aggancia al fotogramma dopo, come
+ * in scroll-text-reveal.js.
  */
 function afterLayout(element, callback) {
   const observer = new ResizeObserver(() => {
@@ -60,8 +47,7 @@ class ParallaxSection extends HTMLElement {
   teardown() {
     if (!this.scrollLink) return;
     const { animation, stop } = this.scrollLink;
-    // cancel() prima di stop(): immagine e testo tornano al loro posto. Nell'ordine opposto stop() di Motion
-    // scriverebbe la traslazione corrente negli stili inline (commitStyles, che ricalcola anche gli stili).
+    // cancel() prima di stop(): nell'ordine opposto Motion scriverebbe la traslazione corrente negli stili inline
     animation.cancel();
     stop();
     this.scrollLink = null;
@@ -82,7 +68,6 @@ class ParallaxSection extends HTMLElement {
     if (animations.length === 0) return;
 
     const animation = new GroupAnimation(animations);
-    // 0 quando la section entra dal basso, 1 quando esce dall'alto
     this.scrollLink = { animation, stop: scroll(animation, { target: this, offset: ['start end', 'end start'] }) };
   }
 }

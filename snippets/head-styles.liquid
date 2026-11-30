@@ -1,25 +1,8 @@
 {%- comment -%}
-  Base comune del <head> di tutte le pagine (layout theme e password, template gift_card): classe .js, font, forma
-  dei pulsanti e CSS globale. Titolo, meta e content_for_header restano nel file che lo include.
-
-  - Classe .js: gli elementi [data-animate] vengono nascosti solo con JS attivo (frontend/styles/animations.css).
-  - Impostazioni tema → Pulsanti: forma letta dal token --radius-button (frontend/styles/tokens.css).
-  - Impostazioni tema → Layout: larghezza massima della pagina, letta dal token --container-page.
-  - Impostazioni tema → Stile: angoli (--radius-scale), spessore dei bordi di card e pulsanti (--style-border-width),
-    ombre (--style-shadow-*: assenti = morbide SDS). Tipografia: dimensione dei titoli (--heading-scale) e maiuscolo
-    (--heading-case, --heading-tracking). Tutti letti dai token in frontend/styles/tokens.css e base.css.
-  - Impostazioni tema → Colori: schemi di colori (settings.color_schemes, definizioni in settings_data.json). La pagina
-    usa lo schema "scheme-1" (o il primo, se il merchant lo ha eliminato); le section scelgono il proprio
-    (snippets/section-colors.liquid). Gli altri colori si ricavano da questi quattro (frontend/styles/tokens.css).
-    color-scheme adatta i controlli nativi. Senza schemi in settings_data.json valgono i colori SDS di tokens.css.
-    Con la modalità scura automatica, sotto prefers-color-scheme: dark :root prende lo schema scuro.
-  - preload_stylesheet: Shopify anticipa il CSS globale con l'header Link (e le 103 Early Hints).
-
+  Base comune del <head> (layout theme e password, gift_card): classe .js, font, variabili dalle Impostazioni tema
+  (letti in frontend/styles/tokens.css), CSS globale e varianti di stile. Titolo, meta e content_for_header restano
+  nel file che lo include. Pagina con "scheme-1", o il primo schema se il merchant lo ha eliminato.
   Uso: {% render 'head-styles' %}
-{%- endcomment -%}
-{%- comment -%}
-  data-motion: Impostazioni tema → Stile → Carattere delle animazioni, letto da frontend/scripts/animations.js
-  (assente = "Discreto"). Nello stesso script della classe .js: nessun attributo in più sui tre layout.
 {%- endcomment -%}
 <script>
   document.documentElement.classList.replace('no-js', 'js');
@@ -69,10 +52,7 @@
       --style-shadow-600: 0 0 #0000;
     {%- endif %}
   }
-  {%- comment -%}
-    Modalità scura automatica (Impostazioni tema → Colori): lo schema della pagina diventa lo schema scuro. Le section
-    con uno schema proprio decidono in snippets/section-colors.liquid (solo quelle chiare e neutre).
-  {%- endcomment -%}
+  {%- comment -%} Le section con uno schema proprio decidono in section-colors {%- endcomment -%}
   {%- if settings.dark_mode == 'auto' and settings.dark_mode_scheme != blank and settings.dark_mode_scheme.id != page_scheme.id %}
     @media (prefers-color-scheme: dark) {
       :root {
@@ -89,43 +69,37 @@
   {%- endif %}
   {%- if settings.style_shadow == 'hard' %}
     {%- comment -%}
-      Ombre nette nel colore del testo del contesto: dichiarate anche sulle section con un proprio schema e sulle card,
-      dove --color-foreground cambia (una custom property con var() si risolve dove è dichiarata). --shadow-* è
-      ridefinita insieme perché alcuni componenti la leggono direttamente (pulsanti). Il contorno delle card
-      (utility card-border) prende lo stesso colore dell'ombra.
+      Ombre nette: qui i token, i componenti in style-shadow-hard.css. Sei passi su tre misure, perché tra riposo (300)
+      e hover (400) delle card la differenza si veda. Ridichiarati su section e card: var() si risolve dove è dichiarata.
     {%- endcomment -%}
     :root,
     .shopify-section:has(> style[data-shopify]),
     .card-colors {
+      --shadow-offset-sm: 2px;
+      --shadow-offset-md: 4px;
+      --shadow-offset-lg: 8px;
+      --border-width-sm: 1px;
+      --border-width-md: var(--style-border-width);
+      --border-width-lg: calc(var(--style-border-width) + 1px);
       --style-card-border-color: var(--color-foreground);
-      {%- for step in (1..6) %}
-        {%- assign offset = step | plus: 1 %}
-        {%- if step == 6 %}{% assign offset = 8 %}{% endif %}
-        --style-shadow-{{ step }}00: {{ offset }}px {{ offset }}px 0 0 var(--color-foreground);
-        --shadow-{{ step }}00: var(--style-shadow-{{ step }}00);
+      {%- assign shadow_sizes = 'sm,sm,md,lg,lg,lg' | split: ',' %}
+      {%- for size in shadow_sizes %}
+        --style-shadow-{{ forloop.index }}00: var(--shadow-offset-{{ size }}) var(--shadow-offset-{{ size }}) 0 0 var(--color-foreground);
+        --shadow-{{ forloop.index }}00: var(--style-shadow-{{ forloop.index }}00);
       {%- endfor %}
     }
-    {%- comment -%}
-      Pressione "fisica": il pulsante scende sulla propria ombra invece di rimpicciolire. Solo qui, non in
-      components.css: un translate su tutti i pulsanti batterebbe le utility translate-* di un pulsante posizionato.
-    {%- endcomment %}
-    @media (prefers-reduced-motion: no-preference) {
-      .button:active:not(:disabled, [aria-disabled='true']) {
-        scale: 1;
-        translate: 2px 2px;
-        box-shadow: none;
+    {%- comment -%} Anche rounded-round squadrato, ma solo con angoli "Squadrati" {%- endcomment %}
+    {%- if settings.style_corner_radius == 'square' %}
+      :root {
+        --round-radius: 0px;
       }
-    }
+    {%- endif %}
   {%- elsif settings.style_shadow == 'glow' %}
-    {%- comment -%}
-      Ombre luminose: alone del colore primario dello schema (stile Retro), ridichiarate su section e card come le
-      ombre nette. Contorno delle card leggermente tinto dello stesso colore.
-    {%- endcomment -%}
     :root,
     .shopify-section:has(> style[data-shopify]),
     .card-colors {
       --style-card-border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
-      {%- comment -%} Raggi dell'alone (nomi senza la parola "b-l-u-r": Tailwind la leggerebbe come una classe) {%- endcomment -%}
+      {%- comment -%} Nomi senza "b-l-u-r": Tailwind genererebbe la classe {%- endcomment -%}
       {%- assign glow_radii = '6,10,16,24,32,48' | split: ',' %}
       {%- for radius in glow_radii %}
         --style-shadow-{{ forloop.index }}00: 0 0 {{ radius }}px 0 color-mix(in srgb, var(--color-primary) 45%, transparent);
@@ -138,18 +112,9 @@
 {% render 'vite-tag', entry: 'theme.css', preload_stylesheet: true %}
 
 {%- comment -%}
-  Impostazioni tema → Stile → Struttura e Dettagli: le scelte che distinguono gli stili del tema (preset) oltre a
-  colori e font. Solo il CSS delle varianti scelte, in un unico <style>; mai in theme.css (già oltre la soglia del
-  CSS globale):
-  - header, titoli delle section, testi delle card e badge: un entrypoint per variante
-    (frontend/entrypoints/style-<leva>-<variante>.css, nomi letterali qui sotto), letto da attributi data-* nel
-    markup. Prima c'era un file per leva con tutte le varianti: ogni pagina riceveva anche le regole non usate.
-  - regole di poche righe stampate qui, fuori dai layer (vincono sulle utility che sostituiscono): separatori tra le
-    section, texture dello sfondo, pulsanti, immagini ad arco, nome del negozio nel footer.
-  Misurato il 2026-11-30 in Chrome headless (40 section, 320 card): ricalcolo degli stili all'aggiunta di un nodo
-  invariato con tutte le leve attive (0,28 → 0,29 ms, nel rumore); texture durante 4 s di scorrimento: 1-2,5 ms di
-  raster in più. La grana resta un SVG: un PNG ripetuto costava uguale più ~6 ms di decodifica.
-  L'altezza predefinita dell'header (--header-height) per le disposizioni più alte è nei file delle varianti.
+  Varianti di stile: solo il CSS di quelle scelte, mai in theme.css (soglia del CSS globale). Un entrypoint per
+  variante (frontend/entrypoints/style-<leva>-<variante>.css, nomi letterali); le regole brevi stanno qui, fuori dai
+  layer, per vincere sulle utility che sostituiscono. Grana in SVG: un PNG costa uguale più la decodifica.
 {%- endcomment -%}
 {%- liquid
   assign style_header = settings.style_header_layout | default: 'classic'
@@ -160,6 +125,9 @@
   assign style_texture = settings.style_texture | default: 'none'
 -%}
 {%- capture style_rules -%}
+  {%- if settings.style_shadow == 'hard' -%}
+    {{ 'style-shadow-hard.css' | inline_asset_content }}
+  {%- endif -%}
   {%- case style_header -%}
     {%- when 'centered' -%}
       {{ 'style-header-centered.css' | inline_asset_content }}
@@ -197,10 +165,7 @@
       {{ 'style-badge-neon.css' | inline_asset_content }}
   {%- endcase -%}
 
-  {%- comment -%}
-    Separatori: solo tra due section del contenuto (non sopra la prima, che può stare sotto l'header trasparente).
-    Colori della section che segue (schema proprio compreso). Filetto = pseudo-elemento largo quanto la pagina.
-  {%- endcomment -%}
+  {%- comment -%} Mai sopra la prima section, che può stare sotto l'header trasparente {%- endcomment -%}
   {%- case style_divider -%}
     {%- when 'line' -%}
       main > .shopify-section + .shopify-section::before {
@@ -209,7 +174,7 @@
         background-color: color-mix(in srgb, var(--color-foreground) 30%, transparent);
       }
     {%- when 'thick' -%}
-      main > .shopify-section + .shopify-section { border-top: var(--style-border-width) solid var(--color-foreground); }
+      main > .shopify-section + .shopify-section { border-top: var(--border-width-lg, var(--style-border-width)) solid var(--color-foreground); }
     {%- when 'stripes' -%}
       main > .shopify-section + .shopify-section::before {
         content: ''; display: block; height: 0.75rem;
@@ -224,10 +189,7 @@
       }
   {%- endcase -%}
 
-  {%- comment -%}
-    Texture: sfondo del body, quindi visibile solo dove le section usano lo schema della pagina (le altre, l'header e
-    il footer hanno uno sfondo pieno). Colori dal testo dello schema; la grana è un rumore SVG con trasparenza.
-  {%- endcomment -%}
+  {%- comment -%} Sul body: si vede solo dove le section usano lo schema della pagina {%- endcomment -%}
   {%- case style_texture -%}
     {%- when 'grain' -%}
       body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -238,7 +200,6 @@
       }
   {%- endcase -%}
 
-  {%- comment -%} Pulsanti: maiuscolo più piccolo e spaziato; i pulsanti solo icona non hanno testo {%- endcomment -%}
   {%- if settings.style_button_uppercase -%}
     .button:not(.button-icon) {
       font-size: calc(var(--button-font-size, var(--text-body)) * 0.875);
@@ -248,11 +209,8 @@
   {%- endif -%}
 
   {%- comment -%}
-    Freccia: solo sui link (aprono una pagina), non sui pulsanti d'azione, sui piccoli dell'header, su quelli senza
-    fondo e su quelli che hanno già un'icona, marcati con data-button-icon (oggi solo "Vedi tutto" di
-    collection-tabs; un :has(svg) faceva ricontrollare ogni link-pulsante a ogni modifica del suo contenuto).
-    Disegno Heroicons arrow-right 20 mini in una maschera, a 20px esatti (griglia dell'icona, vedi CLAUDE.md → Icone).
-    Avanza all'hover solo con un puntatore e senza movimento ridotto.
+    Freccia solo sui link. Chi ha già un'icona si marca con data-button-icon: un :has(svg) farebbe ricalcolare
+    ogni link-pulsante a ogni modifica. Maschera a 20px esatti (CLAUDE.md → Icone).
   {%- endcomment -%}
   {%- if settings.style_button_arrow -%}
     a.button:not(.button-icon, .button-sm, .button-subtle, [data-button-icon])::after {
@@ -268,15 +226,11 @@
     }
   {%- endif -%}
 
-  {%- comment -%} Immagini ad arco: blocco immagine, colonne, card delle collezioni ([data-media-shape]) {%- endcomment -%}
   {%- if settings.style_image_shape == 'arch' -%}
     [data-media-shape] { border-radius: 999px 999px 0 0; }
   {%- endif -%}
 
-  {%- comment -%}
-    Nome del negozio nel footer (sections/footer.liquid): misura del testo dal numero di caratteri (--chars) sulla
-    larghezza del contenitore, senza JS. 0.7 em per carattere tiene dentro anche i font larghi e il maiuscolo.
-  {%- endcomment -%}
+  {%- comment -%} Misura senza JS da --chars: 0.7em per carattere tiene dentro anche font larghi e maiuscolo {%- endcomment -%}
   {%- if settings.style_footer_wordmark -%}
     .footer-wordmark { container-type: inline-size; overflow: hidden; }
     .footer-wordmark__text {
@@ -285,11 +239,7 @@
       line-height: 0.9; letter-spacing: -0.03em; text-align: center; text-transform: var(--heading-case);
       white-space: nowrap; color: var(--color-headings);
     }
-    {%- comment -%}
-      Contorno: lettere vuote con il bordo nel colore dei titoli. Contorno luminoso: bordo nel primario con un alone
-      che si vede attraverso le lettere vuote (insegna al neon). Spessore in em, proporzionato alla misura del testo.
-      Il nome è decorativo (aria-hidden nel footer): nessun requisito di contrasto sul riempimento.
-    {%- endcomment -%}
+    {%- comment -%} Decorativo (aria-hidden): nessun requisito di contrasto sul riempimento {%- endcomment -%}
     {%- case settings.style_footer_wordmark_style -%}
       {%- when 'outline' -%}
         .footer-wordmark__text { color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--color-headings); }

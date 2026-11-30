@@ -1,9 +1,7 @@
 {%- comment -%}
-  Contenuto libero: la section si compone con i theme blocks di blocks/ (titolo, testo, pulsante, immagine, gruppo) e
-  con gli app block. Una section accetta theme blocks oppure blocchi locali, mai entrambi (documentazione Shopify).
-  --content-align: vedi blocks/group.liquid. I figli diretti entrano in sequenza, tranne nella prima section della
-  pagina, che può essere above the fold, e nell'anteprima dei preset: qui l'animazione nasconderebbe tutto il contenuto
-  e il selettore mostrerebbe "No preview available".
+  Contenuto libero con i theme blocks di blocks/ e gli app block: una section accetta theme blocks oppure blocchi
+  locali, mai entrambi. --content-align: vedi blocks/group.liquid. Niente stagger nella prima section né
+  nell'anteprima dei preset (CLAUDE.md → Animazioni).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.width %}
