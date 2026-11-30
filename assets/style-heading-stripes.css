@@ -1,0 +1,27 @@
+/*
+ * Impostazioni tema → Stile → Titoli delle section → "Con strisce" (snippets/section-header.liquid). Leve di stile:
+ * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ *
+ * Tre fasce decorative affiancate sotto il titolo, primario + badge saldi + titoli dello schema (anni '70).
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .section-heading[data-heading-style='stripes'] > h2::after {
+    content: '';
+    display: block;
+    width: calc(var(--spacing) * 20);
+    height: calc(var(--spacing) * 3);
+    margin: calc(var(--spacing) * 4) auto 0;
+    border-radius: 9999px;
+    background: linear-gradient(
+      var(--color-primary) 0 33.34%,
+      var(--color-badge-sale) 0 66.67%,
+      var(--color-headings) 0
+    );
+  }
+
+  .section-heading[data-heading-style='stripes'].text-start > h2::after {
+    margin-inline: 0;
+  }
+}
