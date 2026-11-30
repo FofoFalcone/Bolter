@@ -1,0 +1,1 @@
+@layer theme,base,components;@layer utilities{.card-info[data-card-info=center]{text-align:center;align-items:center}.card-info[data-card-info=center] .flex{justify-content:center}}
