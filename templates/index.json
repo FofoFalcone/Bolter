@@ -288,7 +288,7 @@
         "align": "center",
         "per_view_desktop": 3,
         "per_view_mobile": "1.2",
-        "gap": 16,
+        "gap": 8,
         "width": "page",
         "slide_align": "start",
         "scroll_mode": "snap",
