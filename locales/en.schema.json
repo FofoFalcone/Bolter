@@ -3637,7 +3637,8 @@
             "editorial": "Numbered editorial",
             "display": "Large with rule",
             "ornament": "With ornament",
-            "stripes": "With stripes"
+            "stripes": "With stripes",
+            "neon": "Neon"
           }
         },
         "style_section_divider": {
@@ -3647,7 +3648,8 @@
             "none": "None",
             "line": "Thin rule",
             "thick": "Thick border",
-            "stripes": "Stripes"
+            "stripes": "Stripes",
+            "laser": "Laser"
           }
         },
         "style_texture": {
@@ -3656,7 +3658,6 @@
           "options": {
             "none": "None",
             "grain": "Grain",
-            "grid": "Grid",
             "dots": "Dots"
           }
         },
@@ -3679,7 +3680,8 @@
             "pill": "Pill",
             "sticker": "Sticker",
             "starburst": "Starburst",
-            "tag": "Tag"
+            "tag": "Tag",
+            "neon": "Neon chip"
           }
         },
         "style_image_shape": {
@@ -3710,6 +3712,14 @@
         "style_footer_wordmark": {
           "label": "Large store name in the footer",
           "info": "Last row of the footer, full width."
+        },
+        "style_footer_wordmark_style": {
+          "label": "Footer store name style",
+          "options": {
+            "filled": "Filled",
+            "outline": "Outline",
+            "neon": "Glowing outline"
+          }
         }
       }
     }

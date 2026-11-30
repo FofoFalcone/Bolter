@@ -298,7 +298,7 @@
 
     {%- if product != blank -%}
       {%- comment -%}
-        Forma da Impostazioni tema → Stile → Forma dei badge (data-badge, frontend/entrypoints/style-card.css).
+        Forma da Impostazioni tema → Stile → Forma dei badge (data-badge, frontend/entrypoints/style-badge-<forma>.css).
         data-badge-tone: il badge "Esaurito" non ha il colore dei saldi (barretta neutra nello stile "Etichetta").
       {%- endcomment -%}
       {%- liquid
@@ -424,7 +424,7 @@
       lo spazio che resta: 1 riga, 2 nelle card strette, dove "A partire da" e prezzo barrato vanno a capo. La misura
       sta fuori da [data-card-part], perché sections/product-card.liquid ristampa la parte sempre in layout 'grid'.
   {%- endcomment -%}
-  {%- comment -%} Disposizione da Impostazioni tema → Stile → Testi delle card prodotto (frontend/entrypoints/style-card.css) {%- endcomment -%}
+  {%- comment -%} Disposizione da Impostazioni tema → Stile → Testi delle card prodotto (frontend/entrypoints/style-card-<variante>.css) {%- endcomment -%}
   <div
     class="card-info flex flex-col gap-1 {{ info_class }}"
     {% if settings.style_card_info != blank and settings.style_card_info != 'stack' %}

@@ -70,7 +70,7 @@
 {%- comment -%}
   data-layout: Impostazioni tema → Stile → Disposizione dell'header. Impostazione globale e non della section, perché
   la cambiano gli stili del tema (i preset aggiornano solo le impostazioni del tema). Varianti in
-  frontend/entrypoints/style-header.css, inlinato da head-styles solo se diversa da "Logo a sinistra".
+  frontend/entrypoints/style-header-<variante>.css, inlinato da head-styles solo per la variante scelta.
 {%- endcomment -%}
 <site-header
   class="group/header relative block border-b border-border bg-background transition-[background-color,border-color] duration-300 ease-theme overlay:border-transparent overlay:bg-transparent overlay:[--color-foreground:var(--color-black)] motion-reduce:transition-none"

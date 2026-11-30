@@ -1,0 +1,57 @@
+/*
+ * Impostazioni tema → Stile → Disposizione dell'header → "Fluttuante" (sections/header.liquid). Leve di stile:
+ * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ *
+ * Header staccato dai bordi dello schermo, con angoli, bordo e ombra dello stile. Lo spazio intorno (--header-gap) è
+ * padding del wrapper della section: rientra nell'altezza misurata da header.js (--header-height) e nel margine
+ * dell'header trasparente. Il wrapper si seleziona direttamente (.section-header): questo CSS c'è solo con l'header
+ * fluttuante, quindi niente :has() per riconoscerlo. Il cassetto mobile torna a tutta larghezza.
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  :root {
+    --header-height: calc(5.5rem + 2 * var(--style-border-width, 1px));
+  }
+
+  .section-header {
+    --header-gap: calc(var(--spacing) * 2);
+    padding: var(--header-gap);
+    /* La fascia trasparente intorno all'header non intercetta i clic sulla pagina sotto */
+    pointer-events: none;
+  }
+
+  @media (width >= 46.875rem) {
+    :root {
+      --header-height: calc(6.5rem + 2 * var(--style-border-width, 1px));
+    }
+
+    .section-header {
+      --header-gap: calc(var(--spacing) * 3);
+    }
+  }
+
+  site-header[data-layout='floating'] {
+    pointer-events: auto;
+    border-width: var(--style-border-width, 1px);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-300);
+    transition-property: background-color, border-color, box-shadow;
+  }
+
+  /*
+   * Sopra una hero con l'header trasparente: niente ombra finché l'header non torna pieno. Stessa condizione della
+   * variante overlay: di theme.css (stesso costo dei selettori già usati dall'header).
+   */
+  .section-header:has(+ main > .shopify-section:first-child [data-header-overlay])
+    site-header[data-layout='floating'][data-transparent]:not([data-solid]) {
+    box-shadow: none;
+  }
+
+  /* Cassetto mobile: a tutta larghezza e altezza, oltre bordo e spazio intorno (--header-bottom da header.js) */
+  site-header[data-layout='floating'] .header-drawer__panel {
+    inset-inline: calc(-1 * (var(--header-gap) + var(--style-border-width, 1px)));
+    top: calc(100% + var(--style-border-width, 1px) + var(--header-gap));
+    height: calc(100dvh - var(--header-bottom) - var(--header-gap));
+  }
+}

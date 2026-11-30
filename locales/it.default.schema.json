@@ -3628,7 +3628,8 @@
             "editorial": "Editoriali numerati",
             "display": "Grandi con filetto",
             "ornament": "Con ornamento",
-            "stripes": "Con strisce"
+            "stripes": "Con strisce",
+            "neon": "Neon"
           }
         },
         "style_section_divider": {
@@ -3638,7 +3639,8 @@
             "none": "Nessuno",
             "line": "Filetto sottile",
             "thick": "Bordo spesso",
-            "stripes": "Strisce"
+            "stripes": "Strisce",
+            "laser": "Laser"
           }
         },
         "style_texture": {
@@ -3647,7 +3649,6 @@
           "options": {
             "none": "Nessuna",
             "grain": "Grana",
-            "grid": "Quadretti",
             "dots": "Puntini"
           }
         },
@@ -3670,7 +3671,8 @@
             "pill": "Pillola",
             "sticker": "Adesivo",
             "starburst": "Stella",
-            "tag": "Etichetta"
+            "tag": "Etichetta",
+            "neon": "Chip neon"
           }
         },
         "style_image_shape": {
@@ -3701,6 +3703,14 @@
         "style_footer_wordmark": {
           "label": "Nome del negozio grande nel footer",
           "info": "Ultima riga del footer, a tutta larghezza."
+        },
+        "style_footer_wordmark_style": {
+          "label": "Aspetto del nome nel footer",
+          "options": {
+            "filled": "Pieno",
+            "outline": "Contorno",
+            "neon": "Contorno luminoso"
+          }
         }
       }
     }

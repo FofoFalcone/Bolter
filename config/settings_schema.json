@@ -363,6 +363,10 @@
           {
             "value": "stripes",
             "label": "t:settings_schema.style.settings.style_section_heading.options.stripes"
+          },
+          {
+            "value": "neon",
+            "label": "t:settings_schema.style.settings.style_section_heading.options.neon"
           }
         ],
         "default": "classic"
@@ -388,6 +392,10 @@
           {
             "value": "stripes",
             "label": "t:settings_schema.style.settings.style_section_divider.options.stripes"
+          },
+          {
+            "value": "laser",
+            "label": "t:settings_schema.style.settings.style_section_divider.options.laser"
           }
         ],
         "default": "none"
@@ -405,10 +413,6 @@
           {
             "value": "grain",
             "label": "t:settings_schema.style.settings.style_texture.options.grain"
-          },
-          {
-            "value": "grid",
-            "label": "t:settings_schema.style.settings.style_texture.options.grid"
           },
           {
             "value": "dots",
@@ -466,6 +470,10 @@
           {
             "value": "tag",
             "label": "t:settings_schema.style.settings.style_badge.options.tag"
+          },
+          {
+            "value": "neon",
+            "label": "t:settings_schema.style.settings.style_badge.options.neon"
           }
         ],
         "default": "rounded"
@@ -531,6 +539,27 @@
         "label": "t:settings_schema.style.settings.style_footer_wordmark.label",
         "info": "t:settings_schema.style.settings.style_footer_wordmark.info",
         "default": false
+      },
+      {
+        "type": "select",
+        "id": "style_footer_wordmark_style",
+        "label": "t:settings_schema.style.settings.style_footer_wordmark_style.label",
+        "options": [
+          {
+            "value": "filled",
+            "label": "t:settings_schema.style.settings.style_footer_wordmark_style.options.filled"
+          },
+          {
+            "value": "outline",
+            "label": "t:settings_schema.style.settings.style_footer_wordmark_style.options.outline"
+          },
+          {
+            "value": "neon",
+            "label": "t:settings_schema.style.settings.style_footer_wordmark_style.options.neon"
+          }
+        ],
+        "default": "filled",
+        "visible_if": "{{ settings.style_footer_wordmark }}"
       }
     ]
   },

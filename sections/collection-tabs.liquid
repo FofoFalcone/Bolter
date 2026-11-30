@@ -160,7 +160,8 @@
 
           {%- if section.settings.show_view_all and collection != blank -%}
             <div class="mt-8 flex justify-center">
-              <a class="button button-neutral" href="{{ collection.url }}">
+              {%- comment -%} data-button-icon: ha già la sua freccia, niente quella dello stile (head-styles) {%- endcomment -%}
+              <a class="button button-neutral" href="{{ collection.url }}" data-button-icon>
                 {{- 'sections.collection_tabs.view_all' | t -}}
                 <span class="sr-only">: {{ label | escape }}</span>
                 {% render 'icon', name: 'arrow-right', size: 16 %}

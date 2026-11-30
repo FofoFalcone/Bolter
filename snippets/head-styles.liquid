@@ -139,13 +139,17 @@
 
 {%- comment -%}
   Impostazioni tema → Stile → Struttura e Dettagli: le scelte che distinguono gli stili del tema (preset) oltre a
-  colori e font. Stampato solo il CSS delle varianti scelte, mai in theme.css (già oltre la soglia del CSS globale):
-  - header, titoli delle section, card e badge: entrypoint CSS inlinati (frontend/entrypoints/style-*.css), con le
-    varianti lette da attributi data-* nel markup;
-  - regole piccole qui sotto, fuori dai layer (vincono sulle utility che sostituiscono): separatori tra le section,
-    texture dello sfondo, pulsanti, immagini ad arco, nome del negozio nel footer.
-  Altezza predefinita dell'header (--header-height, tokens.css) adattata alle disposizioni più alte, prima che
-  header.js la misuri: la hero "Tutto lo schermo" la usa al primo disegno (niente salto).
+  colori e font. Solo il CSS delle varianti scelte, in un unico <style>; mai in theme.css (già oltre la soglia del
+  CSS globale):
+  - header, titoli delle section, testi delle card e badge: un entrypoint per variante
+    (frontend/entrypoints/style-<leva>-<variante>.css, nomi letterali qui sotto), letto da attributi data-* nel
+    markup. Prima c'era un file per leva con tutte le varianti: ogni pagina riceveva anche le regole non usate.
+  - regole di poche righe stampate qui, fuori dai layer (vincono sulle utility che sostituiscono): separatori tra le
+    section, texture dello sfondo, pulsanti, immagini ad arco, nome del negozio nel footer.
+  Misurato il 2026-11-30 in Chrome headless (40 section, 320 card): ricalcolo degli stili all'aggiunta di un nodo
+  invariato con tutte le leve attive (0,28 → 0,29 ms, nel rumore); texture durante 4 s di scorrimento: 1-2,5 ms di
+  raster in più. La grana resta un SVG: un PNG ripetuto costava uguale più ~6 ms di decodifica.
+  L'altezza predefinita dell'header (--header-height) per le disposizioni più alte è nei file delle varianti.
 {%- endcomment -%}
 {%- liquid
   assign style_header = settings.style_header_layout | default: 'classic'
@@ -155,22 +159,42 @@
   assign style_divider = settings.style_section_divider | default: 'none'
   assign style_texture = settings.style_texture | default: 'none'
 -%}
-{%- if style_header != 'classic' -%}
-  {% render 'inline-css', entry: 'style-header.css' %}
-{%- endif -%}
-{%- if style_heading != 'classic' -%}
-  {% render 'inline-css', entry: 'style-heading.css' %}
-{%- endif -%}
-{%- if style_card_info != 'stack' or style_badge != 'rounded' -%}
-  {% render 'inline-css', entry: 'style-card.css' %}
-{%- endif -%}
 {%- capture style_rules -%}
   {%- case style_header -%}
-    {%- when 'floating' -%}
-      :root { --header-height: calc(5.5rem + 2 * var(--style-border-width)); }
-      @media (width >= 46.875rem) { :root { --header-height: calc(6.5rem + 2 * var(--style-border-width)); } }
     {%- when 'centered' -%}
-      @media (width >= 61.875rem) { :root { --header-height: calc(8rem + 2px); } }
+      {{ 'style-header-centered.css' | inline_asset_content }}
+    {%- when 'floating' -%}
+      {{ 'style-header-floating.css' | inline_asset_content }}
+  {%- endcase -%}
+  {%- case style_heading -%}
+    {%- when 'editorial' -%}
+      {{ 'style-heading-editorial.css' | inline_asset_content }}
+    {%- when 'display' -%}
+      {{ 'style-heading-display.css' | inline_asset_content }}
+    {%- when 'ornament' -%}
+      {{ 'style-heading-ornament.css' | inline_asset_content }}
+    {%- when 'stripes' -%}
+      {{ 'style-heading-stripes.css' | inline_asset_content }}
+    {%- when 'neon' -%}
+      {{ 'style-heading-neon.css' | inline_asset_content }}
+  {%- endcase -%}
+  {%- case style_card_info -%}
+    {%- when 'inline' -%}
+      {{ 'style-card-inline.css' | inline_asset_content }}
+    {%- when 'center' -%}
+      {{ 'style-card-center.css' | inline_asset_content }}
+  {%- endcase -%}
+  {%- case style_badge -%}
+    {%- when 'pill' -%}
+      {{ 'style-badge-pill.css' | inline_asset_content }}
+    {%- when 'sticker' -%}
+      {{ 'style-badge-sticker.css' | inline_asset_content }}
+    {%- when 'starburst' -%}
+      {{ 'style-badge-starburst.css' | inline_asset_content }}
+    {%- when 'tag' -%}
+      {{ 'style-badge-tag.css' | inline_asset_content }}
+    {%- when 'neon' -%}
+      {{ 'style-badge-neon.css' | inline_asset_content }}
   {%- endcase -%}
 
   {%- comment -%}
@@ -191,6 +215,13 @@
         content: ''; display: block; height: 0.75rem;
         background: linear-gradient(var(--color-primary) 0 33.34%, var(--color-badge-sale) 0 66.67%, var(--color-headings) 0);
       }
+    {%- when 'laser' -%}
+      main > .shopify-section + .shopify-section::before {
+        content: ''; display: block; height: 2px; margin-inline: auto;
+        width: calc(min(100%, var(--container-page)) - 2 * var(--page-gutter));
+        background: linear-gradient(90deg, transparent, var(--color-primary) 20%, var(--color-badge-sale) 80%, transparent);
+        box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-primary) 55%, transparent);
+      }
   {%- endcase -%}
 
   {%- comment -%}
@@ -200,12 +231,6 @@
   {%- case style_texture -%}
     {%- when 'grain' -%}
       body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    {%- when 'grid' -%}
-      body {
-        --texture-line: color-mix(in srgb, var(--color-foreground) 7%, transparent);
-        background-image: linear-gradient(var(--texture-line) 1px, transparent 1px), linear-gradient(90deg, var(--texture-line) 1px, transparent 1px);
-        background-size: 2rem 2rem;
-      }
     {%- when 'dots' -%}
       body {
         background-image: radial-gradient(color-mix(in srgb, var(--color-foreground) 16%, transparent) 1px, transparent 1.5px);
@@ -224,11 +249,13 @@
 
   {%- comment -%}
     Freccia: solo sui link (aprono una pagina), non sui pulsanti d'azione, sui piccoli dell'header, su quelli senza
-    fondo e su quelli che hanno già un'icona. Disegno Heroicons arrow-right 20 mini in una maschera, a 20px esatti
-    (griglia dell'icona, vedi CLAUDE.md → Icone). Avanza all'hover solo con un puntatore e senza movimento ridotto.
+    fondo e su quelli che hanno già un'icona, marcati con data-button-icon (oggi solo "Vedi tutto" di
+    collection-tabs; un :has(svg) faceva ricontrollare ogni link-pulsante a ogni modifica del suo contenuto).
+    Disegno Heroicons arrow-right 20 mini in una maschera, a 20px esatti (griglia dell'icona, vedi CLAUDE.md → Icone).
+    Avanza all'hover solo con un puntatore e senza movimento ridotto.
   {%- endcomment -%}
   {%- if settings.style_button_arrow -%}
-    a.button:not(.button-icon, .button-sm, .button-subtle, :has(svg))::after {
+    a.button:not(.button-icon, .button-sm, .button-subtle, [data-button-icon])::after {
       content: ''; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-inline-end: -0.25rem;
       background-color: currentColor;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z' clip-rule='evenodd'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -258,6 +285,20 @@
       line-height: 0.9; letter-spacing: -0.03em; text-align: center; text-transform: var(--heading-case);
       white-space: nowrap; color: var(--color-headings);
     }
+    {%- comment -%}
+      Contorno: lettere vuote con il bordo nel colore dei titoli. Contorno luminoso: bordo nel primario con un alone
+      che si vede attraverso le lettere vuote (insegna al neon). Spessore in em, proporzionato alla misura del testo.
+      Il nome è decorativo (aria-hidden nel footer): nessun requisito di contrasto sul riempimento.
+    {%- endcomment -%}
+    {%- case settings.style_footer_wordmark_style -%}
+      {%- when 'outline' -%}
+        .footer-wordmark__text { color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--color-headings); }
+      {%- when 'neon' -%}
+        .footer-wordmark__text {
+          color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--color-primary);
+          text-shadow: 0 0 0.06em color-mix(in srgb, var(--color-primary) 70%, transparent), 0 0 0.2em color-mix(in srgb, var(--color-primary) 35%, transparent);
+        }
+    {%- endcase -%}
   {%- endif -%}
 {%- endcapture -%}
 {%- if style_rules != blank -%}
