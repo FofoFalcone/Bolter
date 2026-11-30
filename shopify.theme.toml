@@ -11,3 +11,28 @@ theme = "208388129108"
 store = "bolter-development.myshopify.com"
 theme = "208388260180"
 ignore = ["config/settings_data.json"]
+
+[environments.essential]
+store = "bolter-development.myshopify.com"
+theme = "210427773268"
+ignore = ["config/settings_data.json"]
+
+[environments.graphic]
+store = "bolter-development.myshopify.com"
+theme = "210427674964"
+ignore = ["config/settings_data.json"]
+
+[environments.soft]
+store = "bolter-development.myshopify.com"
+theme = "210427740500"
+ignore = ["config/settings_data.json"]
+
+[environments.editorial]
+store = "bolter-development.myshopify.com"
+theme = "210427642196"
+ignore = ["config/settings_data.json"]
+
+[environments.retro]
+store = "bolter-development.myshopify.com"
+theme = "210427707732"
+ignore = ["config/settings_data.json"]
