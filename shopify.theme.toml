@@ -14,7 +14,7 @@ ignore = ["config/settings_data.json"]
 
 [environments.essential]
 store = "bolter-development.myshopify.com"
-theme = "210427773268"
+theme = "210429837652"
 ignore = ["config/settings_data.json"]
 
 [environments.graphic]
