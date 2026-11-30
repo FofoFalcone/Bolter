@@ -9,7 +9,7 @@ theme = "208388129108"
 
 [environments.production]
 store = "bolter-development.myshopify.com"
-theme = "208388260180"
+theme = "210429116756"
 ignore = ["config/settings_data.json"]
 
 [environments.essential]
