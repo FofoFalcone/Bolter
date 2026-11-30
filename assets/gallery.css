@@ -1,0 +1,1 @@
+@layer components{.js animated-gallery:not([data-ready]) [data-gallery-item]:not(:first-child){visibility:hidden}}

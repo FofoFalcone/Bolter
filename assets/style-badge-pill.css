@@ -1,0 +1,1 @@
+@layer theme,base,components;@layer utilities{.card-badge[data-badge=pill]{padding-inline:calc(var(--spacing) * 2.5);border-radius:9999px}}
