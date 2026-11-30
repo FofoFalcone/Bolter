@@ -1,0 +1,6 @@
+# File di contenuto del negozio: sui branch degli stili (style/*) il merge da main tiene i contenuti dello stile
+# (tools/style-merge.mjs, registrato con `npm run styles:setup`). Su main e sugli altri branch: merge normale.
+# Senza il driver registrato git usa il merge normale anche qui.
+config/settings_data.json merge=bolter-style
+templates/**/*.json merge=bolter-style
+sections/*.json merge=bolter-style
