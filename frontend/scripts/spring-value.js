@@ -1,15 +1,12 @@
 /**
- * Valore numerico animato con la molla di Motion (generatore `spring` + frame loop di Motion),
- * con la velocità sempre disponibile: permette di passare dal trascinamento all'inerzia senza
- * scatti e di interrompere una molla afferrando di nuovo.
- *
- * Usato da frontend/entrypoints/gallery.js al posto di motionValue + animate, che includono
- * l'intero motore di animazione del DOM (circa 25 KB gzip in più nel bundle).
+ * Valore con la molla di Motion e la velocità sempre disponibile: dal trascinamento all'inerzia senza scatti, molla
+ * interrompibile afferrando. Usato da gallery.js al posto di motionValue + animate, che porterebbero tutto il motore
+ * di animazione del DOM nel bundle.
  */
 
 import { cancelFrame, frame, spring } from 'motion';
 
-const VELOCITY_WINDOW = 100; // ms di campioni usati per stimare la velocità
+const VELOCITY_WINDOW = 100; // ms di campioni per stimare la velocità
 
 export class SpringValue {
   /** @param {number} value  @param {() => void} onChange chiamata a ogni variazione */
@@ -23,12 +20,11 @@ export class SpringValue {
     return this.value;
   }
 
-  /** Destinazione della molla in corso, altrimenti il valore attuale. */
   getTarget() {
     return this.target ?? this.value;
   }
 
-  /** Nuovo valore che fa parte di un movimento continuo (trascinamento): conta per la velocità. */
+  /** Movimento continuo (trascinamento): conta per la velocità. */
   set(value, time = performance.now()) {
     this.value = value;
     this.samples.push({ value, time });
@@ -36,7 +32,7 @@ export class SpringValue {
     this.onChange();
   }
 
-  /** Salto immediato: ferma la molla e azzera la velocità. */
+  /** Ferma la molla e azzera la velocità. */
   jump(value) {
     this.stop();
     this.samples = [];
@@ -44,7 +40,7 @@ export class SpringValue {
     this.onChange();
   }
 
-  /** Velocità in unità al secondo; 0 se l'ultimo movimento è troppo vecchio (es. dito fermo). */
+  /** Unità al secondo; 0 se l'ultimo movimento è troppo vecchio (dito fermo). */
   getVelocity() {
     const first = this.samples[0];
     const last = this.samples.at(-1);
@@ -52,7 +48,7 @@ export class SpringValue {
     return ((last.value - first.value) / (last.time - first.time)) * 1000;
   }
 
-  /** Molla verso `target`, partendo dalla velocità attuale. La promise si risolve a fine corsa o se interrotta. */
+  /** Parte dalla velocità attuale; la promise si risolve a fine corsa o se interrotta. */
   animateTo(target, options) {
     const velocity = this.getVelocity();
     this.stop();

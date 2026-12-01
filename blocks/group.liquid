@@ -1,8 +1,6 @@
 {%- comment -%}
-  Contenitore delle section componibili: impila, mette in riga o divide in colonne i blocchi che contiene, anche altri
-  gruppi. Sotto i 750px le colonne diventano una pila.
-  --content-align (start | center | end) arriva da sections/content.liquid e vale sia per align-items e justify sia per
-  text-align: le parole chiave coincidono. Un gruppo può ridefinirla per i propri figli.
+  --content-align (start | center | end) vale sia per align-items/justify sia per text-align: le parole chiave
+  coincidono. Un gruppo può ridefinirla per i propri figli.
 {%- endcomment -%}
 {%- liquid
   assign s = block.settings

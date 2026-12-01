@@ -1,10 +1,7 @@
 /*
- * Accordion — snippets/accordion-item.liquid + frontend/entrypoints/accordion.js
- * Lo stile è nelle utility Tailwind del markup; qui solo la rotazione della freccia,
- * che segue lo stato dell'animazione JS ([data-state]) oltre all'attributo [open] (caso senza JS).
- * La transizione del colore (hover) sta qui con quella della rotazione: una utility transition-colors sul markup
- * sostituirebbe l'intera transition e la freccia scatterebbe.
- * Importato in theme.css (pochi byte): un <link> nella pagina prodotto bloccava il rendering prima della galleria.
+ * Freccia dell'accordion: segue [data-state] del JS oltre a [open] (senza JS).
+ * Colore e rotazione nella stessa transition: una transition-colors sul markup la sostituirebbe e la freccia scatterebbe.
+ * In theme.css e non con un <link>: bloccherebbe il rendering della pagina prodotto.
  */
 
 @layer components {

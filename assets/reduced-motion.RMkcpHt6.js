@@ -1,9 +1,0 @@
-// frontend/scripts/reduced-motion.js
-/**
-* Preferenza "riduci movimento" del sistema operativo, letta al momento della chiamata (l'utente può cambiarla
-* con la pagina aperta). Per reagire al cambio con un listener serve invece il MediaQueryList (matchMedia).
-*/
-var prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-export { prefersReducedMotion as t };
-
-//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicmVkdWNlZC1tb3Rpb24uUk1rY3BIdDYuanMiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiLi4vZnJvbnRlbmQvc2NyaXB0cy9yZWR1Y2VkLW1vdGlvbi5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIFByZWZlcmVuemEgXCJyaWR1Y2kgbW92aW1lbnRvXCIgZGVsIHNpc3RlbWEgb3BlcmF0aXZvLCBsZXR0YSBhbCBtb21lbnRvIGRlbGxhIGNoaWFtYXRhIChsJ3V0ZW50ZSBwdcOyIGNhbWJpYXJsYVxuICogY29uIGxhIHBhZ2luYSBhcGVydGEpLiBQZXIgcmVhZ2lyZSBhbCBjYW1iaW8gY29uIHVuIGxpc3RlbmVyIHNlcnZlIGludmVjZSBpbCBNZWRpYVF1ZXJ5TGlzdCAobWF0Y2hNZWRpYSkuXG4gKi9cbmV4cG9ydCBjb25zdCBwcmVmZXJzUmVkdWNlZE1vdGlvbiA9ICgpID0+IHdpbmRvdy5tYXRjaE1lZGlhKCcocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKScpLm1hdGNoZXM7XG4iXSwibWFwcGluZ3MiOiI7Ozs7O0FBSUEsSUFBYSw2QkFBNkIsT0FBTyxXQUFXLGtDQUFrQyxDQUFDLENBQUMifQ==

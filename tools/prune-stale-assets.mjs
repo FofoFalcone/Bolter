@@ -1,14 +1,7 @@
 /**
  * Plugin Vite (solo nel watch): dopo ogni build elimina da assets/ i file che la build non ha prodotto.
- *
- * Problema: nel watch assets/ non viene svuotata (emptyOutDir: false, per non far cancellare e ricaricare tutto
- * a `shopify theme dev` a ogni salvataggio), quindi ogni build lascia i file con l'hash precedente. Dopo qualche
- * giorno erano 283 file (14,7 MB, 39 versioni di theme.js): theme dev li carica tutti sul tema remoto, rallentando
- * l'avvio e riempiendo il tema di file inutili.
- *
- * Soluzione: si tengono solo i file del bundle appena scritto (chunk, CSS, asset, manifest) e quelli copiati da
- * frontend/public; tutto il resto in assets/ è generato e obsoleto. theme dev, già attivo, rimuove gli stessi
- * file dal tema remoto. La build di produzione non usa il plugin (svuota assets/ con emptyOutDir).
+ * Nel watch assets/ non si svuota (theme dev ricaricherebbe tutto a ogni salvataggio), quindi senza questo
+ * i file con gli hash vecchi si accumulano e theme dev li carica tutti sul tema remoto.
  */
 
 import { existsSync, readdirSync, rmSync } from 'node:fs';

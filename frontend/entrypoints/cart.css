@@ -1,8 +1,5 @@
 /*
- * Carrello a cassetto — sections/cart-drawer.liquid
- * Lo stile è nelle utility Tailwind del markup; qui solo apertura/chiusura animate del <dialog>
- * (entrata da destra + sfondo in dissolvenza, con @starting-style e transition-behavior: allow-discrete).
- * Blocco dello scroll della pagina: data-scroll-lock (frontend/styles/scroll-lock.css).
+ * Carrello a cassetto (sections/cart-drawer.liquid): apertura e chiusura animate del <dialog>.
  */
 
 @layer components {

@@ -1,17 +1,7 @@
 {%- comment -%}
-  Codici sconto nel carrello (snippets/cart-summary.liquid, pagina carrello e cassetto). Solo con JS: il componente
-  <cart-discount> (frontend/entrypoints/cart.js) applica e rimuove i codici con cart/update.js (`discount`, codici
-  separati da virgola) ed emette shopify:cart:discount-update. Senza JS il codice si inserisce al checkout.
-
-  - Codici applicati: discount_application con type 'discount_code' (title = codice), come chip rimovibili.
-  - Codice non valido o non applicabile al carrello: messaggio sotto il campo e codice tolto dal carrello.
-  - collapsed: true nel cassetto → campo dentro un <details> ("Hai un codice sconto?"), aperto se ci sono codici.
-  - Campo con w-0 + flex-1: un <input> contribuisce alla larghezza minima con la sua misura intrinseca (~20
-    caratteri, min-w-0 non basta) e allargava la colonna auto della griglia del carrello oltre i 375px.
-
-  Parametri:
-  - section_id: id della section (id univoci)
-  - collapsed: true per il campo richiudibile (default false)
+  Codici sconto nel carrello, solo con JS (<cart-discount>); senza JS il codice si inserisce al checkout.
+  Campo w-0 + flex-1: la misura intrinseca di un <input> (min-w-0 non basta) allargava la griglia oltre i 375px.
+  Parametri: section_id, collapsed (cassetto).
 
   Uso: {% render 'cart-discount', section_id: section.id, collapsed: true %}
 {%- endcomment -%}

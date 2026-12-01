@@ -1,8 +1,6 @@
 /*
- * Impostazioni tema → Stile → Titoli delle section → "Con ornamento" (snippets/section-header.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
- *
- * Piccolo ornamento decorativo nel colore primario sopra il titolo: filetto interrotto con un punto al centro.
+ * Impostazioni tema → Stile → Titoli delle section → "Con ornamento" (snippets/section-header.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  */
 @layer theme, base, components, utilities;
 

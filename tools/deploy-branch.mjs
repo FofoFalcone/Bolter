@@ -1,28 +1,15 @@
 /**
- * Consegna del tema su un branch del repository GitHub di consegna (privato, del Fornitore), collegato al negozio
- * con l'integrazione GitHub di Shopify. Un branch per negozio o destinazione (es. cliente-x, cliente-x-staging).
+ * Consegna del tema su un branch del repository GitHub di consegna, collegato al negozio da Shopify.
+ * Una volta: git clone <url del repository di consegna> .deploy
  *
- * Preparazione, una volta: git clone <url del repository di consegna> .deploy   (cartella ignorata da git)
- *
- * Uso:
  *   npm run deploy:branch -- <branch>                      prepara il commit sul branch, non pubblica
  *   npm run deploy:branch -- <branch> --push               ...e lo invia a GitHub (Shopify aggiorna il tema collegato)
  *   npm run deploy:branch -- <branch> --reset <percorso>   sovrascrive un file del negozio con quello del progetto
  *   npm run deploy:branch -- <branch> --export <cartella>  esporta impostazioni, template e testi del negozio, senza codice
  * Opzioni: --dir <cartella> (default .deploy), --allow-dirty (consegna anche con modifiche non committate).
  *
- * Cosa fa:
- * 1. Allinea il branch a GitHub: contiene anche i commit con cui Shopify salva le modifiche fatte dall'editor.
- * 2. Build di produzione direttamente nel branch (BOLTER_THEME_ROOT, vite.config.js): assets/ e vite-tag.liquid
- *    del progetto non vengono toccati, quindi è sicura anche con `shopify theme dev` attivo.
- * 3. Copia il codice (layout, sections, snippets, blocks, config, locales, templates) e toglie i file non più presenti.
- * 4. File del negozio, che Shopify modifica dall'editor: config/settings_data.json, templates/**\/*.json,
- *    sections/*.json (gruppi di section). Se esistono già sul branch restano come sono: sono del cliente (art. 2 del
- *    contratto) e cambiano da negozio a negozio. Il progetto li fornisce solo alla prima consegna o con --reset.
- *    Stessa regola che Shopify applica agli aggiornamenti dei temi.
- * 5. Testi del negozio (locales/*.json, non .schema.json): unione chiave per chiave. Le chiavi nuove arrivano dal
- *    progetto; i testi cambiati dal merchant (diversi dall'ultima consegna) restano i suoi.
- * 6. Commit "bolter-deploy: …" e, solo con --push, invio a GitHub. Senza --push nulla arriva allo store.
+ * La build va direttamente nel clone (BOLTER_THEME_ROOT): assets/ del progetto resta intatta anche con theme dev.
+ * I file del negozio già sul branch sono del cliente e restano; i testi si uniscono chiave per chiave.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -35,7 +22,7 @@ const THEME_DIRS = ['layout', 'sections', 'snippets', 'blocks', 'config', 'local
 const GENERATED = new Set(['snippets/vite-tag.liquid']); // scritto dalla build nel branch
 const COMMIT_PREFIX = 'bolter-deploy:';
 
-// ---------------------------------------------------------------------------------------------- argomenti
+// --- argomenti
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -51,7 +38,7 @@ if (!fs.existsSync(path.join(worktree, '.git'))) {
   fail(`${worktree} non è un repository git. Una volta sola: git clone <url del repository di consegna> .deploy`);
 }
 
-// ---------------------------------------------------------------------------------------------- utilità
+// --- utilità
 
 function toPosix(file) {
   return file.split(path.sep).join('/').replace(/^\.\//, '');
@@ -105,7 +92,7 @@ function mergeLocale(ours, theirs, base, keyPath, report) {
   return theirs;
 }
 
-// ---------------------------------------------------------------------------------------------- esportazione
+// --- esportazione
 
 if (exportDir) {
   git(['fetch', 'origin', branch]);
@@ -121,7 +108,7 @@ if (exportDir) {
   process.exit(0);
 }
 
-// ---------------------------------------------------------------------------------------------- 1. branch
+// --- 1. branch
 
 const sourceDirty = run('git', ['status', '--porcelain']);
 if (sourceDirty && !flag('--allow-dirty')) {
@@ -134,7 +121,7 @@ if (git(['status', '--porcelain'])) {
 git(['fetch', 'origin'], { allowFail: true }); // un repository appena creato non ha ancora nulla da scaricare
 const remoteExists = git(['rev-parse', '--verify', '--quiet', `refs/remotes/origin/${branch}`], { allowFail: true });
 if (remoteExists) {
-  // Si riparte sempre da GitHub: un commit locale non inviato (consegna preparata senza --push) viene rifatto
+  // Si riparte sempre da GitHub: un commit locale non inviato viene rifatto
   const unpushed = git(['rev-list', '--count', `origin/${branch}..${branch}`], { allowFail: true });
   if (Number(unpushed) > 0) console.log(`⚠ ${unpushed} commit locali di ${branch} non inviati: vengono sostituiti da questa consegna.`);
   git(['checkout', '-B', branch, `origin/${branch}`]);
@@ -148,9 +135,8 @@ if (remoteExists) {
   console.log(`Branch ${branch} nuovo: prima consegna.`);
 }
 
-// Base dell'unione dei testi: i testi del PROGETTO all'ultima consegna (commit indicato nel messaggio
-// "bolter-deploy: <sha> → <branch>"), non il branch, che contiene già i testi del merchant mantenuti: confrontati
-// con sé stessi sembrerebbero non modificati e tornerebbero quelli del progetto alla consegna successiva.
+// Base dell'unione: i testi del PROGETTO all'ultima consegna, non il branch: lì i testi del merchant, confrontati
+// con sé stessi, sembrerebbero non modificati e alla consegna successiva tornerebbero quelli del progetto.
 const lastDeploySubject = git(['log', '-1', `--grep=^${COMMIT_PREFIX}`, '--format=%s'], { allowFail: true }) || '';
 const lastDeploySha = lastDeploySubject.match(/^bolter-deploy: ([0-9a-f]+)(-dirty)?/);
 if (lastDeploySha?.[2]) {
@@ -163,12 +149,11 @@ if (lastDeploySha && !lastDeploy) {
   console.log(`⚠ Il commit ${lastDeploySha[1]} dell'ultima consegna non è in questo progetto: i testi del merchant non si distinguono.`);
 }
 
-// Stato del branch prima di toccarlo (con le modifiche fatte dall'editor)
 const branchFiles = new Set(THEME_DIRS.flatMap((dir) => listFiles(worktree, dir)));
 const readBranch = (file) => fs.readFileSync(path.join(worktree, file), 'utf8');
 const readAtLastDeploy = (file) => (lastDeploy ? run('git', ['show', `${lastDeploy}:${file}`], { allowFail: true }) : null);
 
-// ---------------------------------------------------------------------------------------------- 2. build
+// --- 2. build
 
 console.log('Build di produzione nel branch di consegna…');
 fs.mkdirSync(path.join(worktree, 'snippets'), { recursive: true }); // vite-plugin-shopify ci scrive vite-tag.liquid
@@ -180,7 +165,7 @@ const build = spawnSync(process.execPath, [path.join(root, 'node_modules/vite/bi
 if (build.status !== 0) fail('Build non riuscita: il branch non è stato modificato oltre agli asset.');
 fs.rmSync(path.join(worktree, 'assets/.vite'), { recursive: true, force: true }); // manifest: escluso da .shopifyignore
 
-// ---------------------------------------------------------------------------------------------- 3-5. file del tema
+// --- 3-5. file del tema
 
 const sourceFiles = new Set(THEME_DIRS.flatMap((dir) => listFiles(root, dir)).filter((file) => !GENERATED.has(file)));
 const kept = [];
@@ -208,7 +193,7 @@ for (const file of sourceFiles) {
     const theirs = parseJson(branchText);
     const report = [];
     const merged = mergeLocale(parseJson(fs.readFileSync(from, 'utf8')), theirs, base ? parseJson(base) : undefined, [], report);
-    // Nessuna differenza di contenuto: il file resta com'è (niente modifiche di sola formattazione nella cronologia)
+    // Niente commit di sola formattazione
     if (JSON.stringify(merged) !== JSON.stringify(theirs)) {
       const header = branchText.match(/^﻿?\s*\/\*[\s\S]*?\*\/\s*/)?.[0] ?? ''; // commento "auto-generated" di Shopify
       fs.writeFileSync(to, header + JSON.stringify(merged, null, 2) + '\n');
@@ -221,7 +206,7 @@ for (const file of sourceFiles) {
   fs.copyFileSync(from, to);
 }
 
-// ---------------------------------------------------------------------------------------------- 6. commit
+// --- 6. commit
 
 git(['add', '-A']);
 const changes = git(['status', '--porcelain']);

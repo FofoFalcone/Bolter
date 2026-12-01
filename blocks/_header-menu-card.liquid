@@ -1,8 +1,4 @@
-{%- comment -%}
-  Card promo dentro un mega menu (figlia di blocks/_header-mega-menu.liquid).
-  Con un prodotto o una collezione scelti, immagine, titolo, link (e prezzo del prodotto) arrivano da lì;
-  i campi compilati a mano hanno sempre la precedenza.
-{%- endcomment -%}
+{%- comment -%} I campi compilati a mano hanno la precedenza su prodotto/collezione scelti {%- endcomment -%}
 {%- liquid
   assign s = block.settings
   assign card_product = s.product
@@ -50,7 +46,7 @@
       {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full fill-subtle' }}
     {%- endif -%}
     {%- if s.badge != blank -%}
-      <span class="absolute top-3 left-3 rounded-full bg-background/90 px-2.5 py-1 text-body-sm font-semibold text-foreground backdrop-blur-sm">
+      <span class="absolute top-3 left-3 rounded-round bg-background/90 px-2.5 py-1 text-body-sm font-semibold text-foreground backdrop-blur-sm">
         {{- s.badge | escape -}}
       </span>
     {%- endif -%}

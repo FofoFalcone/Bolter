@@ -1,13 +1,11 @@
 /**
- * Ticker, presentazione "elenco" — custom element <ticker-rows> (sections/ticker.liquid).
- * Al passaggio del mouse o con il focus da tastiera l'etichetta di una riga lascia il posto a una striscia con lo
- * stesso testo, che scorre finché la riga resta attiva. Il testo vero resta nel link; la striscia è aria-hidden.
- * Al tocco e con prefers-reduced-motion: reduce le righe restano normali link.
+ * Ticker "elenco" <ticker-rows> (sections/ticker.liquid): con mouse o focus la riga diventa una striscia
+ * che scorre (aria-hidden: il testo vero resta nel link). Al tocco e con movimento ridotto restano link.
  */
 
 import { animate } from 'motion/mini';
 
-const EXIT_DURATION = 300; // ms: la striscia si ferma dopo che è uscita (durata della transizione nel Liquid)
+const EXIT_DURATION = 300; // ms, uguale alla transizione d'uscita nel Liquid
 
 class TickerRows extends HTMLElement {
   connectedCallback() {
@@ -55,7 +53,7 @@ class TickerRows extends HTMLElement {
     state.timer = setTimeout(() => state.controls?.pause(), EXIT_DURATION);
   }
 
-  /** Riempie la striscia quanto basta per un giro senza stacchi e la anima di una ripetizione alla volta. */
+  /** Copie quanto basta per un giro senza stacchi. */
   run(row) {
     const strip = row.querySelector('[data-ticker-strip]');
     const unit = strip?.firstElementChild;

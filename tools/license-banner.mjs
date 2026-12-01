@@ -1,16 +1,9 @@
 /**
- * Plugin Vite: avvisi di licenza nei file compilati (LICENSE, THIRD_PARTY_NOTICES.md).
+ * Plugin Vite: avvisi di licenza nei bundle, perché la minificazione toglie i commenti e Motion/Lenis non ne hanno.
+ * Titolarità su theme.js/theme.css, avviso MIT su ogni chunk con una libreria. I CSS inlinati restano senza.
  *
- * La minificazione toglie tutti i commenti e Motion/Lenis non hanno commenti di licenza nei loro dist: senza
- * questo plugin i bundle sul CDN di Shopify non dicono di chi sono, né che contengono codice MIT di terzi.
- * - theme.js e theme.css (sempre caricati): titolarità del tema; theme.css anche Tailwind (Preflight e utility).
- * - Ogni chunk JS con codice di una libreria MIT: il suo avviso di copyright, breve (pochi byte compressi).
- * Testo completo delle licenze: snippets/license.liquid (npm run license), che viaggia con il tema.
- * I CSS inlinati nel Liquid restano senza: finirebbero in ogni pagina HTML e sono solo codice del tema.
- *
- * Gira alla fine di generateBundle, dopo la minificazione e dopo che Vite ha riscritto theme.js (mappa dei
- * preload, __vite__mapDeps): un'intestazione aggiunta prima andrebbe persa. Gli hash dei nomi non la includono:
- * cambiarne solo il testo non cambia il nome del file (sul CDN Shopify vale comunque il parametro ?v= di asset_url).
+ * Gira alla fine di generateBundle: prima, la riscrittura di theme.js da parte di Vite (__vite__mapDeps) la
+ * perderebbe. Gli hash dei nomi non includono l'intestazione.
  */
 
 const GLOBAL_ENTRY = 'theme';

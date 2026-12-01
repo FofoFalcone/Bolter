@@ -1,46 +1,14 @@
 {%- comment -%}
-  Card prodotto unica del tema (collezioni in tab, galleria animata, ricerca, raccomandazioni).
-  Aspetto deciso dalle impostazioni del tema → Card prodotto (stile, proporzioni, seconda immagine,
-  selettore colore), così è identico in ogni section. Stile: token Simple Design System, utility Tailwind.
-
-  Struttura:
-  - tutta la card è cliccabile: il link del titolo ([data-card-link]) si estende con ::after;
-  - [data-card-part]: parti aggiornate quando si sceglie un colore (immagini e badge, prezzo);
-  - selettore colore (solo con JS, frontend/scripts/product-card.js): per l'opzione con swatch Shopify
-    (`product_option_value.swatch`) o, in mancanza, per l'opzione con uno dei nomi indicati nelle impostazioni.
-    Alla scelta la card si ricarica con la Section Rendering API (sections/product-card.liquid, ?variant=…)
-    ed emette lo standard event shopify:product:select;
-  - shopify:product:view (contesto `event_context`) quando la card entra nello schermo.
-
-  Parametri:
-  - product: prodotto. Se vuoto mostra un placeholder (utile nel theme editor).
-  - card_id: prefisso univoco nella pagina per id e name del selettore colore (default: id del prodotto;
-    da passare se lo stesso prodotto può comparire più volte, es. block.id)
-  - heading_tag: tag del titolo (default 'h3')
-  - layout: 'grid' (default; immagine con le proporzioni delle impostazioni) o 'fill' (la card riempie
-    l'altezza del contenitore e l'immagine si adatta, es. galleria animata)
-  - loading / fetchpriority: 'lazy' / 'auto' (default); 'eager' / 'high' per la card dell'immagine LCP
-  - defer_media: true per inserire le immagini solo quando la section si avvicina (snippets/deferred-media.liquid),
-    per card lontane dalla prima schermata; ignorato con loading 'eager'
-  - full_width: true se la card sta in una section a tutta larghezza: aggiunge formati più grandi all'immagine
-  - sizes: attributo sizes delle immagini
-  - event_context: contesto di shopify:product:view ('collection' default, 'search', 'recommendation')
-  - quick_view: true per aprire l'anteprima rapida (snippets/quick-view.liquid) al clic sulla card (con JS)
-  - control_attributes: attributi extra sul controllo principale della card (pulsante dell'anteprima
-    rapida o link del titolo), es. 'data-gallery-control tabindex="-1"'
-  - link_collection: collezione da cui viene il prodotto (pagina collezione, tab e caroselli di una collezione). Con
-    Impostazioni tema → Card prodotto → "Apri i prodotti dentro la collezione" i link diventano
-    /collections/<collezione>/products/<prodotto>, così il percorso di navigazione del prodotto mostra la collezione
-    (snippets/breadcrumbs.liquid). Non si chiama `collection` per non confonderlo con l'oggetto globale.
-
+  Card prodotto unica del tema; aspetto da Impostazioni tema → Card prodotto. Cambio variante via
+  Section Rendering (sections/product-card.liquid, frontend/scripts/product-card.js) sulle parti [data-card-part].
+  Parametri: product (vuoto = segnaposto), card_id (univoco se il prodotto si ripete), heading_tag ('h3'),
+  layout ('grid'|'fill'), loading/fetchpriority, defer_media, full_width, sizes, event_context ('collection'),
+  quick_view, control_attributes, link_collection (non `collection`: è l'oggetto globale).
   Uso: {% render 'product-card', product: product, card_id: card_id, heading_tag: 'h4', sizes: sizes %}
 {%- endcomment -%}
 {%- liquid
   assign image_max = 1000
-  # 500: tra 400 e 600 il salto era il più largo (1,5×). Card da 280px con DPR 1,75 (490px, galleria su Lighthouse
-  # mobile) o da ~175px con DPR 2,6 (455px, due colonne su mobile): prima 600, ora 500 (circa il 30% di pixel in meno).
-  # 350: card da ~174px su due colonne con DPR 1,75 (305px, griglia della collezione su Lighthouse mobile) o DPR 2
-  # (348px): prima 400 (circa il 25% di pixel in meno, 2026-11-11)
+  # 350 e 500: misure reali delle card a due colonne su mobile ad alta densità; non toglierli
   assign image_widths = '200, 300, 350, 400, 500, 600, 800, 1000'
   if full_width
     assign image_max = 2000
@@ -62,9 +30,7 @@
     assign variant = product.selected_variant
     assign url = variant.url | default: product.url
     assign product_url = product.url
-    # URL dentro la collezione costruito da collection.url, che ha già il prefisso della lingua (/it/collections/…):
-    # il filtro `within` è segnalato nella community per il prefisso della lingua duplicato. Si tiene la parte dopo
-    # /products/ (handle e ?variant=…). Canonical invariato: Shopify lo punta comunque a /products/<prodotto>.
+    # Da collection.url (ha già il prefisso della lingua), non col filtro `within`, che lo duplica
     if link_collection and settings.product_card_collection_url
       assign collection_path = link_collection.url | append: '/products/'
       assign url = url | split: '/products/' | last | prepend: collection_path
@@ -79,14 +45,12 @@
       assign price = variant.price
     endif
 
-    # Immagine: quella della variante scelta (cambio colore o filtro attivo), altrimenti quella del prodotto
     assign primary_media = product.featured_media
     if variant.featured_media
       assign primary_media = variant.featured_media
     endif
     assign image_alt = primary_media.alt | default: title
 
-    # Seconda immagine al passaggio del mouse: il primo media diverso da quello mostrato
     assign secondary_media = nil
     if settings.product_card_hover_image and product.media.size > 1
       for media in product.media
@@ -97,12 +61,8 @@
       endfor
     endif
 
-    # Selettore varianti nella card (Impostazioni tema → Card prodotto):
-    # - Automatica: la prima opzione con campioni Shopify, altrimenti la prima tra le "Opzioni con campione immagine";
-    # - Personalizzata: la prima opzione con uno dei nomi scritti dal merchant (es. Taglia), qualunque essa sia.
-    # swatch_visual: i valori sono campioni (colore/immagine Shopify o immagine della variante) solo se l'opzione ha
-    # campioni Shopify o è tra le "Opzioni con campione immagine"; altrimenti etichette di testo. Senza questa
-    # distinzione "S, M, L" diventavano tre cerchi con la stessa foto della variante.
+    # swatch_visual: cerchi solo per opzioni con campioni o tra le "Opzioni con campione immagine",
+    # altrimenti "S, M, L" diventano tre cerchi con la stessa foto
     assign swatch_option = nil
     assign swatch_visual = false
     if settings.product_card_swatches and product.has_only_default_variant == false
@@ -124,8 +84,7 @@
         for option in product.options_with_values
           assign option_name = option.name | downcase | strip
           for wanted_name in wanted_names
-            # Variabile diversa da quella del ciclo: `assign` scrive nello scope globale, e la variabile del ciclo
-            # (in uno scope interno) la nasconderebbe, lasciando lo spazio dopo la virgola (" size" ≠ "size").
+            # Nome diverso dalla variabile del ciclo (CLAUDE.md → Convenzioni Liquid)
             assign wanted = wanted_name | strip
             if wanted != blank and option_name == wanted
               assign swatch_option = option
@@ -155,7 +114,7 @@
       endif
     endif
   else
-    # Segnaposto (solo theme editor): nessun link, niente href="#"
+    # Segnaposto: nessun link, niente href="#"
     assign title = 'products.product.placeholder_title' | t
     assign url = nil
     assign available = true
@@ -175,7 +134,6 @@
       assign info_class = 'p-3 @3xs:p-4'
   endcase
 
-  # Ombra (Impostazioni tema → Card prodotto): sul riquadro, o sotto l'immagine senza riquadro
   case settings.product_card_shadow
     when 'small'
       assign shadow_class = 'shadow-200'
@@ -189,8 +147,7 @@
   if settings.product_card_style == 'plain'
     assign media_class = media_class | append: ' ' | append: shadow_class
   else
-    # All'hover la card con riquadro si solleva: l'ombra sale a shadow-400 (segue Impostazioni tema → Stile → Ombre:
-    # nulla con "Nessuna", uno scatto con "Nette"). Niente translate: nei caroselli il bordo superiore verrebbe tagliato.
+    # Hover solo con l'ombra: un translate taglierebbe il bordo superiore nei caroselli
     assign card_class = card_class | append: ' transition-shadow duration-300 ease-theme hover:shadow-400 ' | append: shadow_class
   endif
 
@@ -219,10 +176,6 @@
     view-event-payload='{{ product | standard_event_data: "view", context: event_context | escape }}'
   >
 {%- endif -%}
-{%- comment -%}
-  h-full: in una griglia le card di una riga hanno la stessa altezza (stile "Riquadro").
-  @container: le altezze delle informazioni dipendono dalla larghezza della card (vedi sotto).
-{%- endcomment -%}
 <product-card
   class="group/card @container relative flex h-full flex-col {{ card_class }}"
   {% if product != blank %}
@@ -232,10 +185,7 @@
     data-product-handle="{{ product.handle }}"
   {% endif %}
 >
-  {%- comment -%}
-    Area immagine (dimensioni dal layout): immagini e badge in [data-card-part="media"], sostituiti alla
-    scelta di un colore; il selettore colore è sovrapposto in basso, fuori dalla parte sostituita.
-  {%- endcomment -%}
+  {%- comment -%} Il selettore varianti sta fuori da [data-card-part="media"], che viene sostituita {%- endcomment -%}
   <div class="relative shrink-0 {{ media_class }}">
   <div data-card-part="media" data-card-media class="isolate absolute inset-0 overflow-hidden rounded-[inherit] bg-surface">
     {%- if primary_media -%}
@@ -244,9 +194,7 @@
         {%- unless secondary_media %} transition-[scale] duration-700 ease-theme motion-safe:group-hover/card:scale-105{% endunless -%}
       {%- endcapture -%}
       {%- comment -%}
-        media-loading solo attorno all'immagine principale: il riflesso si ferma appena un'img del contenitore ha
-        data-loaded, e la seconda immagine qui sotto su (hover: none) carica la GIF in data URI in pochi millisecondi.
-        Ritaglio e angoli arrotondati vengono dalla parte media (overflow-hidden), che contiene anche lo scale all'hover.
+        media-loading solo sulla principale: la GIF della seconda immagine "caricherebbe" subito e fermerebbe il riflesso
       {%- endcomment -%}
       <div class="media-loading absolute inset-0">
         {%- capture primary_image -%}
@@ -266,13 +214,8 @@
       </div>
       {%- if secondary_media -%}
         {%- comment -%}
-          Seconda immagine: compare solo con group-hover/card, che in Tailwind v4 vale dentro @media (hover: hover).
-          Dove quella condizione è falsa, (hover: none) sceglie la <source> con una GIF trasparente in data URI e il
-          file non si scarica (telefoni, tablet senza mouse, Lighthouse mobile). È il complemento esatto della
-          variante: con (any-hover) una penna o un mouse secondario la farebbero scaricare dove l'effetto non c'è.
-          image_tag genera solo l'<img>: il <picture> va scritto a mano. Sui dispositivi con hover resta lazy e con
-          priorità bassa, per non togliere banda alle immagini visibili. L'<img> principale resta la prima della
-          parte (quick-view.js, page-transitions e product-card.js leggono querySelector('img') / img[sizes]).
+          (hover: none) = complemento esatto di group-hover in Tailwind v4: GIF vuota, il file non si scarica dove
+          l'effetto non c'è. L'<img> principale deve restare la prima della parte (letta con querySelector('img')).
         {%- endcomment -%}
         {%- capture secondary_image -%}
           <picture>
@@ -297,10 +240,7 @@
     {%- endif -%}
 
     {%- if product != blank -%}
-      {%- comment -%}
-        Forma da Impostazioni tema → Stile → Forma dei badge (data-badge, frontend/entrypoints/style-badge-<forma>.css).
-        data-badge-tone: il badge "Esaurito" non ha il colore dei saldi (barretta neutra nello stile "Etichetta").
-      {%- endcomment -%}
+      {%- comment -%} Forma dei badge: frontend/entrypoints/style-badge-<forma>.css {%- endcomment -%}
       {%- liquid
         assign badge_attributes = ''
         if settings.style_badge != blank and settings.style_badge != 'rounded'
@@ -330,13 +270,10 @@
 
   {%- if swatch_option -%}
     {%- comment -%}
-      Selettore varianti: radio (solo con JS), in basso sull'immagine e sopra il link esteso della card (z-10).
-      Così l'altezza delle informazioni non dipende dalla presenza dei valori. Se i valori non ci stanno la
-      riga scorre in orizzontale. Selezionato solo se il prodotto ha già una variante scelta (es. filtro colore).
-      Campioni (cerchi) solo per le opzioni visive (swatch_visual), etichette di testo per le altre.
+      Sopra l'immagine e non sotto: l'altezza delle informazioni non dipende dalla presenza dei valori.
     {%- endcomment -%}
     <fieldset
-      class="absolute bottom-2 left-2 z-10 hidden h-8 max-w-[calc(100%-1rem)] flex-nowrap items-center gap-2 overflow-x-auto rounded-full bg-background/90 px-1.5 shadow-200 [scrollbar-width:none] js:flex"
+      class="absolute bottom-2 left-2 z-10 hidden h-8 max-w-[calc(100%-1rem)] flex-nowrap items-center gap-2 overflow-x-auto rounded-round bg-background/90 px-1.5 shadow-200 [scrollbar-width:none] js:flex"
       data-card-swatches
     >
       <legend class="sr-only">{{ swatch_option.name | escape }}</legend>
@@ -377,7 +314,7 @@
           {%- if swatch_background -%}
             <label
               for="{{ input_id }}"
-              class="block size-5 cursor-pointer rounded-full border border-border-strong [background:var(--swatch)_center/cover_no-repeat] peer-checked:outline-2 peer-checked:outline-offset-1 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-primary{% unless value.available %} opacity-40{% endunless %}"
+              class="block size-5 cursor-pointer rounded-round border border-border-strong [background:var(--swatch)_center/cover_no-repeat] peer-checked:outline-2 peer-checked:outline-offset-1 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-primary{% unless value.available %} opacity-40{% endunless %}"
               style="--swatch: {{ swatch_background }};"
               title="{{ value | escape }}"
             >
@@ -389,7 +326,7 @@
           {%- else -%}
             <label
               for="{{ input_id }}"
-              class="flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-full border border-border px-2 text-body-sm whitespace-nowrap text-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-primary{% unless value.available %} text-muted line-through{% endunless %}"
+              class="flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-round border border-border px-2 text-body-sm whitespace-nowrap text-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-primary{% unless value.available %} text-muted line-through{% endunless %}"
             >
               {{- value | escape -}}
               {%- unless value.available -%}
@@ -414,17 +351,9 @@
   </div>
 
   {%- comment -%}
-    Informazioni:
-    - titolo: 2 righe (line-clamp; il testo completo resta nel link per i lettori di schermo). Nelle card strette
-      (< 16rem, es. 2 colonne su mobile) testo più piccolo, per non troncarlo dopo poche parole. La soglia si misura
-      sulla card intera (@container su <product-card>), non sull'area di testo: il padding dello stile "Riquadro" la
-      farebbe scattare anche in card di ~280px;
-    - prezzo: altezza libera in griglia, dove le immagini hanno proporzioni fisse e restano comunque allineate (una
-      riga riservata lasciava un vuoto sotto ogni prezzo). Altezza fissa solo con layout 'fill', dove l'immagine prende
-      lo spazio che resta: 1 riga, 2 nelle card strette, dove "A partire da" e prezzo barrato vanno a capo. La misura
-      sta fuori da [data-card-part], perché sections/product-card.liquid ristampa la parte sempre in layout 'grid'.
+    @container sulla card intera, non sul testo: il padding del "Riquadro" farebbe scattare la soglia troppo presto.
+    Altezza del prezzo fuori da [data-card-part]: sections/product-card.liquid ristampa la parte sempre in 'grid'.
   {%- endcomment -%}
-  {%- comment -%} Disposizione da Impostazioni tema → Stile → Testi delle card prodotto (frontend/entrypoints/style-card-<variante>.css) {%- endcomment -%}
   <div
     class="card-info flex flex-col gap-1 {{ info_class }}"
     {% if settings.style_card_info != blank and settings.style_card_info != 'stack' %}
@@ -455,7 +384,6 @@
   </div>
 
   {%- if quick_view and product != blank -%}
-    {%- comment -%} Con JS il clic sulla card apre l'anteprima rapida; senza JS resta il link del titolo {%- endcomment -%}
     <button
       type="button"
       data-quick-view-url="{{ url }}"

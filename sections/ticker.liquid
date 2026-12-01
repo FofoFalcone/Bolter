@@ -1,11 +1,6 @@
 {%- comment -%}
-  Ticker: loghi e testi che scorrono all'infinito. Codice originale: dagli esempi "Ticker" di Motion+ solo le idee.
-  - Striscia: orizzontale o verticale, a tempo, trascinabile o guidata dallo scroll; effetto in base alla posizione,
-    cursore personalizzato. JS: frontend/entrypoints/ticker.js.
-  - Elenco: righe di testo che al passaggio del mouse diventano una striscia. JS: frontend/entrypoints/ticker-rows.js.
-  - Senza JS e con prefers-reduced-motion: reduce la striscia è una lista che scorre a mano, l'elenco sono normali link.
-  - Da destra a sinistra: il JS legge la direzione del testo (setting text_direction, altrimenti quella della pagina).
-  - Blocchi senza contenuto: nel negozio spariscono; nell'editor il logo resta come segnaposto.
+  Ticker di loghi e testi. Codice originale: da Motion+ solo le idee. Senza JS e con movimento ridotto è una
+  lista che scorre a mano. JS: frontend/entrypoints/ticker.js (striscia), ticker-rows.js (elenco).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -302,7 +297,7 @@
           aria-hidden="true"
           class="group/cursor pointer-events-none fixed top-0 left-0 z-20 opacity-0 transition-opacity duration-150 ease-theme data-visible:opacity-100"
         >
-          <span class="flex min-h-4 min-w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-body-sm font-semibold whitespace-nowrap text-background shadow-300 transition-transform duration-150 ease-theme not-empty:px-4 not-empty:py-2 group-data-link/cursor:scale-115 group-data-pressed/cursor:scale-90">
+          <span class="flex min-h-4 min-w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-round bg-foreground text-body-sm font-semibold whitespace-nowrap text-background shadow-300 transition-transform duration-150 ease-theme not-empty:px-4 not-empty:py-2 group-data-link/cursor:scale-115 group-data-pressed/cursor:scale-90">
             {{- s.cursor_text | escape -}}
           </span>
         </div>

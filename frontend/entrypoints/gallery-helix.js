@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Spirale": elementi su un'elica che avanza di un passo a ogni giro.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Spirale" di gallery.js: elica che avanza di un passo a ogni giro. */
 
 import { DEG, TAU, X_AXIS, autoOr, clamp, track } from '@/scripts/gallery-arrangements.js';
 
@@ -16,7 +13,7 @@ export default track({
     return {
       step: TAU / o.perTurn,
       radius: autoOr(o.radius, (o.perTurn * around) / TAU),
-      // Automatico: in un giro la spirale avanza di un elemento, così i giri non si sovrappongono
+      // Automatico: un elemento per giro, così i giri non si sovrappongono
       pitch: autoOr(o.pitch, along / o.perTurn),
     };
   },
@@ -26,7 +23,6 @@ export default track({
     const angle = d * step;
     const around = radius * Math.sin(angle);
     const z = radius * Math.cos(angle) - radius;
-    // Oltre un giro e mezzo dall'elemento in primo piano gli elementi svaniscono
     const opacity = clamp(1.5 - Math.abs(d) / ctx.options.perTurn, 0, 1);
     return ctx.options.axis === 'x'
       ? { x: d * pitch, y: around, z, rx: -angle * DEG, opacity }

@@ -1,8 +1,6 @@
 /**
- * Ritiro in negozio — custom element <pickup-availability> (snippets/product-pickup.liquid).
- * Metodo indicato da Shopify: la section si richiede all'URL della variante; se nessuna sede ha il ritiro attivo non
- * arriva contenuto e il componente resta vuoto (nascosto). Importato da product-page.js solo se il blocco è in pagina.
- * Dialog nativo: focus, Esc e sfondo inerte dal browser; blocco dello scroll con data-scroll-lock (scroll-lock.css).
+ * <pickup-availability> (snippets/product-pickup.liquid), importato da product-page.js. Section richiesta all'URL della
+ * variante: senza sedi con il ritiro non arriva contenuto e il componente resta vuoto (nascosto).
  */
 
 class PickupAvailability extends HTMLElement {
@@ -32,7 +30,7 @@ class PickupAvailability extends HTMLElement {
       const title = this.querySelector('[data-pickup-title]');
       if (title) title.textContent = this.dataset.productTitle ?? '';
     } catch (error) {
-      // Informazione facoltativa: se la richiesta fallisce il resto della pagina prodotto non ne risente
+      // Informazione facoltativa: in caso di errore sparisce
       if (error.name !== 'AbortError') this.replaceChildren();
     }
   }

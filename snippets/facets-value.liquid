@@ -1,15 +1,7 @@
 {%- comment -%}
-  Un valore di un filtro list/boolean (snippets/facets-panel.liquid): casella con etichetta e numero di prodotti.
-  Aspetto da filter.presentation (impostato dal merchant in Search & Discovery):
-  - 'swatch': cerchio con il colore o l'immagine dello swatch (filter_value.swatch), casella se lo swatch manca;
-  - 'image': miniatura (filter_value.image), casella se l'immagine manca;
-  - 'text' (o nessuna): casella.
-  Disattivato se non dà risultati e non è attivo (un valore attivo deve restare deselezionabile).
-
-  Parametri:
-  - filter: filtro (filter)
-  - filter_value: valore (filter_value)
-  - input_id: id univoco e stabile della casella (ripristino del focus dopo l'aggiornamento con JS)
+  Un valore di un filtro list/boolean, aspetto da filter.presentation. Disattivato senza risultati, ma mai se è
+  attivo: deve restare deselezionabile.
+  Parametri: filter, filter_value, input_id (stabile: ripristino del focus).
 
   Uso: {% render 'facets-value', filter: filter, filter_value: filter_value, input_id: input_id %}
 {%- endcomment -%}
@@ -49,7 +41,7 @@
     <span class="relative flex shrink-0">
       <input class="peer sr-only" {{ input_attributes }}>
       <span
-        class="block size-7 border border-border-strong [background:var(--facet-visual)_center/cover_no-repeat] peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-disabled:opacity-40{% if filter.presentation == 'image' %} rounded-sm{% else %} rounded-full{% endif %}"
+        class="block size-7 border border-border-strong [background:var(--facet-visual)_center/cover_no-repeat] peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-disabled:opacity-40{% if filter.presentation == 'image' %} rounded-sm{% else %} rounded-round{% endif %}"
         style="--facet-visual: {{ visual }};"
         aria-hidden="true"
       ></span>

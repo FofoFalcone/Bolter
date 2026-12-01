@@ -1,17 +1,11 @@
 /**
- * Confronto dei file JS che il browser scarica, prima e dopo una modifica (build di verifica in .build-check/).
+ * File JS scaricati per entrypoint e import dinamico (import statici inclusi, peso gzip), prima e dopo una modifica:
+ * con Vite un modulo condiviso finisce in un chunk a sé, e spostare una riga può aggiungere una richiesta.
  *
  *   npm run chunks:save      build di verifica + copia in .build-check-baseline/ (il "prima")
- *   … modifica …
  *   npm run chunks:compare   build di verifica + confronto con il "prima"
  *
- * Per ogni entrypoint e ogni import dinamico (es. animations.js caricato da theme.js) conta i file che si porta
- * dietro con gli import statici, cioè le richieste che partono insieme, e il loro peso gzip. Stampa solo ciò che
- * cambia, più il totale di tutto il JS: se il totale cresce molto senza motivo, il bundler sta duplicando moduli
- * (successo il 2026-11-11 con la cartella aperta come "c:\", vedi vite.config.js).
- *
- * Perché serve: con Vite un modulo condiviso finisce in un chunk a sé. Spostare una riga in un file comune può
- * aggiungere una richiesta a un entrypoint (il 2026-11-11, prefersReducedMotion: 4 entrypoint su 5 peggioravano).
+ * Un totale che cresce senza motivo indica moduli duplicati (vedi ROOT in vite.config.js).
  */
 
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
