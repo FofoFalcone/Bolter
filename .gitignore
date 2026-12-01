@@ -1,12 +1,11 @@
 # Dipendenze
 node_modules/
 
-# Build output (generato da Vite: rigenerare con `npm run build`)
-# I push verso Shopify eseguono la build in automatico (script pre* in package.json).
-# Se in futuro colleghi il tema a un branch con l'integrazione GitHub di Shopify,
-# quel branch dovrà contenere i file compilati (es. prodotti da una GitHub Action).
-assets/
-snippets/vite-tag.liquid
+# Output della build: assets/ e snippets/vite-tag.liquid sono TRACCIATI, perché main e gli stili sono collegati ai temi
+# con l'integrazione GitHub di Shopify, che pubblica il branch senza build. Si committano dopo `npm run build`;
+# l'hook .githooks/pre-commit blocca i commit in cui mancano file citati. Fuori: ciò che Shopify non accetta in assets/.
+assets/.vite/
+assets/.gitkeep
 dist/
 .build-check/
 .build-check-baseline/
