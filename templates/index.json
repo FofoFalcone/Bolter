@@ -14,6 +14,8 @@
       "settings": {
         "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
         "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "layout": "overlay",
+        "sticker": "",
         "width": "full",
         "height": "full",
         "content_horizontal": "center",
@@ -46,6 +48,15 @@
     "gallery_DU63QJ": {
       "type": "gallery",
       "blocks": {
+        "image_K3FkiB": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/carousel-lumen.png",
+            "caption": "I nostri migliori prodotti",
+            "link": "shopify://collections/hydrogen",
+            "link_label": "Discover"
+          }
+        },
         "product_VCzYpf": {
           "type": "product",
           "settings": {
@@ -90,6 +101,7 @@
         }
       },
       "block_order": [
+        "image_K3FkiB",
         "product_VCzYpf",
         "product_KfREk6",
         "product_C4NeEq",
@@ -101,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "list",
+        "arrangement": "sphere",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -141,6 +153,7 @@
         "enable_open": true,
         "open_room": 24,
         "show_controls": true,
+        "text_position": "inside",
         "color_scheme": "scheme-1"
       }
     },
