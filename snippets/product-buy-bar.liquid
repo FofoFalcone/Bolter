@@ -1,0 +1,65 @@
+{%- comment -%}
+  Barra d'acquisto fissa in basso, visibile quando il pulsante del form è uscito dallo schermo verso l'alto
+  (product-page.js, data-buy-bar sul componente). Il pulsante invia il form principale (attributo form): stessi
+  campi, stessi eventi; etichetta e stato copiati dal pulsante del form (syncBuyBar). Parte aggiornata al cambio
+  variante. Solo con JS.
+  Parametri: product, variant, form_id.
+
+  Uso: {% render 'product-buy-bar', product: product, variant: current_variant, form_id: product_form_id %}
+{%- endcomment -%}
+{%- liquid
+  assign bar_media = variant.featured_media | default: product.featured_media
+  if variant == blank
+    assign bar_label = 'products.product.unavailable' | t
+  elsif variant.available == false
+    assign bar_label = 'products.product.sold_out' | t
+  else
+    assign bar_label = 'products.product.add_to_cart' | t
+  endif
+-%}
+<div
+  class="invisible fixed inset-x-0 bottom-0 z-30 hidden translate-y-full border-t border-border bg-background text-foreground shadow-500 transition-[translate,visibility] duration-300 ease-theme js:block group-data-buy-bar/product:visible group-data-buy-bar/product:translate-y-0 motion-reduce:transition-none"
+  data-product-part="buy-bar"
+  role="region"
+  aria-label="{{ 'products.product.buy_bar' | t: product: product.title | escape }}"
+>
+  <div class="page-width flex items-center gap-3 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] md:gap-4">
+    {%- if bar_media -%}
+      <span class="hidden size-12 shrink-0 overflow-hidden rounded-md bg-surface md:block">
+        {{-
+          bar_media
+          | image_url: width: 96
+          | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '', class: 'size-full object-cover'
+        -}}
+      </span>
+    {%- endif -%}
+    <div class="flex min-w-0 flex-1 flex-col">
+      <p class="truncate text-body-sm font-semibold">{{ product.title | escape }}</p>
+      {%- unless product.has_only_default_variant -%}
+        <p class="hidden truncate text-body-sm text-muted md:block">{{ variant.title | escape }}</p>
+      {%- endunless -%}
+      {%- if variant != blank -%}
+        <p class="flex items-baseline gap-2 text-body-sm">
+          <span class="font-semibold">{{ variant.price | money }}</span>
+          {%- if variant.compare_at_price > variant.price -%}
+            <s class="text-muted">
+              <span class="sr-only">{{ 'products.product.price.regular' | t }}</span>
+              {{ variant.compare_at_price | money }}
+            </s>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+    <button
+      type="submit"
+      form="{{ form_id }}"
+      class="button button-primary shrink-0"
+      data-buy-bar-button
+      {% if variant == blank or variant.available == false %}
+        disabled
+      {% endif %}
+    >
+      <span data-buy-bar-label>{{ bar_label }}</span>
+    </button>
+  </div>
+</div>

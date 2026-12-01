@@ -1,0 +1,76 @@
+{%- comment -%}
+  Indice della pagina: barra fissa in alto con un link per ogni section successiva che ha un titolo (h2), voce attiva
+  che segue lo scroll. I link li costruisce frontend/entrypoints/page-index.js: senza JS la section non si vede.
+  Sticky sul wrapper della section (classe nello schema): sotto l'header quando è visibile (--page-index-top).
+{%- endcomment -%}
+{% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
+
+{%- liquid
+  assign nav_label = section.settings.label
+  if nav_label == blank
+    assign nav_label = 'sections.page_index.label' | t
+  endif
+-%}
+<page-index class="hidden js:block" data-min-links="2">
+  <nav aria-label="{{ nav_label | escape }}" class="border-b border-border bg-background">
+    <div class="page-width">
+      <ul
+        class="-mx-3 flex min-h-14 items-center gap-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:justify-center"
+        role="list"
+        data-page-index-list
+      ></ul>
+    </div>
+  </nav>
+  <template data-page-index-item>
+    <li class="shrink-0">
+      <a
+        class="relative flex min-h-11 items-center rounded-button px-3 text-body-sm whitespace-nowrap text-muted transition-colors duration-150 after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-round after:bg-primary after:transition-transform after:duration-200 after:ease-theme hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-[current=true]:font-semibold aria-[current=true]:text-foreground aria-[current=true]:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none"
+        href="#"
+      ></a>
+    </li>
+  </template>
+  {%- if request.design_mode -%}
+    <p class="page-width py-3 text-body-sm text-muted" data-page-index-empty hidden>
+      {{- 'sections.page_index.empty_editor' | t -}}
+    </p>
+  {%- endif -%}
+</page-index>
+
+{% render 'vite-tag-deferred', entry: 'page-index.js', section_index: section.index, when: 'idle' %}
+
+{% schema %}
+{
+  "name": "t:sections.page_index.name",
+  "tag": "div",
+  "class": "section-page-index sticky top-(--page-index-top,0px) z-20 transition-[top] duration-250 ease-theme motion-reduce:transition-none",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.page_index.settings.paragraph_1.content"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.page_index.settings.label.label",
+      "info": "t:sections.page_index.settings.label.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.page_index.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.page_index.presets.preset_1.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

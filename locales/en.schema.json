@@ -457,6 +457,10 @@
         "show_breadcrumbs": {
           "label": "Show breadcrumbs",
           "info": "Breadcrumb trail above the title (Home › …). Below 750px only the link to the parent page is shown."
+        },
+        "show_buy_bar": {
+          "label": "Sticky buy bar",
+          "info": "Appears at the bottom when the \"Add to cart\" button scrolls out of view."
         }
       },
       "blocks": {
@@ -479,7 +483,20 @@
           }
         },
         "variant_picker": {
-          "name": "Variant picker"
+          "name": "Variant picker",
+          "settings": {
+            "option_style": {
+              "label": "Option style",
+              "options": {
+                "buttons": "Buttons and color swatches",
+                "cards": "Cards with image and price"
+              }
+            },
+            "card_option_names": {
+              "label": "Options shown as cards",
+              "info": "Comma-separated names, e.g. Bundle. Empty = all options. Cards show the variant image, the price and the saving on the compare-at price."
+            }
+          }
         },
         "quantity_selector": {
           "name": "Quantity selector"
@@ -527,6 +544,35 @@
           "settings": {
             "paragraph_1": {
               "content": "Appears only if at least one location has pickup enabled in Settings → Shipping and delivery."
+            }
+          }
+        },
+        "addons": {
+          "name": "Add-ons",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "info": "Empty = \"Complete your purchase\"."
+            },
+            "text": {
+              "label": "Text"
+            },
+            "source": {
+              "label": "Products",
+              "options": {
+                "complementary": "Complementary (Search & Discovery app)",
+                "manual": "Picked by hand"
+              }
+            },
+            "limit": {
+              "label": "Maximum number of products"
+            },
+            "products": {
+              "label": "Products picked by hand",
+              "info": "Used only with \"Picked by hand\"."
+            },
+            "paragraph_1": {
+              "content": "Customers tick the add-ons and add them to the cart together with the product. Sold-out products and products that require a subscription are not shown."
             }
           }
         }
@@ -3229,6 +3275,233 @@
               "text": "Limited edition"
             }
           }
+        }
+      }
+    },
+    "page_index": {
+      "name": "Page index",
+      "settings": {
+        "paragraph_1": {
+          "content": "One link for each following section that has a heading; the link text is the section heading. It stays at the top while scrolling and highlights the section being read."
+        },
+        "label": {
+          "label": "Name for screen readers",
+          "info": "Empty = \"On this page\"."
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Page index"
+        }
+      }
+    },
+    "product_addons": {
+      "name": "Product add-ons"
+    },
+    "media_accordion": {
+      "name": "Accordion with media",
+      "settings": {
+        "section_width": {
+          "label": "Width",
+          "info": "Only changes screens wider than the maximum page width.",
+          "options": {
+            "page": "Page",
+            "full": "Full screen"
+          }
+        },
+        "heading": {
+          "label": "Heading",
+          "default": "Designed in every detail"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "layout": {
+          "label": "Media position",
+          "info": "From 990px; below that the media sits above the items.",
+          "options": {
+            "media_left": "Left",
+            "media_right": "Right"
+          }
+        },
+        "media_ratio": {
+          "label": "Media format",
+          "options": {
+            "square": "Square",
+            "portrait": "Portrait (4:5)",
+            "landscape": "Landscape (4:3)"
+          }
+        },
+        "open_first": {
+          "label": "First item open"
+        },
+        "header_1": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "title": {
+              "label": "Title",
+              "default": "A feature"
+            },
+            "text": {
+              "label": "Text",
+              "default": "<p>Explain in a few lines what it does and why it makes a difference.</p>"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Instead of the image: plays muted and looping while the item is open."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Accordion with media"
+        }
+      }
+    },
+    "product_specs": {
+      "name": "Specifications",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Specifications"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "paragraph_1": {
+          "content": "In the product template, connect each value to a metafield (dynamic source icon): one section works for every product, and specifications without a value are not shown."
+        },
+        "columns": {
+          "label": "Groups side by side",
+          "info": "From 750px.",
+          "options": {
+            "1": "One column",
+            "2": "Two columns"
+          }
+        },
+        "visible_rows": {
+          "label": "Visible rows",
+          "info": "The others appear with \"Show all\". 0 = all visible."
+        },
+        "header_1": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "group": {
+          "name": "Group",
+          "settings": {
+            "heading": {
+              "label": "Group heading",
+              "default": "Features"
+            }
+          }
+        },
+        "spec": {
+          "name": "Specification",
+          "settings": {
+            "label": {
+              "label": "Name",
+              "default": "Dimensions"
+            },
+            "value": {
+              "label": "Value",
+              "info": "Connect it to a product metafield or type it."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Specifications",
+          "blocks": {
+            "block_1": {
+              "heading": "Features"
+            },
+            "block_2": {
+              "label": "Dimensions"
+            },
+            "block_3": {
+              "label": "Weight"
+            },
+            "block_4": {
+              "label": "Material"
+            },
+            "block_5": {
+              "heading": "Support"
+            },
+            "block_6": {
+              "label": "Warranty"
+            }
+          }
+        }
+      }
+    },
+    "whats_in_box": {
+      "name": "What's in the box",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "What's in the box"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "image": {
+          "label": "Overview photo",
+          "info": "Optional: the whole box contents in one photo, next to the grid from 990px."
+        },
+        "columns": {
+          "label": "Columns",
+          "info": "At most 3 with the overview photo."
+        },
+        "header_1": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "image": {
+              "label": "Image",
+              "info": "Best on a transparent or white background: the image is not cropped."
+            },
+            "title": {
+              "label": "Name",
+              "default": "Accessory"
+            },
+            "quantity": {
+              "label": "Quantity",
+              "info": "E.g. ×2. Empty = no quantity shown."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "What's in the box"
         }
       }
     }
