@@ -1,0 +1,270 @@
+{%- comment -%}
+  Specifiche a gruppi (blocchi "Gruppo" e "Specifica"): nel template prodotto i valori si collegano ai metafield con
+  le fonti dinamiche, e le righe senza valore non si stampano (nell'editor restano, con un trattino, per poterle
+  selezionare). Oltre "Righe visibili" il resto compare con "Mostra tutte" (product-specs.js); senza JS si vede tutto.
+{%- endcomment -%}
+{% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
+
+{%- liquid
+  assign s = section.settings
+  assign visible_rows = s.visible_rows
+  assign list_id = 'Specs-' | append: section.id
+  assign editor = request.design_mode
+
+  assign groups_html = ''
+  assign group_heading = ''
+  assign group_attributes = ''
+  assign group_rows = ''
+  assign row_count = 0
+-%}
+
+{%- comment -%} Un gruppo si stampa quando inizia il successivo (o alla fine), solo se ha righe {%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'group' -%}
+    {%- if group_rows != blank -%}
+      {%- capture group_html -%}
+        {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
+      {%- endcapture -%}
+      {%- assign groups_html = groups_html | append: group_html -%}
+    {%- endif -%}
+    {%- liquid
+      assign group_heading = block.settings.heading
+      assign group_attributes = block.shopify_attributes
+      assign group_rows = ''
+    -%}
+  {%- else -%}
+    {%- liquid
+      assign value = block.settings.value
+      assign show_row = false
+      if block.settings.label != blank and value != blank
+        assign show_row = true
+      elsif editor
+        assign show_row = true
+      endif
+    -%}
+    {%- if show_row -%}
+      {%- liquid
+        assign row_count = row_count | plus: 1
+        assign extra = false
+        if visible_rows > 0 and row_count > visible_rows
+          assign extra = true
+        endif
+      -%}
+      {%- capture row_html -%}
+        <div
+          class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-border py-3{% if extra %} js:hidden group-data-expanded/specs:grid{% endif %}"
+          {% if extra %}
+            data-spec-extra
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <dt class="text-body-sm text-muted">{{ block.settings.label | escape }}</dt>
+          <dd class="text-body-sm font-semibold text-pretty text-foreground">
+            {%- if value != blank -%}
+              {{ value }}
+            {%- else -%}
+              <span class="font-normal text-muted">{{ 'sections.product_specs.empty_value' | t }}</span>
+            {%- endif -%}
+          </dd>
+        </div>
+      {%- endcapture -%}
+      {%- assign group_rows = group_rows | append: row_html -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if group_rows != blank -%}
+  {%- capture group_html -%}
+    {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
+  {%- endcapture -%}
+  {%- assign groups_html = groups_html | append: group_html -%}
+{%- endif -%}
+
+{%- liquid
+  assign has_more = false
+  if visible_rows > 0 and row_count > visible_rows
+    assign has_more = true
+  endif
+-%}
+
+{%- if groups_html != blank -%}
+  <product-specs class="group/specs block">
+    <div class="page-width py-8 md:py-16">
+      {% render 'section-header',
+        heading: s.heading,
+        intro: s.intro,
+        class: 'mb-8 md:mb-12'
+      %}
+      <div
+        id="{{ list_id }}"
+        class="mx-auto{% if s.columns == '2' %} max-w-5xl gap-12 md:columns-2{% else %} max-w-3xl{% endif %}"
+      >
+        {{ groups_html }}
+      </div>
+      {%- if has_more -%}
+        <div class="mt-8 hidden justify-center js:flex">
+          <button
+            type="button"
+            class="button button-neutral"
+            aria-controls="{{ list_id }}"
+            aria-expanded="false"
+            data-specs-toggle
+          >
+            <span class="group-data-expanded/specs:hidden">{{ 'sections.product_specs.show_all' | t: total: row_count }}</span>
+            <span class="hidden group-data-expanded/specs:inline">{{ 'sections.product_specs.show_less' | t }}</span>
+            {% render 'icon',
+              name: 'chevron-down',
+              size: 20,
+              class: 'shrink-0 transition-transform duration-200 ease-theme group-data-expanded/specs:rotate-180 motion-reduce:transition-none'
+            %}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </product-specs>
+  {%- if has_more -%}
+    {% render 'vite-tag-deferred', entry: 'product-specs.js', section_index: section.index %}
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_specs.name",
+  "tag": "section",
+  "class": "section-product-specs",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.product_specs.settings.heading.label",
+      "default": "t:sections.product_specs.settings.heading.default"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.product_specs.settings.intro.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.product_specs.settings.paragraph_1.content"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.product_specs.settings.columns.label",
+      "info": "t:sections.product_specs.settings.columns.info",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.product_specs.settings.columns.options.1"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.product_specs.settings.columns.options.2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "visible_rows",
+      "label": "t:sections.product_specs.settings.visible_rows.label",
+      "info": "t:sections.product_specs.settings.visible_rows.info",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:sections.product_specs.settings.header_1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.product_specs.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "t:sections.product_specs.blocks.group.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.product_specs.blocks.group.settings.heading.label",
+          "default": "t:sections.product_specs.blocks.group.settings.heading.default"
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "t:sections.product_specs.blocks.spec.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product_specs.blocks.spec.settings.label.label",
+          "default": "t:sections.product_specs.blocks.spec.settings.label.default"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "value",
+          "label": "t:sections.product_specs.blocks.spec.settings.value.label",
+          "info": "t:sections.product_specs.blocks.spec.settings.value.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_specs.presets.preset_1.name",
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "heading": "t:sections.product_specs.presets.preset_1.blocks.block_1.heading"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "t:sections.product_specs.presets.preset_1.blocks.block_2.label"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "t:sections.product_specs.presets.preset_1.blocks.block_3.label"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "t:sections.product_specs.presets.preset_1.blocks.block_4.label"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "t:sections.product_specs.presets.preset_1.blocks.block_5.heading"
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "t:sections.product_specs.presets.preset_1.blocks.block_6.label"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

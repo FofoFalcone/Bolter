@@ -95,6 +95,8 @@
       "max_in_cart": "Massimo già nel carrello",
       "unavailable": "Non disponibile",
       "on_sale": "In offerta",
+      "save_percent": "Risparmi il {{ percent }}%",
+      "buy_bar": "Acquisto rapido: {{ product }}",
       "variant": "Variante",
       "placeholder_title": "Nome prodotto",
       "include_taxes": "Imposte incluse.",
@@ -135,6 +137,11 @@
         "title": "Prezzi per quantità",
         "price_each": "Prezzo al pezzo",
         "price_at_each": "{{ price }} al pezzo"
+      },
+      "addons": {
+        "heading": "Completa l'acquisto",
+        "variant": "Variante di {{ product }}",
+        "empty_editor": "Nessun accessorio da mostrare. Imposta i prodotti complementari nell'app Search & Discovery oppure scegli i prodotti a mano nelle impostazioni del blocco."
       },
       "selling_plans": {
         "legend": "Opzioni di acquisto",
@@ -365,6 +372,18 @@
       "no_results_text": "Controlla di aver scritto bene le parole, oppure prova con un termine più generico o con un sinonimo.",
       "type_article": "Articolo",
       "type_page": "Pagina"
+    },
+    "page_index": {
+      "label": "In questa pagina",
+      "empty_editor": "Servono almeno due section con un titolo dopo l'indice: i link usano i loro titoli."
+    },
+    "product_specs": {
+      "show_all": "Mostra tutte le specifiche ({{ total }})",
+      "show_less": "Mostra meno",
+      "empty_value": "Nessun valore per questo prodotto"
+    },
+    "whats_in_box": {
+      "quantity": "Quantità:"
     },
     "product_recommendations": {
       "related_heading": "Ti potrebbe piacere",

@@ -44,8 +44,10 @@ class ProductPage extends HTMLElement {
 
     this.syncRecipient();
     this.syncQuantity();
+    this.observeBuyBar();
     // La parte, non il componente: con la variante iniziale esaurita il componente arriva solo al cambio variante
     if (this.querySelector('[data-product-part="pickup"]')) import('./pickup-availability.js');
+    if (this.querySelector('product-addons')) import('./product-addons.js');
   }
 
   disconnectedCallback() {
@@ -56,6 +58,39 @@ class ProductPage extends HTMLElement {
     document.removeEventListener('cart:sections-rendered', this.refreshCartLimit);
     this.variantRequest?.abort();
     this.limitRequest?.abort();
+    this.buyBarObserver?.disconnect();
+  }
+
+  /* ---------- Barra d'acquisto fissa (snippets/product-buy-bar.liquid) ---------- */
+
+  get mainAddButton() {
+    return this.querySelector('[data-product-part="buy-buttons"] button[name="add"]');
+  }
+
+  /** Visibile solo quando il pulsante del form è sopra lo schermo; si osserva di nuovo dopo il cambio variante. */
+  observeBuyBar() {
+    if (!this.querySelector('[data-product-part="buy-bar"]')) return;
+    const target = this.mainAddButton;
+    if (!target) return;
+    this.buyBarObserver?.disconnect();
+    this.buyBarObserver = new IntersectionObserver(([entry]) => {
+      this.toggleAttribute('data-buy-bar', !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
+    });
+    this.buyBarObserver.observe(target);
+    this.syncBuyBar();
+  }
+
+  /** Etichetta e stato come il pulsante del form (limite nel carrello, aggiunta in corso, aggiunto). */
+  syncBuyBar() {
+    const bar = this.querySelector('[data-buy-bar-button]');
+    const main = this.mainAddButton;
+    if (!bar || !main) return;
+    bar.disabled = main.disabled;
+    if (main.hasAttribute('aria-disabled')) bar.setAttribute('aria-disabled', main.getAttribute('aria-disabled'));
+    bar.setAttribute('aria-busy', main.getAttribute('aria-busy') ?? 'false');
+    const label = bar.querySelector('[data-buy-bar-label]');
+    const mainLabel = main.querySelector('[data-add-label]');
+    if (label && mainLabel) label.textContent = mainLabel.textContent;
   }
 
   /* ---------- Varianti ---------- */
@@ -161,6 +196,7 @@ class ProductPage extends HTMLElement {
     kept.forEach(([id, value]) => this.restoreField(document.getElementById(id), value));
     this.syncRecipient();
     this.syncQuantity();
+    this.observeBuyBar();
 
     // Il radio è stato sostituito: il focus torna sul nuovo
     document.getElementById(changedInput.id)?.focus();
@@ -352,6 +388,7 @@ class ProductPage extends HTMLElement {
       addButton.setAttribute('aria-disabled', String(nextButton.disabled));
       // Durante "Aggiunto" l'etichetta resta: la nuova arriva allo scadere del messaggio
       if (!['adding', 'added'].includes(addButton.dataset.state)) this.setButtonState(addButton, 'idle');
+      this.syncBuyBar();
     } catch (error) {
       if (error.name !== 'AbortError') console.error('[product-page] aggiornamento del limite di quantità non riuscito', error);
     }
@@ -379,17 +416,21 @@ class ProductPage extends HTMLElement {
 
     try {
       const formData = new FormData(form);
+      // Accessori spuntati (snippets/product-addon.liquid): stessa chiamata e stesso evento del prodotto
+      const addonsBlock = this.querySelector('product-addons');
+      const addons = addonsBlock?.selectedItems?.() ?? [];
+      const lines = [{ merchandiseId: String(formData.get('id')), quantity: Number(formData.get('quantity') || 1) }];
+      addons.forEach((item) => lines.push({ merchandiseId: String(item.id), quantity: item.quantity }));
+      const body = addons.length ? { items: [this.itemFromForm(formData), ...addons] } : formData;
+
       const data = await withCartEvent({
         target: this,
         eventClass: 'CartLinesUpdateEvent',
-        payload: {
-          action: 'add',
-          context: this.dataset.cartContext || 'product',
-          lines: [{ merchandiseId: String(formData.get('id')), quantity: Number(formData.get('quantity') || 1) }],
-        },
-        run: () => postCart('add', formData),
+        payload: { action: 'add', context: this.dataset.cartContext || 'product', lines },
+        run: () => postCart('add', body),
         getCart: fetchAjaxCart, // cart/add.js restituisce gli articoli aggiunti, non il carrello
       });
+      addonsBlock?.reset?.();
 
       // Nell'anteprima rapida (<dialog> nel top layer) l'immagine in volo resterebbe sotto il pannello
       const quickView = this.closest('quick-view');
@@ -407,9 +448,27 @@ class ProductPage extends HTMLElement {
     } catch (error) {
       errorBox.textContent = error.data ? error.message : errorBox.dataset.genericError;
       errorBox.hidden = false;
+      // Dalla barra fissa il messaggio è fuori dallo schermo
+      if (event.submitter?.matches('[data-buy-bar-button]')) {
+        errorBox.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
       this.markRecipientErrors(form, error.data?.errors);
       this.setButtonState(button, 'idle');
     }
+  }
+
+  /** Il prodotto del form nel formato `items` di cart/add.js (serve quando si aggiungono anche gli accessori). */
+  itemFromForm(formData) {
+    const item = { id: Number(formData.get('id')), quantity: Number(formData.get('quantity') || 1) };
+    const plan = formData.get('selling_plan');
+    if (plan) item.selling_plan = Number(plan);
+    const properties = {};
+    for (const [key, value] of formData) {
+      const match = key.match(/^properties\[(.+)\]$/);
+      if (match && typeof value === 'string') properties[match[1]] = value;
+    }
+    if (Object.keys(properties).length) item.properties = properties;
+    return item;
   }
 
   setButtonState(button, state) {
@@ -418,6 +477,7 @@ class ProductPage extends HTMLElement {
     label.textContent = labels[state];
     button.dataset.state = state;
     button.setAttribute('aria-busy', String(state === 'adding'));
+    this.syncBuyBar();
   }
 
   async flyToCart() {

@@ -1,0 +1,291 @@
+{%- comment -%}
+  Accordion con media: aprendo una voce cambia la foto o il video a lato (sopra, sotto i 990px). Voci con
+  snippets/accordion-item.liquid in <accordion-group> (una aperta alla volta); cambio del media e video in
+  frontend/entrypoints/media-accordion.js. Senza JS l'accordion funziona e resta il media della prima voce.
+  Una voce senza media lascia quello mostrato.
+{%- endcomment -%}
+{% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
+{% render 'section-width', section_id: section.id, width: section.settings.section_width %}
+
+{%- liquid
+  assign s = section.settings
+  case s.media_ratio
+    when 'portrait'
+      assign ratio_class = 'aspect-4/5'
+    when 'landscape'
+      assign ratio_class = 'aspect-4/3'
+    else
+      assign ratio_class = 'aspect-square'
+  endcase
+
+  assign page_max = settings.layout_page_width | append: 'px'
+  assign image_max = 1600
+  assign image_widths = '400, 600, 800, 1000, 1200, 1600'
+  if s.section_width == 'full'
+    assign page_max = '100vw'
+    assign image_max = 2400
+    assign image_widths = image_widths | append: ', 2000, 2400'
+  endif
+  assign image_sizes = '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 8rem) / 2), 100vw'
+
+  assign has_video = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign has_video = true
+      break
+    endif
+  endfor
+
+  if s.heading != blank
+    assign item_heading_tag = 'h3'
+  else
+    assign item_heading_tag = 'h2'
+  endif
+-%}
+
+<media-accordion class="block">
+  <div class="page-width py-8 md:py-16">
+    {% render 'section-header',
+      heading: s.heading,
+      intro: s.intro,
+      class: 'mb-8 md:mb-12'
+    %}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div
+          class="group/media relative {{ ratio_class }} overflow-hidden rounded-lg bg-surface{% if s.layout == 'media_right' %} lg:order-last{% endif %}"
+          data-media-stage
+        >
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign has_media = false
+              if b.image != blank or b.video != blank or request.design_mode
+                assign has_media = true
+              endif
+            -%}
+            {%- if has_media -%}
+              <div
+                class="{% if b.image != blank %}media-loading {% endif %}absolute inset-0 opacity-0 transition-opacity duration-500 ease-theme data-active:opacity-100 motion-reduce:transition-none"
+                data-media-index="{{ forloop.index0 }}"
+                {% if forloop.first %}
+                  data-active
+                {% else %}
+                  aria-hidden="true"
+                {% endif %}
+              >
+                {%- if b.video != blank -%}
+                  {{
+                    b.video
+                    | video_tag:
+                      muted: true,
+                      loop: true,
+                      playsinline: true,
+                      preload: 'none',
+                      image_size: '1200x',
+                      class: 'size-full object-cover'
+                  }}
+                {%- elsif b.image != blank -%}
+                  {{
+                    b.image
+                    | image_url: width: image_max
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: image_widths,
+                      sizes: image_sizes,
+                      class: 'size-full object-cover'
+                  }}
+                {%- else -%}
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'size-full fill-subtle' }}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if has_video -%}
+            {%- comment -%} Pausa dei video (WCAG 2.2.2); nome accessibile aggiornato da media-accordion.js {%- endcomment -%}
+            <button
+              type="button"
+              class="button button-glass button-sm button-icon absolute end-3 bottom-3 z-10 focus-visible:outline-white"
+              data-video-toggle
+              data-label-play="{{ 'sections.hero.play_video' | t | escape }}"
+              data-label-pause="{{ 'sections.hero.pause_video' | t | escape }}"
+              aria-label="{{ 'sections.hero.pause_video' | t | escape }}"
+              hidden
+            >
+              {% render 'icon', name: 'pause', size: 20, class: 'group-data-paused/media:hidden' %}
+              {% render 'icon', name: 'play', size: 20, class: 'hidden group-data-paused/media:block' %}
+            </button>
+          {%- endif -%}
+        </div>
+
+        <accordion-group class="flex flex-col">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign open_item = false
+              if forloop.first and s.open_first
+                assign open_item = true
+              endif
+              assign item_attributes = block.shopify_attributes | append: ' data-media-index="' | append: forloop.index0 | append: '"'
+            -%}
+            {% render 'accordion-item',
+              title: block.settings.title,
+              content: block.settings.text,
+              open: open_item,
+              heading_tag: item_heading_tag,
+              attributes: item_attributes
+            %}
+          {%- endfor -%}
+        </accordion-group>
+      </div>
+    {%- endif -%}
+  </div>
+</media-accordion>
+
+{% render 'vite-tag-deferred', entry: 'accordion.js', section_index: section.index %}
+{% render 'vite-tag-deferred', entry: 'media-accordion.js', section_index: section.index %}
+
+{% schema %}
+{
+  "name": "t:sections.media_accordion.name",
+  "tag": "section",
+  "class": "section-media-accordion",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.media_accordion.settings.section_width.label",
+      "info": "t:sections.media_accordion.settings.section_width.info",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:sections.media_accordion.settings.section_width.options.page"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.media_accordion.settings.section_width.options.full"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.media_accordion.settings.heading.label",
+      "default": "t:sections.media_accordion.settings.heading.default"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.media_accordion.settings.intro.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.media_accordion.settings.layout.label",
+      "info": "t:sections.media_accordion.settings.layout.info",
+      "options": [
+        {
+          "value": "media_left",
+          "label": "t:sections.media_accordion.settings.layout.options.media_left"
+        },
+        {
+          "value": "media_right",
+          "label": "t:sections.media_accordion.settings.layout.options.media_right"
+        }
+      ],
+      "default": "media_left"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "t:sections.media_accordion.settings.media_ratio.label",
+      "options": [
+        {
+          "value": "square",
+          "label": "t:sections.media_accordion.settings.media_ratio.options.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.media_accordion.settings.media_ratio.options.portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.media_accordion.settings.media_ratio.options.landscape"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.media_accordion.settings.open_first.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media_accordion.settings.header_1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.media_accordion.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.media_accordion.blocks.item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.media_accordion.blocks.item.settings.title.label",
+          "default": "t:sections.media_accordion.blocks.item.settings.title.default"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.media_accordion.blocks.item.settings.text.label",
+          "default": "t:sections.media_accordion.blocks.item.settings.text.default"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.media_accordion.blocks.item.settings.image.label"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.media_accordion.blocks.item.settings.video.label",
+          "info": "t:sections.media_accordion.blocks.item.settings.video.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.media_accordion.presets.preset_1.name",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
