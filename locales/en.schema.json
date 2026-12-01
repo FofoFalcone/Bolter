@@ -870,7 +870,7 @@
         },
         "enable_open": {
           "label": "Open items on click",
-          "info": "The item in front enlarges inside the gallery. The block's link appears below the gallery."
+          "info": "The item in front enlarges inside the gallery and the block's link stays a button. When off, the whole card is the link."
         },
         "open_room": {
           "label": "Opened item margin",
@@ -879,6 +879,14 @@
         "show_controls": {
           "label": "Show arrows and counter",
           "info": "When turned off, they stay available for keyboard navigation."
+        },
+        "text_position": {
+          "label": "Caption and button",
+          "info": "For image and video blocks. Below the gallery, those of the item in front are shown.",
+          "options": {
+            "inside": "On the card",
+            "below": "Below the gallery"
+          }
         },
         "header_11": {
           "content": "Colors"
