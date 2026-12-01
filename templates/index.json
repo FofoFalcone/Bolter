@@ -122,7 +122,7 @@
         "item_width": 320,
         "item_ratio": "0.667",
         "gap": 28,
-        "full_height": false,
+        "full_height": true,
         "stage_height": 420,
         "list_angle": 0,
         "list_curl": 0,
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "automated-collection",
+            "collection": "hydrogen",
             "limit": 8,
             "show_view_all": true
           }

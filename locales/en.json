@@ -95,6 +95,8 @@
       "max_in_cart": "Maximum already in cart",
       "unavailable": "Unavailable",
       "on_sale": "Sale",
+      "save_percent": "Save {{ percent }}%",
+      "buy_bar": "Quick buy: {{ product }}",
       "variant": "Variant",
       "placeholder_title": "Product name",
       "include_taxes": "Taxes included.",
@@ -135,6 +137,11 @@
         "title": "Volume pricing",
         "price_each": "Price each",
         "price_at_each": "{{ price }} each"
+      },
+      "addons": {
+        "heading": "Complete your purchase",
+        "variant": "Variant of {{ product }}",
+        "empty_editor": "No add-ons to show. Set complementary products in the Search & Discovery app or pick products by hand in the block settings."
       },
       "selling_plans": {
         "legend": "Purchase options",
@@ -365,6 +372,18 @@
       "no_results_text": "Check the spelling, or try a more general term or a synonym.",
       "type_article": "Article",
       "type_page": "Page"
+    },
+    "page_index": {
+      "label": "On this page",
+      "empty_editor": "Add at least two sections with a heading after the index: the links use their headings."
+    },
+    "product_specs": {
+      "show_all": "Show all specifications ({{ total }})",
+      "show_less": "Show less",
+      "empty_value": "No value for this product"
+    },
+    "whats_in_box": {
+      "quantity": "Quantity:"
     },
     "product_recommendations": {
       "related_heading": "You may also like",
