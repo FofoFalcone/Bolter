@@ -1,0 +1,3 @@
+#!/bin/sh
+# Attivato da core.hooksPath (npm install o npm run styles:setup): blocca i commit con l'output della build incompleto.
+exec node tools/build-output.mjs --staged
