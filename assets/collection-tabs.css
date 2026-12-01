@@ -1,1 +1,15 @@
-@layer components{collection-tabs:not(:defined) .collection-tabs__tab[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--color-neutral)}.js collection-tabs:not(:defined) .collection-tabs__panel+.collection-tabs__panel{display:none}}
+/*
+ * Collezioni in tab (sections/collection-tabs.liquid): stati prima che <collection-tabs> sia definito.
+ */
+
+@layer components {
+  /* Indicatore non ancora posizionato dal JS: la tab attiva mostra il proprio bordo */
+  collection-tabs:not(:defined) .collection-tabs__tab[aria-selected='true'] {
+    box-shadow: inset 0 -2px 0 var(--color-neutral);
+  }
+
+  /* Solo il primo pannello già al primo paint: niente salti di layout */
+  .js collection-tabs:not(:defined) .collection-tabs__panel + .collection-tabs__panel {
+    display: none;
+  }
+}
