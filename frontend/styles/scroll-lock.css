@@ -1,20 +1,10 @@
 /*
- * Blocco dello scroll della pagina mentre un pannello è aperto (anche lo scorrimento morbido si ferma).
- * Un <dialog> o <details> che blocca la pagina prende l'attributo data-scroll-lock; non serve altro.
- *
- * Il blocco toglie la barra di scorrimento: il padding della stessa larghezza (--scrollbar-width, misurata da
- * frontend/scripts/scrollbar-width.js) tiene ferma la pagina sotto.
- *
- * Con lo scorrimento morbido attivo, autoToggle di Lenis mette su <html> una transizione di 1ms su overflow, e la
- * barra sparisce (o torna) solo due o più fotogrammi dopo: il padding deve passare dalla stessa transizione, o la
- * pagina scatta di mezza barra a ogni apertura e chiusura. Lenis ascolta solo il transitionend di overflow.
+ * Blocco dello scroll con un pannello data-scroll-lock aperto; il padding compensa la barra tolta.
+ * autoToggle di Lenis toglie la barra con una transizione di 1ms su overflow: il padding deve passare dalla stessa
+ * transizione, o la pagina scatta. Lenis ascolta solo il transitionend di overflow.
  */
 
-/*
- * Non ereditata: serve solo a <html>. Ereditata, la scrittura di scrollbar-width.js (solo con barre classiche,
- * es. Windows) faceva ricalcolare lo stile di tutti gli elementi: 91 ms nella traccia del 2026-11-16 (CPU 4x),
- * forzati da scroll-regions.js; nella prova in Chrome headless da ~75 a ~5 ms.
- */
+/* Non ereditata: serve solo a <html>, ereditata ogni scrittura ricalcolerebbe lo stile di tutti gli elementi */
 @property --scrollbar-width {
   syntax: '<length>';
   inherits: false;
@@ -27,7 +17,7 @@
     padding-right: var(--scrollbar-width, 0px);
   }
 
-  /* Da 990px il pannello dei filtri sta nella pagina e non blocca nulla (snippets/facets-panel.liquid) */
+  /* Da 990px il pannello dei filtri sta nella pagina e non blocca nulla */
   @media (width < 61.875rem) {
     html:has(.facets-drawer:popover-open) {
       overflow: hidden;

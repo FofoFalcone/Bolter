@@ -1,22 +1,13 @@
 /**
- * Ricerca predittiva — custom element <predictive-search> (snippet header-search).
- * Caricato da frontend/scripts/header.js con import dinamico all'intenzione di cercare (passaggio del mouse,
- * focus o clic sull'icona, apertura del pannello): nessun costo sulle pagine in cui non si cerca.
- *
- * - Predictive Search API + Section Rendering API: /search/suggest?q=…&section_id=predictive-search
- *   (URL localizzato da routes.predictive_search_url). Richieste con ritardo (debounce), annullate quando
- *   si continua a digitare, risultati in cache per termine. Errori e limite di richieste (429): restano i
- *   risultati precedenti, Invio porta comunque alla pagina di ricerca.
- * - Lingua non supportata dall'API (#shopify-features → predictiveSearch: false): resta la ricerca classica.
- * - Accessibilità (pattern combobox + listbox): frecce su/giù tra i risultati (aria-activedescendant),
- *   Invio apre il risultato attivo, stato annunciato (numero di risultati) in una regione live.
- * - Nessun evento standard qui: shopify:search:update va emesso quando la ricerca viene inviata
- *   (pagina di ricerca), non a ogni lettera digitata.
+ * <predictive-search> (snippet header-search), importato da header.js all'intenzione di cercare. Predictive Search
+ * API con section_id, pattern combobox + listbox. In caso di errore (anche 429) restano i risultati precedenti e
+ * Invio porta alla pagina di ricerca; lingua non supportata dall'API: resta la ricerca classica.
+ * Niente shopify:search:update qui: va emesso all'invio della ricerca, non a ogni lettera.
  */
 
-const DEBOUNCE = 200; // ms dopo l'ultima lettera
-const ANNOUNCE_DELAY = 500; // ms: annuncia solo lo stato finale, non ogni risultato intermedio
-const LIMIT = 6; // risultati per tipo (resources[limit_scope]=each): 6 prodotti = una riga da 1280px
+const DEBOUNCE = 200;
+const ANNOUNCE_DELAY = 500; // annuncia solo lo stato finale
+const LIMIT = 6; // per tipo: 6 prodotti = una riga da 1280px
 
 function predictiveSearchSupported() {
   try {
@@ -52,7 +43,7 @@ class PredictiveSearch extends HTMLElement {
       if (event.newState === 'closed') this.setActive(null);
     }, { signal });
 
-    // Campo già compilato (pagina di ricerca) o testo digitato prima del caricamento di questo modulo
+    // Testo digitato prima dell'arrivo del modulo
     if (this.input.value.trim()) this.search();
   }
 
@@ -90,7 +81,6 @@ class PredictiveSearch extends HTMLElement {
         new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('[data-predictive-results]')
           ?.outerHTML ?? '';
       this.cache.set(terms, html);
-      // Solo se nel frattempo il testo non è cambiato
       if (this.input.value.trim() === terms) this.render(html, terms);
     } catch (error) {
       if (error.name === 'AbortError') return;
@@ -129,11 +119,10 @@ class PredictiveSearch extends HTMLElement {
     this.setActive(options[next]);
   }
 
-  /** Invio con un risultato attivo: apre quello; altrimenti il form porta alla pagina di ricerca. */
   onSubmit(event) {
     if (!this.active) return;
     event.preventDefault();
-    // L'opzione è il link stesso (role="option" sull'<a>: niente elementi interattivi annidati)
+    // L'opzione è il link stesso (niente elementi interattivi annidati)
     this.active.click();
   }
 

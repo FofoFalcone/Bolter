@@ -1,9 +1,5 @@
 /**
- * Segnala quale figlio di un elenco a scorrimento orizzontale sta al centro: l'area osservata è una striscia
- * verticale a metà dell'elenco, quindi nessun gestore di scroll e nessun calcolo per fotogramma.
- *
- * @param {HTMLElement} list contenitore che scorre
- * @param {(index: number) => void} onChange indice del figlio arrivato al centro
+ * Figlio al centro di un elenco orizzontale: osserva una striscia a metà, niente gestori di scroll.
  * @returns {IntersectionObserver} da scollegare con disconnect()
  */
 export function watchCenteredItem(list, onChange) {

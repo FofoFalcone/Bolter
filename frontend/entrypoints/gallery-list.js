@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Lista": elementi su una retta inclinabile, con curvatura, onda e profondità.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Lista" di gallery.js: retta inclinabile con curvatura, onda e profondità. */
 
 import { DEG, clamp, track } from '@/scripts/gallery-arrangements.js';
 
@@ -14,12 +11,11 @@ export default track({
     return { x: Math.cos(angle), y: Math.sin(angle) };
   },
   spacing: (ctx) => listSize(ctx) + ctx.gap,
-  /** Passi dal centro entro cui un elemento può essere visibile (+1 per curvatura, onda e profondità). */
+  /** +1 per curvatura, onda e profondità. */
   reach(ctx) {
     const angle = listAngle(ctx);
     const cos = Math.abs(Math.cos(angle));
     const sin = Math.abs(Math.sin(angle));
-    // Distanza lungo il percorso oltre la quale l'elemento è uscito dalla scena (che taglia i bordi)
     const limits = [];
     if (cos > 0.01) limits.push((ctx.stageWidth / 2 + ctx.width) / cos);
     if (sin > 0.01) limits.push((ctx.stageHeight / 2 + ctx.height) / sin);
@@ -30,7 +26,7 @@ export default track({
     const angle = listAngle(ctx);
     const size = listSize(ctx);
     let along = d * (size + ctx.gap);
-    // Elemento aperto: i vicini si spostano per lasciargli spazio (più il margine "room")
+    // I vicini lasciano spazio all'elemento aperto
     if (open) {
       const push = Math.max(0, (size * (open.scale - 1)) / 2 + ctx.room - ctx.gap);
       along += Math.sign(d - open.d) * push * open.progress;

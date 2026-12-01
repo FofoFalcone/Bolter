@@ -1,13 +1,6 @@
-/**
- * Pulsanti −/+ di un campo quantità: condiviso da pagina prodotto e anteprima rapida (product-page.js) e dal carrello,
- * pagina e cassetto (entrypoints/cart.js). Markup: un contenitore [data-quantity] con un input number e i pulsanti
- * [data-quantity-step="down|up"].
- */
+/** Pulsanti −/+ dei campi quantità (product-page.js, cart.js): [data-quantity] con input e [data-quantity-step]. */
 
-/**
- * Limiti di un campo quantità. `top` è l'ultimo valore raggiungibile: con min 2, passo 3 e max 10 è 8.
- * Nel carrello min può valere 0: lì il − su quantità 1 rimuove la riga (snippets/cart-line-items.liquid).
- */
+/** `top` è l'ultimo valore raggiungibile (min 2, passo 3, max 10 → 8). Nel carrello min può valere 0. */
 export function quantityBounds(input) {
   const min = input.min ? Number(input.min) : 1;
   const step = Number(input.step) || 1;
@@ -16,10 +9,8 @@ export function quantityBounds(input) {
 }
 
 /**
- * − e + spenti quando non c'è più un valore raggiungibile in quella direzione. Con aria-disabled e non disabled:
- * chi usa la tastiera arriva al limite con il focus su quel pulsante e non deve perderlo, quindi chi gestisce il clic
- * deve controllare l'attributo (aria-disabled non blocca Invio e Spazio). Con `disabled` dal Liquid (variante non
- * acquistabile) non si tocca nulla.
+ * aria-disabled, non disabled: al limite il focus resta sul pulsante. Chi gestisce il clic deve controllarlo (non
+ * blocca Invio e Spazio). Un campo `disabled` dal Liquid non si tocca.
  */
 export function syncQuantitySteps(box) {
   const input = box?.querySelector('input[type="number"]');

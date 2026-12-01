@@ -1,24 +1,15 @@
 /**
- * <shopify-account> montato all'intenzione, per i clienti non connessi (sections/header.liquid, data-account-template).
- *
- * Perché: appena è nella pagina, il componente prepara il login con Shop nel suo foglio chiuso (login-form, shop-login,
- * iframe di shop.app con ~30 script e un font da 65 KB). Nel Lighthouse mobile del 2026-11-12 erano 4 task da ~60 ms
- * all'avvio e quasi tutto il TBT (740 ms). Shopify non documenta un'opzione per rimandarlo né un metodo per aprire il
- * foglio (shopify.dev, componente shopify-account: solo gli attributi menu e sign-in-url, gli eventi open/close, lo slot
- * e il part signed-out-avatar), quindi:
- * - mouse sopra il link: il componente prende il suo posto prima del clic, che arriva al componente vero;
- * - clic senza montaggio (tocco, tastiera): si monta, si attende la definizione e si preme il pulsante del part
- *   signed-out-avatar. Se il foglio non si apre (evento open) entro il limite, si va alla pagina di accesso, la stessa
- *   destinazione del link senza JS.
- * Il link e il pulsante del componente hanno lo stesso aspetto (stesse misure e icona): lo scambio non si vede.
+ * <shopify-account> montato all'intenzione per i clienti non connessi (data-account-template dell'header): appena
+ * nella pagina prepara il login con Shop (iframe di shop.app, decine di script), che pesava sul TBT.
+ * Shopify non documenta un metodo per aprire il foglio: con il mouse il componente sostituisce il link prima del
+ * clic; al clic senza montaggio (tocco, tastiera) si monta e si preme il part signed-out-avatar, e se l'evento open
+ * non arriva si va alla pagina di accesso. Link e pulsante hanno lo stesso aspetto.
  */
 
-// Pacchetto del componente: URL documentato da Shopify (guida "Hydrogen with account component"). Nei temi lo carica già
-// content_for_header; si aggiunge solo se non c'è, perché non è documentato se Shopify lo inserisce anche quando il
-// componente è dentro un <template>.
+// Nei temi lo carica già content_for_header; si aggiunge se manca (non documentato con il componente in un <template>)
 const ACCOUNT_SCRIPT = 'https://cdn.shopify.com/storefront/web-components/account.js';
-const READY_TIMEOUT = 5000; // ms: definizione del componente e primo disegno del pulsante, anche su rete lenta
-const OPEN_TIMEOUT = 1500; // ms: dal clic sul pulsante all'evento open
+const READY_TIMEOUT = 5000; // ms: definizione e primo disegno del pulsante, anche su rete lenta
+const OPEN_TIMEOUT = 1500; // ms: dal clic all'evento open
 
 function loadAccountScript() {
   if (customElements.get('shopify-account')) return;
@@ -29,7 +20,7 @@ function loadAccountScript() {
   document.head.append(script);
 }
 
-/** Pulsante del componente (part documentato), atteso fotogramma per fotogramma: il componente disegna dopo l'upgrade. */
+/** Atteso fotogramma per fotogramma: il componente disegna dopo l'upgrade. */
 function waitForButton(account, deadline) {
   return new Promise((resolve, reject) => {
     const check = () => {
@@ -53,7 +44,7 @@ async function openAccount(account, fallbackUrl) {
     await withTimeout(customElements.whenDefined('shopify-account'), READY_TIMEOUT);
     const button = await waitForButton(account, deadline);
     const opened = new Promise((resolve) => account.addEventListener('open', resolve, { once: true }));
-    // Focus prima del clic: chiudendo il foglio il focus torna qui, non su <body> (il link cliccato non c'è più)
+    // Focus prima del clic: alla chiusura torna qui, non su <body> (il link non c'è più)
     button.focus({ preventScroll: true });
     button.click();
     await withTimeout(opened, OPEN_TIMEOUT);
@@ -88,7 +79,7 @@ export function setupDeferredAccount(root, signal, onMount) {
     return account;
   };
 
-  // Il pacchetto si può scaricare già alla pressione: da solo non avvia il login con Shop (serve il componente)
+  // Il pacchetto da solo non avvia il login con Shop: si può scaricare già alla pressione
   link.addEventListener('pointerdown', loadAccountScript, { signal, once: true });
   link.addEventListener(
     'pointerenter',
@@ -100,7 +91,6 @@ export function setupDeferredAccount(root, signal, onMount) {
   link.addEventListener(
     'click',
     (event) => {
-      // Tasti modificatori (nuova scheda/finestra): resta un link normale
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       const mounted = mount();

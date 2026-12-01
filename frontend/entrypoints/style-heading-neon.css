@@ -1,11 +1,8 @@
 /*
- * Impostazioni tema → Stile → Titoli delle section → "Neon" (snippets/section-header.liquid). Leve di stile: vedi
- * frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ * Impostazioni tema → Stile → Titoli delle section → "Neon" (snippets/section-header.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  *
- * Linea laser sopra il titolo (sfumatura dal primario al colore dei badge, con alone) e titolo con un alone nel
- * colore primario, come un'insegna al neon (stile Retro). Tutto statico: nessuno sfarfallio, che stancherebbe la
- * vista e con lampeggi veloci sarebbe un rischio per l'accessibilità (WCAG 2.3.1). L'alone non toglie contrasto:
- * sta dietro alle lettere, il colore del testo resta quello dei titoli.
+ * Tutto statico: uno sfarfallio con lampeggi veloci sarebbe un rischio per l'accessibilità (WCAG 2.3.1).
  */
 @layer theme, base, components, utilities;
 

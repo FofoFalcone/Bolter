@@ -1,11 +1,6 @@
 {%- comment -%}
-  Messaggio della barra annunci (figlio di sections/announcement-bar.liquid).
-  Tutti i messaggi stanno nella stessa cella della griglia; frontend/entrypoints/announcement-bar.js li fa
-  ruotare cambiando data-state (active | before | after). Senza JS è visibile solo il primo.
-
-  Impostazione "Messaggio": i testi già pronti stanno nei file di lingua del negozio, quindi seguono la lingua del cliente
-  e il merchant li cambia da "Modifica contenuti predefiniti del tema". Quello personalizzato è una sola stringa nel JSON
-  del gruppo: per le altre lingue va tradotto dall'admin.
+  Messaggi sovrapposti nella stessa cella: announcement-bar.js li ruota con data-state; senza JS si vede il primo.
+  I testi già pronti vengono dai file di lingua (seguono la lingua); quello personalizzato va tradotto dall'admin.
 {%- endcomment -%}
 {%- liquid
   assign link = block.settings.link

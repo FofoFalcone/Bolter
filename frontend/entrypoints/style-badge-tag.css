@@ -1,10 +1,8 @@
 /*
- * Impostazioni tema → Stile → Forma dei badge → "Etichetta" (badge di snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ * Impostazioni tema → Stile → Forma dei badge → "Etichetta" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  *
- * Etichetta squadrata in maiuscolo (editoriale): fondo e testo della card, barretta nel colore del badge. Il colore
- * del badge non fa da testo perché può essere chiaro e non avrebbe contrasto. "Esaurito" (data-badge-tone="neutral")
- * ha la barretta neutra.
+ * Il colore del badge fa solo da barretta: come testo può essere chiaro e non avrebbe contrasto.
  */
 @layer theme, base, components, utilities;
 

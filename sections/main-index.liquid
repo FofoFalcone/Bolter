@@ -1,13 +1,8 @@
 {%- comment -%}
-  Hero della homepage. Riferimento: Simple Design System (Figma) → Sections / Hero Actions
-  (Title Hero + Subtitle + gruppo di pulsanti), esteso con media di sfondo.
-
-  - Media: immagine (con ritaglio facoltativo per smartphone, <picture>) o video ospitato su Shopify.
-    Il video è trasparente finché non riproduce: l'immagine (o l'anteprima del video) resta l'elemento LCP.
-  - Above-the-fold: nessun data-animate (vedi CLAUDE.md). Unico movimento all'ingresso: il media si
-    "assesta" (scala 1.1 → 1, solo CSS con @starting-style) e non tocca l'opacità, quindi non ritarda l'LCP.
-  - JS (frontend/entrypoints/hero.js, caricato solo se serve): video con pausa/riproduzione e
-    profondità allo scorrimento con Motion.
+  Hero della homepage (immagine, ritaglio mobile con <picture>, o video Shopify).
+  Il video è trasparente finché non riproduce: l'immagine resta l'elemento LCP. Niente data-animate: l'ingresso
+  è solo `scale` con @starting-style, senza opacità, quindi non ritarda l'LCP.
+  JS: frontend/entrypoints/hero.js (pausa del video, profondità allo scroll).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 
@@ -24,8 +19,14 @@
   if image != blank or video != blank
     assign has_media = true
   endif
+  # Solo 'overlay' mette il testo sulla foto: le altre disposizioni usano i colori dello schema, senza velo
+  assign layout = s.layout | default: 'overlay'
+  assign on_photo = false
+  if has_media and layout == 'overlay'
+    assign on_photo = true
+  endif
   assign on_dark = false
-  if has_media and s.text_color == 'light'
+  if on_photo and s.text_color == 'light'
     assign on_dark = true
   endif
 
@@ -35,8 +36,7 @@
   if section.index == 1
     assign loading = 'eager'
     assign fetchpriority = 'high'
-    # Preload (header Link / Early Hints) solo senza immagine mobile: con <picture> scaricherebbe anche
-    # l'immagine desktop sul telefono
+    # preload di image_tag solo senza immagine mobile: con <picture> il telefono scaricherebbe anche quella desktop
     if mobile_image == blank
       assign preload_image = true
     endif
@@ -54,7 +54,6 @@
     when 'large'
       assign height_class = 'min-h-[85svh]'
     when 'full'
-      # Sotto un header trasparente la hero occupa tutto lo schermo, header compreso
       assign height_class = 'min-h-[calc(100svh-var(--header-height))] under-header:min-h-svh'
     else
       assign height_class = 'min-h-[70svh]'
@@ -81,10 +80,7 @@
       assign actions_class = 'justify-center'
   endcase
 
-  comment
-    Overlay: colore opposto al testo. "Sfumato" è più scuro dal lato del contenuto (in alto/in basso,
-    oppure a sinistra/destra se il contenuto è centrato in verticale); con il contenuto al centro è uniforme.
-  endcomment
+  # Velo opposto al testo; "Sfumato" più scuro dal lato del contenuto, uniforme con il contenuto al centro
   assign overlay_class = 'bg-black/(--hero-overlay)'
   if s.text_color == 'dark'
     assign overlay_class = 'bg-white/(--hero-overlay)'
@@ -122,15 +118,15 @@
     assign eyebrow_color = 'text-white/80'
     assign primary_button = 'button button-lg button-inverse focus-visible:outline-white'
     assign secondary_button = 'button button-lg button-glass focus-visible:outline-white'
-  elsif has_media
-    # Testo scuro sopra una foto con velo bianco: colori fissi, con una palette scura foreground sarebbe chiaro
+  elsif on_photo
+    # Colori fissi: con uno schema scuro foreground sarebbe chiaro sul velo bianco
     assign heading_color = 'text-black'
     assign text_color = 'text-black/80'
     assign eyebrow_color = 'text-black/70'
     assign primary_button = 'button button-lg button-primary focus-visible:outline-black'
     assign secondary_button = 'button button-lg button-neutral focus-visible:outline-black'
   else
-    # Senza media il fondo può essere bg-surface ("inset"): text-muted lì scende a 4.2:1, foreground/80 resta ≥ 8:1
+    # Il fondo può essere bg-surface ("inset"): lì text-muted non basta per il contrasto
     assign heading_color = 'text-headings'
     assign text_color = 'text-foreground/80'
     assign eyebrow_color = 'text-foreground/70'
@@ -146,23 +142,34 @@
     endunless
   endif
 
-  if s.width == 'inset'
-    assign inset_width = settings.layout_page_width | minus: 48
-    assign image_sizes = '(min-width: ' | append: settings.layout_page_width | append: 'px) ' | append: inset_width | append: 'px, (min-width: 750px) calc(100vw - 48px), 100vw'
-  else
-    assign image_sizes = '100vw'
-  endif
+  # Usato anche dal preload LCP
+  assign inset_width = settings.layout_page_width | minus: 48
+  assign half_width = settings.layout_page_width | divided_by: 2 | minus: 32
+  case layout
+    when 'block'
+      assign image_sizes = '(min-width: ' | append: settings.layout_page_width | append: 'px) ' | append: half_width | append: 'px, (min-width: 750px) calc(50vw - 56px), calc(100vw - 48px)'
+    when 'split'
+      assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+    when 'framed'
+      assign image_sizes = '(min-width: ' | append: settings.layout_page_width | append: 'px) ' | append: inset_width | append: 'px, calc(100vw - 48px)'
+    else
+      if s.width == 'inset'
+        assign image_sizes = '(min-width: ' | append: settings.layout_page_width | append: 'px) ' | append: inset_width | append: 'px, (min-width: 750px) calc(100vw - 48px), 100vw'
+      else
+        assign image_sizes = '100vw'
+      endif
+  endcase
 
   assign load_js = false
-  if video != blank or has_media and s.scroll_effect
+  if video != blank or on_photo and s.scroll_effect
     assign load_js = true
   endif
 -%}
 
 {%- if image != blank -%}
   {%- comment -%}
-    Multipli di 375 fino a 1500 più la larghezza originale, se è tra due passi: con un ritaglio da
-    486 px restava solo la versione da 375 e un telefono a densità 1,75 la ingrandiva quasi del doppio.
+    Multipli di 375 fino a 1500 più la larghezza originale: senza, un ritaglio piccolo restava solo a 375px
+    e gli schermi ad alta densità lo ingrandivano.
   {%- endcomment -%}
   {%- capture mobile_srcset -%}
     {%- if mobile_image != blank -%}
@@ -194,12 +201,8 @@
   {%- endcapture -%}
 
   {%- comment -%}
-    Preload della foto LCP nel <head> (prima section): senza, la foto si scopriva solo a ~108 KB di HTML, dopo
-    gli script inline di content_for_header e l'header, e partiva insieme agli script di Shopify (Lighthouse del
-    2026-11-16: ritardo simulato 1,4-3,8 s). Shopify renderizza il template prima del layout: la section lascia i
-    link in un commento e layout/theme.liquid li copia nel <head> da content_for_layout. Un link per formato con
-    lo stesso media del <picture>, così il telefono non scarica anche la foto desktop; srcset preso dall'output di
-    image_tag, quindi gli URL coincidono con quelli dell'<img> e la richiesta è una sola.
+    Preload della foto LCP: layout/theme.liquid copia i link nel <head> (CLAUDE.md → Performance). Un link per
+    formato con il media del <picture>; srcset preso dall'output di image_tag, così la richiesta è una sola.
   {%- endcomment -%}
   {%- if section.index == 1 -%}
     {%- assign desktop_srcset = hero_image | split: ' srcset="' | last | split: '"' | first -%}
@@ -217,139 +220,202 @@
 {%- endif -%}
 
 <hero-banner
-  class="group/hero block{% if s.width == 'inset' %} md:page-width md:pt-6{% endif %}"
+  class="group/hero block{% if layout == 'overlay' and s.width == 'inset' %} md:page-width md:pt-6{% endif %}"
   style="--hero-overlay: {{ s.overlay_opacity }}%;{% if image != blank %} --hero-ratio: {{ image.aspect_ratio }}; --hero-ratio-mobile: {{ mobile_image.aspect_ratio | default: image.aspect_ratio }};{% endif %}"
-  {% if has_media and s.scroll_effect %}
+  {% if on_photo and s.scroll_effect %}
     data-scroll-effect
   {% endif %}
   {%- comment -%}
-    Header trasparente: consentito sopra una hero a tutta larghezza con media, con il colore del suo testo
-    (varianti overlay / under-header in frontend/entrypoints/theme.css; vale solo se è la prima section).
+    Header trasparente consentito (vale solo se è la prima section).
   {%- endcomment -%}
-  {% if has_media and s.width == 'full' %}
+  {% if on_photo and s.width == 'full' %}
     data-header-overlay="{{ s.text_color }}"
   {% endif %}
 >
-  <div class="relative isolate grid overflow-hidden {{ height_class }} {{ vertical_class }} {{ frame_class }}">
-    {%- if has_media -%}
-      {%- comment -%}
-        Contenitore del media: il JS lo trasla con lo scroll (transform), l'ingresso usa la proprietà `scale`.
-        Le due proprietà sono indipendenti, quindi non si sovrascrivono.
-      {%- endcomment -%}
-      <div
-        data-hero-media
-        class="absolute inset-0 -z-20 bg-surface motion-safe:transition-[scale] motion-safe:duration-1600 motion-safe:ease-theme motion-safe:starting:scale-110"
-      >
-        {%- if image != blank -%}
-          <picture>
-            {%- if mobile_srcset != blank -%}
-              <source
-                media="(max-width: 749px)"
-                srcset="{{ mobile_srcset }}"
-                sizes="100vw"
-                width="{{ mobile_image.width }}"
-                height="{{ mobile_image.height }}"
-              >
-            {%- endif -%}
-            {{ hero_image }}
-          </picture>
+  {%- comment -%}
+    Parti comuni a tutte le disposizioni: hero.js le cerca per attributo dentro <hero-banner>.
+  {%- endcomment -%}
+  {%- capture media_markup -%}
+    {%- if image != blank -%}
+      <picture>
+        {%- if mobile_srcset != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_srcset }}"
+            sizes="100vw"
+            width="{{ mobile_image.width }}"
+            height="{{ mobile_image.height }}"
+          >
         {%- endif -%}
-
-        {%- if video != blank -%}
-          {%- comment -%} Invisibile finché non riproduce (data-ready dal JS): niente anteprima sgranata sopra l'immagine {%- endcomment -%}
-          {{
-            video
-            | video_tag:
-              muted: true,
-              loop: true,
-              preload: 'none',
-              class: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 ease-theme data-ready:opacity-100 motion-reduce:transition-none'
-          }}
-        {%- endif -%}
-      </div>
-
-      <div class="pointer-events-none absolute inset-0 -z-10 {{ overlay_class }}" aria-hidden="true"></div>
-
-      {%- comment -%} Sotto un header trasparente: sfumatura in alto per la leggibilità di logo e menu {%- endcomment -%}
-      <div
-        class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[calc(var(--header-height)*2)] bg-linear-to-b to-transparent under-header:block{% if s.text_color == 'dark' %} from-white/50{% else %} from-black/40{% endif %}"
-        aria-hidden="true"
-      ></div>
+        {{ hero_image }}
+      </picture>
     {%- endif -%}
 
-    <div
-      data-hero-content
-      class="page-width flex flex-col gap-6 py-16 under-header:pt-[calc(var(--header-height)+4rem)] md:py-24 md:under-header:pt-[calc(var(--header-height)+6rem)] {{ horizontal_class }}"
-    >
-      {%- if s.eyebrow != blank or s.heading != blank -%}
-        <div class="flex flex-col gap-3 {{ horizontal_class }}">
-          {%- if s.eyebrow != blank -%}
-            <p class="text-body-sm font-semibold {{ eyebrow_color }}">{{ s.eyebrow | escape }}</p>
-          {%- endif -%}
-          {%- if s.heading != blank -%}
-            {%- liquid
-              # Un solo h1 per pagina: la hero è il titolo principale solo come prima section della home
-              assign heading_tag = 'h2'
-              if template.name == 'index' and section.index == 1
-                assign heading_tag = 'h1'
-              endif
-            -%}
-            <{{ heading_tag }} class="max-w-4xl {{ heading_class }} {{ heading_color }}">{{ s.heading }}</{{ heading_tag }}>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-
-      {%- if s.text != blank -%}
-        <p class="max-w-2xl text-subheading md:text-subtitle {{ text_color }}">{{ s.text | escape | newline_to_br }}</p>
-      {%- endif -%}
-
-      {%- liquid
-        # Pulsante secondario solo con un link: senza, puntava alla home stessa (link non descrittivo per Lighthouse)
-        assign show_secondary = false
-        if s.secondary_button_label != blank and s.secondary_button_link != blank
-          assign show_secondary = true
-        endif
-      -%}
-      {%- if s.button_label != blank or show_secondary -%}
-        <div class="mt-2 flex flex-wrap gap-4 {{ actions_class }}">
-          {%- if show_secondary -%}
-            <a class="{{ secondary_button }}" href="{{ s.secondary_button_link }}">
-              {{- s.secondary_button_label | escape -}}
-            </a>
-          {%- endif -%}
-          {%- if s.button_label != blank -%}
-            <a class="{{ primary_button }}" href="{{ s.button_link | default: routes.all_products_collection_url }}">
-              {{- s.button_label | escape -}}
-            </a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    </div>
-
     {%- if video != blank -%}
-      {%- comment -%}
-        Pausa/riproduzione (WCAG 2.2.2: contenuto in movimento oltre 5 secondi). Solo con JS: senza JS il
-        video non parte e resta l'immagine. data-paused su <hero-banner> sceglie l'icona.
-      {%- endcomment -%}
+      {%- comment -%} Invisibile finché non riproduce (data-ready dal JS): niente anteprima sgranata sopra l'immagine {%- endcomment -%}
+      {{
+        video
+        | video_tag:
+          muted: true,
+          loop: true,
+          preload: 'none',
+          class: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 ease-theme data-ready:opacity-100 motion-reduce:transition-none'
+      }}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture content_markup -%}
+    {%- if s.eyebrow != blank or s.heading != blank -%}
+      <div class="flex flex-col gap-3 {{ horizontal_class }}">
+        {%- if s.eyebrow != blank -%}
+          <p class="text-body-sm font-semibold {{ eyebrow_color }}">{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if s.heading != blank -%}
+          {%- liquid
+            assign heading_tag = 'h2'
+            if template.name == 'index' and section.index == 1
+              assign heading_tag = 'h1'
+            endif
+          -%}
+          <{{ heading_tag }} class="max-w-4xl {{ heading_class }} {{ heading_color }}">{{ s.heading }}</{{ heading_tag }}>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.text != blank -%}
+      <p class="max-w-2xl text-subheading md:text-subtitle {{ text_color }}">{{ s.text | escape | newline_to_br }}</p>
+    {%- endif -%}
+
+    {%- liquid
+      # Senza link il pulsante puntava alla home stessa (link non descrittivo)
+      assign show_secondary = false
+      if s.secondary_button_label != blank and s.secondary_button_link != blank
+        assign show_secondary = true
+      endif
+    -%}
+    {%- if s.button_label != blank or show_secondary -%}
+      <div class="mt-2 flex flex-wrap gap-4 {{ actions_class }}">
+        {%- if show_secondary -%}
+          <a class="{{ secondary_button }}" href="{{ s.secondary_button_link }}">
+            {{- s.secondary_button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if s.button_label != blank -%}
+          <a class="{{ primary_button }}" href="{{ s.button_link | default: routes.all_products_collection_url }}">
+            {{- s.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture toggle_markup -%}
+    {%- if video != blank -%}
+      {%- comment -%} Pausa (WCAG 2.2.2), solo con JS: senza JS il video non parte {%- endcomment -%}
       <button
         type="button"
         data-hero-toggle
         data-label-play="{{ 'sections.hero.play_video' | t | escape }}"
         data-label-pause="{{ 'sections.hero.pause_video' | t | escape }}"
         aria-label="{{ 'sections.hero.pause_video' | t | escape }}"
-        class="absolute right-4 bottom-4 hidden size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-white js:grid md:right-6 md:bottom-6"
+        class="absolute right-4 bottom-4 hidden size-10 place-items-center rounded-round bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-white js:grid md:right-6 md:bottom-6"
       >
         {% render 'icon', name: 'pause', size: 20, class: 'group-data-paused/hero:hidden' %}
         {% render 'icon', name: 'play', size: 20, class: 'hidden translate-x-px group-data-paused/hero:block' %}
       </button>
     {%- endif -%}
-  </div>
+  {%- endcapture -%}
+
+  {%- case layout -%}
+    {%- when 'block' -%}
+      <div class="page-width grid items-center gap-10 py-12 md:grid-cols-2 md:gap-16 md:py-20">
+        <div data-hero-content class="flex flex-col gap-6 {{ horizontal_class }}">
+          {{- content_markup -}}
+        </div>
+        {%- if has_media -%}
+          <div class="relative isolate aspect-(--hero-ratio-mobile) max-h-[80svh] w-full overflow-hidden rounded-lg bg-surface card-border shadow-500 md:aspect-(--hero-ratio)">
+            <div data-hero-media class="absolute inset-0">{{ media_markup }}</div>
+            {{- toggle_markup -}}
+          </div>
+        {%- endif -%}
+      </div>
+
+    {%- when 'framed' -%}
+      <div class="page-width flex flex-col gap-8 py-12 md:gap-12 md:py-20">
+        <div data-hero-content class="flex flex-col gap-6 {{ horizontal_class }}">
+          {{- content_markup -}}
+        </div>
+        {%- if has_media -%}
+          <div class="relative isolate w-full overflow-hidden rounded-lg bg-surface card-border shadow-500 {{ height_class }}">
+            <div data-hero-media class="absolute inset-0">{{ media_markup }}</div>
+            {{- toggle_markup -}}
+          </div>
+        {%- endif -%}
+      </div>
+
+    {%- when 'split' -%}
+      {%- comment -%}
+        L'etichetta sta a cavallo della divisione, fuori dal ritaglio della foto: il testo le lascia spazio (md:pe-20).
+      {%- endcomment -%}
+      {%- liquid
+        assign split_height_class = height_class
+        if s.height == 'adapt'
+          assign split_height_class = 'min-h-[70svh]'
+        endif
+      -%}
+      <div class="grid md:grid-cols-2 {{ split_height_class }}">
+        <div class="relative min-h-[60svh] md:order-2 md:min-h-0">
+          <div data-hero-media class="absolute inset-0 overflow-hidden bg-surface">{{ media_markup }}</div>
+          {{- toggle_markup -}}
+          {%- if s.sticker != blank -%}
+            <p class="absolute top-4 left-4 z-10 max-w-48 -rotate-6 card-border bg-badge-sale px-4 py-2 text-center text-body font-semibold text-balance text-badge-sale-foreground uppercase shadow-200 md:top-1/2 md:left-0 md:-translate-x-1/2 md:-translate-y-1/2">
+              {{- s.sticker | escape -}}
+            </p>
+          {%- endif -%}
+        </div>
+        <div class="flex {{ vertical_class }}">
+          <div data-hero-content class="flex w-full flex-col gap-6 px-(--page-gutter) py-12 md:ms-auto md:max-w-[calc(var(--container-page)/2)] md:py-20 md:pe-20 {{ horizontal_class }}">
+            {{- content_markup -}}
+          </div>
+        </div>
+      </div>
+
+    {%- else -%}
+      <div class="relative isolate grid overflow-hidden {{ height_class }} {{ vertical_class }} {{ frame_class }}">
+        {%- if has_media -%}
+          {%- comment -%}
+            Il JS trasla con transform, l'ingresso usa `scale`: proprietà indipendenti, non si sovrascrivono.
+          {%- endcomment -%}
+          <div
+            data-hero-media
+            class="absolute inset-0 -z-20 bg-surface motion-safe:transition-[scale] motion-safe:duration-1600 motion-safe:ease-theme motion-safe:starting:scale-110"
+          >
+            {{- media_markup -}}
+          </div>
+
+          <div class="pointer-events-none absolute inset-0 -z-10 {{ overlay_class }}" aria-hidden="true"></div>
+
+          {%- comment -%} Sotto un header trasparente: sfumatura in alto per la leggibilità di logo e menu {%- endcomment -%}
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[calc(var(--header-height)*2)] bg-linear-to-b to-transparent under-header:block{% if s.text_color == 'dark' %} from-white/50{% else %} from-black/40{% endif %}"
+            aria-hidden="true"
+          ></div>
+        {%- endif -%}
+
+        <div
+          data-hero-content
+          class="page-width flex flex-col gap-6 py-16 under-header:pt-[calc(var(--header-height)+4rem)] md:py-24 md:under-header:pt-[calc(var(--header-height)+6rem)] {{ horizontal_class }}"
+        >
+          {{- content_markup -}}
+        </div>
+
+        {{- toggle_markup -}}
+      </div>
+  {%- endcase -%}
 </hero-banner>
 
 {%- comment -%}
-  Con un video lo script serve subito (riproduzione e pulsante di pausa). Con la sola profondità allo scroll arriva
-  dopo il load: la hero è già visibile senza JS, e i suoi moduli (Motion) non competono più con CSS, font e
-  immagine LCP (Lighthouse mobile del 2026-11-11: tre script con priorità alta nella prima ondata).
+  Con un video lo script serve subito; con la sola profondità allo scroll arriva dopo il load (CLAUDE.md → JavaScript).
 {%- endcomment -%}
 {%- if video != blank -%}
   {% render 'vite-tag-deferred', entry: 'hero.js', section_index: section.index %}
@@ -397,7 +463,40 @@
     },
     {
       "type": "select",
+      "id": "layout",
+      "label": "t:sections.main_index.settings.layout.label",
+      "info": "t:sections.main_index.settings.layout.info",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "t:sections.main_index.settings.layout.options.overlay"
+        },
+        {
+          "value": "block",
+          "label": "t:sections.main_index.settings.layout.options.block"
+        },
+        {
+          "value": "framed",
+          "label": "t:sections.main_index.settings.layout.options.framed"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.main_index.settings.layout.options.split"
+        }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "text",
+      "id": "sticker",
+      "label": "t:sections.main_index.settings.sticker.label",
+      "info": "t:sections.main_index.settings.sticker.info",
+      "visible_if": "{{ section.settings.layout == 'split' }}"
+    },
+    {
+      "type": "select",
       "id": "width",
+      "visible_if": "{{ section.settings.layout == 'overlay' }}",
       "label": "t:sections.main_index.settings.width.label",
       "options": [
         {
@@ -415,6 +514,7 @@
     {
       "type": "select",
       "id": "height",
+      "visible_if": "{{ section.settings.layout != 'block' }}",
       "label": "t:sections.main_index.settings.height.label",
       "options": [
         {
@@ -463,6 +563,7 @@
     {
       "type": "select",
       "id": "content_vertical",
+      "visible_if": "{{ section.settings.layout == 'overlay' or section.settings.layout == 'split' }}",
       "label": "t:sections.main_index.settings.content_vertical.label",
       "options": [
         {
@@ -499,7 +600,7 @@
         }
       ],
       "default": "light",
-      "visible_if": "{{ section.settings.image != blank or section.settings.video != blank }}"
+      "visible_if": "{{ section.settings.layout == 'overlay' and section.settings.image != blank or section.settings.video != blank }}"
     },
     {
       "type": "range",
@@ -511,7 +612,7 @@
       "unit": "t:sections.main_index.settings.overlay_opacity.unit",
       "default": 30,
       "info": "t:sections.main_index.settings.overlay_opacity.info",
-      "visible_if": "{{ section.settings.image != blank or section.settings.video != blank }}"
+      "visible_if": "{{ section.settings.layout == 'overlay' and section.settings.image != blank or section.settings.video != blank }}"
     },
     {
       "type": "select",
@@ -529,7 +630,7 @@
       ],
       "default": "gradient",
       "info": "t:sections.main_index.settings.overlay_style.info",
-      "visible_if": "{{ section.settings.image != blank or section.settings.video != blank }}"
+      "visible_if": "{{ section.settings.layout == 'overlay' and section.settings.image != blank or section.settings.video != blank }}"
     },
     {
       "type": "select",
@@ -553,7 +654,7 @@
       "label": "t:sections.main_index.settings.scroll_effect.label",
       "info": "t:sections.main_index.settings.scroll_effect.info",
       "default": true,
-      "visible_if": "{{ section.settings.image != blank or section.settings.video != blank }}"
+      "visible_if": "{{ section.settings.layout == 'overlay' and section.settings.image != blank or section.settings.video != blank }}"
     },
     {
       "type": "header",
@@ -608,7 +709,7 @@
     {
       "type": "header",
       "content": "t:sections.main_index.settings.header_6.content",
-      "visible_if": "{{ section.settings.image == blank and section.settings.video == blank }}"
+      "visible_if": "{{ section.settings.layout != 'overlay' or section.settings.image == blank and section.settings.video == blank }}"
     },
     {
       "type": "color_scheme",

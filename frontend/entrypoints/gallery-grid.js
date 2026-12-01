@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Griglia": piano trascinabile in due direzioni, limitato o ripetuto all'infinito.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Griglia" di gallery.js: piano trascinabile in due direzioni, limitato o ripetuto. */
 
 import {
   HORIZONTAL_KEYS,
@@ -12,7 +9,6 @@ import {
   wrapCentered,
 } from '@/scripts/gallery-arrangements.js';
 
-/** Posizione della cella `element` rispetto al centro della scena. */
 function cellPosition(element, state, layout) {
   const cell = layout.cells[element];
   let x = cell.x - state.u;
@@ -52,10 +48,8 @@ const grid = {
   plane: (ctx) => ({ rx: ctx.options.rotateX, ry: ctx.options.rotateY, rz: ctx.options.rotateZ }),
 
   /**
-   * Celle della griglia. "none": solo gli elementi, centrati, con spostamento limitato.
-   * "sequence"/"offset": un blocco di `columns` colonne (le celle vuote dell'ultima riga riprendono
-   * la sequenza dall'inizio) ripetuto finché copre la scena: il piano è infinito e ogni cella
-   * oltre la prima copia diventa un clone in gallery.js.
+   * "none": solo gli elementi, con spostamento limitato. "sequence"/"offset": blocco ripetuto finché
+   * copre la scena (piano infinito); le celle oltre la prima copia diventano cloni in gallery.js.
    */
   prepare(ctx) {
     const { count, width, height, gap, stageWidth, stageHeight, options: o } = ctx;
@@ -105,7 +99,6 @@ const grid = {
     const { x, y } = cellPosition(element, state, ctx.layout);
     let z = 0;
     if (ctx.options.bulge) {
-      // Rigonfiamento: gli elementi vicini al centro della scena si avvicinano a chi guarda
       const reach = Math.max(ctx.stageWidth, ctx.stageHeight) * 0.6;
       const falloff = 1 - (x * x + y * y) / (reach * reach);
       if (falloff > 0) z = ctx.options.bulge * falloff * falloff;

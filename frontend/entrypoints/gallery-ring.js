@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Anello": elementi lungo un arco (fino al cerchio completo) nel piano della pagina.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Anello" di gallery.js: arco (fino al cerchio) nel piano della pagina. */
 
 import { DEG, X_AXIS, autoOr, track } from '@/scripts/gallery-arrangements.js';
 
@@ -19,7 +16,6 @@ export default track({
   place(d, ctx) {
     const { radius, step } = ctx.layout;
     const angle = d * step;
-    // Centro dell'anello sopra l'elemento in primo piano (curva verso l'alto) o sotto (flip)
     const side = ctx.options.flip ? 1 : -1;
     return {
       x: radius * Math.sin(angle),

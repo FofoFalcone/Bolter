@@ -1,26 +1,8 @@
 /**
- * Anteprima rapida del prodotto — custom element <quick-view> (snippets/quick-view.liquid).
- *
- * show({ url, origin, label }) apre il <dialog> con showModal() e carica il contenuto con la Section
- * Rendering API (/products/<handle>?section_id=quick-view → sections/quick-view.liquid); nel frattempo
- * si vede lo scheletro con l'immagine della card. Dentro, <product-page> (frontend/scripts/product-page.js)
- * gestisce varianti, quantità e aggiunta al carrello come nella pagina prodotto.
- *
- * Effetto "warp": reinterpretazione originale dell'idea dell'esempio Motion+ "Warp overlay"
- * (https://motion.dev/examples/react-warp-overlay), di cui non si usa il codice.
- * - L'immagine della card (`origin`) si stacca e vola fino al riquadro media del pannello, piegandosi
- *   in prospettiva nella direzione del movimento e raddrizzandosi all'arrivo.
- * - Il pannello si espande dalla card con la stessa molla, deformato e inclinato, e si distende.
- * - Le informazioni compaiono quando il pannello è quasi in posizione; lo sfondo si scurisce.
- * - In chiusura il percorso inverso, verso la card se è ancora visibile (altrimenti dissolvenza).
+ * Anteprima rapida del prodotto: <quick-view> (snippets/quick-view.liquid). show({ url, origin, label }) apre il
+ * <dialog> e carica sections/quick-view.liquid con la Section Rendering API; dentro, <product-page> come nella
+ * pagina prodotto. Effetto "warp": idea dell'esempio Motion+ "Warp overlay", codice originale (non copiarne).
  * Molle di Motion eseguite con WAAPI (motion/mini + spring): nessun motore di animazione JS nel bundle.
- * prefers-reduced-motion: apertura e chiusura immediate.
- *
- * I contenuti restano in cache per URL finché il carrello non cambia (cart:sections-rendered, frontend/scripts/cart-api.js);
- * prefetch(url) li richiede in anticipo (es. passando sul trigger).
- * Sul link alla pagina prodotto: l'immagine principale di quella pagina parte all'intenzione di cliccare, così
- * l'immagine condivisa delle transizioni tra pagine arriva già pronta (snippets/page-transitions.liquid).
- * Caricato da snippets/quick-view.liquid con {% render 'vite-tag', entry: 'quick-view.js' %}.
  */
 
 import { animate } from 'motion/mini';
@@ -29,27 +11,25 @@ import { prefersReducedMotion } from '@/scripts/reduced-motion.js';
 import '@/scripts/product-page.js';
 
 const SECTION_ID = 'quick-view';
-// Molla senza rimbalzo (smorzamento critico): il pannello passa dalla card a quasi tutto lo schermo, e anche un
-// rimbalzo del 18% lo faceva crescere oltre la misura finale (~6px) e poi rimpicciolire, come uno scatto
+// bounce: 0: il pannello cambia molto di misura, anche un piccolo rimbalzo lo farebbe crescere oltre e poi tornare
 const OPEN_SPRING = { type: spring, visualDuration: 0.5, bounce: 0 };
 const CLOSE_TWEEN = { duration: 0.42, ease: [0.4, 0, 0.2, 1] };
 const WARP_TIMING = { duration: 0.6, times: [0, 0.35, 1], ease: 'easeOut' };
-const PERSPECTIVE = 1200; // px: distanza della camera per la piega
-const BASE_TILT = 10; // gradi: in volo il pannello è sempre un po' inclinato, come un foglio sollevato
-const DIRECTION_TILT = 22; // gradi massimi di inclinazione nella direzione del movimento
-const DIRECTION_SKEW = 8; // gradi massimi di inclinazione laterale (skew)
-// Immagine nel pannello (come in sections/quick-view.liquid): tessera intera sotto i 750px, a tutto riquadro da 750px
+const PERSPECTIVE = 1200;
+const BASE_TILT = 10;
+const DIRECTION_TILT = 22;
+const DIRECTION_SKEW = 8;
+// Uguale all'immagine di sections/quick-view.liquid
 const PANEL_IMAGE_CLASS =
   'absolute inset-x-0 top-4 mx-auto h-[calc(100%-1rem)] w-auto max-w-full rounded-lg object-contain md:inset-0 md:size-full md:rounded-none md:object-cover';
 
 const cache = new Map();
-// Il contenuto dipende dal carrello (quantità massima e unità già nel carrello, snippets/product-quantity.liquid; "Massimo
-// nel carrello" sul pulsante): dopo ogni modifica, del tema o di un'app, la copia in cache non vale più
+// Il contenuto dipende dal carrello (quantità massima, unità già nel carrello): dopo ogni modifica la cache non vale
 document.addEventListener('cart:sections-rendered', () => cache.clear());
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const centerOf = (rect) => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
 
-/** HTML della section quick-view per il prodotto `url` (una richiesta per URL; ritentata se fallisce). */
+/** Una richiesta per URL; ritentata se fallisce. */
 function load(url) {
   let request = cache.get(url);
   if (!request) {
@@ -68,11 +48,7 @@ function load(url) {
 const isOnScreen = (rect) =>
   rect.width > 0 && rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
 
-/**
- * Piega per uno spostamento da `from` a `to` (rettangoli): inclinazione di base più rotazione e skew
- * nella direzione del movimento. Restituisce il transform per `amount` 0 (piatto) … 1 (piega massima);
- * le funzioni sono sempre le stesse, così il browser le interpola.
- */
+/** Transform per `amount` 0 (piatto) … 1: stesse funzioni a ogni valore, così il browser le interpola. */
 function warp(from, to) {
   const a = centerOf(from);
   const b = centerOf(to);
@@ -87,25 +63,23 @@ function warp(from, to) {
     `skew(${kx * amount}deg, ${ky * amount}deg)`;
 }
 
-/** translate + scale che portano il rettangolo `rect` (senza trasformazioni) sul rettangolo `target`. */
 function flip(rect, target) {
   const a = centerOf(rect);
   const b = centerOf(target);
   return { translate: `${b.x - a.x}px ${b.y - a.y}px`, scale: `${target.width / rect.width} ${target.height / rect.height}` };
 }
 
-/** Raggi del riquadro `inner` dentro `outer`: arrotondati solo gli angoli che coincidono con quelli del contenitore. */
+/** Arrotonda solo gli angoli di `inner` che coincidono con quelli di `outer`. */
 function cornerRadii(inner, outer, radius) {
   const near = (a, b) => Math.abs(a - b) < 1;
   const corner = (x, y) => (near(inner[x], outer[x]) && near(inner[y], outer[y]) ? radius : '0px');
   return `${corner('left', 'top')} ${corner('right', 'top')} ${corner('right', 'bottom')} ${corner('left', 'bottom')}`;
 }
 
-/** Immagine decorativa con la stessa sorgente già caricata di `image`. */
 function copyImage(image, className) {
   const copy = new Image();
   copy.src = image.currentSrc || image.src;
-  // Proporzioni note da subito: la tessera ha già la sua misura quando si calcola dove far atterrare il volo
+  // Proporzioni note da subito: servono per calcolare dove atterra il volo
   copy.width = image.naturalWidth;
   copy.height = image.naturalHeight;
   copy.alt = '';
@@ -131,9 +105,8 @@ class QuickView extends HTMLElement {
     this.abort = new AbortController();
     const signal = this.abort.signal;
     this.addEventListener('click', this.onClick, { signal });
-    // Intenzione di aprire la pagina prodotto: pointerdown copre il tocco, che non ha un passaggio del puntatore
+    // pointerdown copre il tocco, che non ha un passaggio del puntatore
     for (const type of ['pointerover', 'pointerdown', 'focusin']) this.addEventListener(type, this.onDetailsIntent, { signal });
-    // Esc: chiusura animata invece di quella immediata del browser
     this.dialog.addEventListener('cancel', this.onCancel, { signal });
     this.dialog.addEventListener('close', this.cleanup, { signal });
   }
@@ -144,15 +117,13 @@ class QuickView extends HTMLElement {
     this.cleanup();
   }
 
-  /** Richiede in anticipo il contenuto (es. puntatore sopra il trigger). */
   prefetch(url) {
     load(url).catch(() => {});
   }
 
   /**
-   * Apre l'anteprima del prodotto `url`.
    * @param {object} options
-   * @param {string} options.url        URL del prodotto (product.url)
+   * @param {string} options.url
    * @param {HTMLElement} [options.origin]  riquadro della card da cui parte l'animazione (con la sua <img>)
    * @param {string} [options.label]    nome accessibile del dialog finché il contenuto non è caricato
    */
@@ -169,8 +140,7 @@ class QuickView extends HTMLElement {
     if (originImage && media) media.append(copyImage(originImage, PANEL_IMAGE_CLASS));
 
     this.dialog.showModal();
-    // Il dialog è largo 100vw: la posizione del pannello non cambia quando, qualche fotogramma dopo (Lenis, vedi
-    // frontend/styles/scroll-lock.css), la barra sparisce
+    // Il dialog è largo 100vw: la misura resta valida quando la barra di scorrimento sparisce qualche fotogramma dopo
     this.panelRect = this.panel.getBoundingClientRect();
     if (!prefersReducedMotion()) this.animateOpen(originImage, media);
 
@@ -179,7 +149,6 @@ class QuickView extends HTMLElement {
       .catch(() => request === this.request && this.renderError(url));
   }
 
-  /** Chiusura animata; la promise si risolve a dialog chiuso. */
   close() {
     if (!this.dialog?.open) return Promise.resolve();
     this.closing ??= this.animateClose()
@@ -188,12 +157,10 @@ class QuickView extends HTMLElement {
     return this.closing;
   }
 
-  /** Chiamata da <product-page> dopo l'aggiunta al carrello: col carrello a cassetto l'anteprima lascia il posto. */
+  /** Chiamata da <product-page>: col carrello a cassetto l'anteprima lascia il posto. */
   afterAddToCart() {
     return document.querySelector('cart-drawer') ? this.close() : Promise.resolve();
   }
-
-  /* ------------------------------------------------------------ Contenuto */
 
   render(html) {
     if (!this.dialog.open || this.closing) return;
@@ -233,8 +200,6 @@ class QuickView extends HTMLElement {
     this.content.replaceChildren(box);
   }
 
-  /* ------------------------------------------------------------ Animazioni */
-
   animateOpen(originImage, media) {
     const from = this.origin?.getBoundingClientRect();
     animate(this.backdrop, { opacity: [0, 1] }, { duration: 0.3 });
@@ -244,11 +209,10 @@ class QuickView extends HTMLElement {
       return;
     }
 
-    // Arrivo dell'immagine misurato prima di animare il pannello: dopo, le sue trasformazioni falserebbero la misura
+    // Misurato prima di animare il pannello: dopo, le sue trasformazioni falserebbero la misura
     const landing = media && this.mediaFrame(media);
     const bend = warp(from, this.panelRect);
     const start = flip(this.panelRect, from);
-    // Il pannello nasce dalla card: deformato e piegato, si distende con la molla
     const panelOpening = animate(
       this.panel,
       { translate: [start.translate, '0px 0px'], scale: [start.scale, '1 1'], transform: [bend(1), bend(0)] },
@@ -259,7 +223,7 @@ class QuickView extends HTMLElement {
 
     if (!originImage || !media) return;
     const ghost = this.createGhost(originImage, from, getComputedStyle(this.origin).borderRadius);
-    // La card "si stacca": nascosta (finché l'anteprima è aperta) appena la copia in volo è pronta
+    // La card si nasconde solo quando la copia in volo è pronta
     ghost
       .querySelector('img')
       .decode()
@@ -268,8 +232,7 @@ class QuickView extends HTMLElement {
 
     const flight = animate(ghost, { ...this.frames(from, landing.rect), borderRadius: landing.radius }, OPEN_SPRING);
     animate(ghost, { transform: [bend(0), bend(1), bend(0)] }, WARP_TIMING);
-    // La copia lascia il posto all'immagine vera a pannello fermo e sfumando: nessuno scatto anche se le due
-    // immagini non coincidono al pixel (es. ritaglio object-cover diverso tra card e anteprima)
+    // Dissolvenza a pannello fermo: le due immagini possono non coincidere al pixel (ritaglio diverso)
     Promise.all([flight, panelOpening])
       .then(() => ghost === this.ghost && animate(ghost, { opacity: [1, 0] }, { duration: 0.15, ease: 'easeOut' }))
       .catch(() => {})
@@ -280,7 +243,7 @@ class QuickView extends HTMLElement {
     if (prefersReducedMotion()) return;
     this.removeGhost();
 
-    // Rettangolo del pannello senza trasformazioni (riletto se nel frattempo è cambiata la finestra)
+    // Riletto solo senza animazioni in corso: serve il rettangolo senza trasformazioni
     if (this.panel.getAnimations().length === 0) this.panelRect = this.panel.getBoundingClientRect();
     const to = this.origin?.isConnected ? this.origin.getBoundingClientRect() : null;
     const animations = [
@@ -301,7 +264,7 @@ class QuickView extends HTMLElement {
       animate(this.panel, { opacity: 0 }, { duration: 0.2, delay: 0.12 }),
     );
 
-    // L'immagine del prodotto torna nella card (la variante scelta può averla cambiata)
+    // Torna l'immagine attuale: la variante scelta può averla cambiata
     const media = this.content.querySelector('[data-quick-view-media]');
     const image = media?.querySelector('img:last-of-type');
     const start = image?.complete ? this.mediaFrame(media) : null;
@@ -316,7 +279,6 @@ class QuickView extends HTMLElement {
     await Promise.all(animations);
   }
 
-  /** Riquadro e raggi dell'immagine nel pannello: la tessera sotto i 750px, tutto il riquadro media da 750px. */
   mediaFrame(media) {
     const image = media.querySelector('img:last-of-type');
     const rect = (image ?? media).getBoundingClientRect();
@@ -325,7 +287,6 @@ class QuickView extends HTMLElement {
     return { rect, radius: cornerRadii(rect, this.panelRect, getComputedStyle(this.panel).borderTopLeftRadius) };
   }
 
-  /** Posizione e dimensioni dell'immagine in volo, da `from` a `to`. */
   frames(from, to) {
     const a = rectFrame(from);
     const b = rectFrame(to);
@@ -349,8 +310,6 @@ class QuickView extends HTMLElement {
     this.ghost = null;
   }
 
-  /* -------------------------------------------------------------- Eventi */
-
   onClick = (event) => {
     if (event.target.closest('[data-quick-view-close], [data-quick-view-backdrop]')) this.close();
   };
@@ -360,14 +319,14 @@ class QuickView extends HTMLElement {
     this.close();
   };
 
-  /** Scarica l'immagine principale della pagina prodotto (una volta sola per variante: il template viene consumato). */
+  /** Precarica l'immagine della pagina prodotto per la transizione tra pagine; il template si consuma. */
   onDetailsIntent = (event) => {
     const part = event.target.closest?.('[data-product-part="details-link"]');
     const template = part?.querySelector('template[data-quick-view-preload]');
     if (template && event.target.closest('a')) template.replaceWith(template.content);
   };
 
-  /** Dialog chiuso (anche dal browser senza animazione): stato iniziale, card di nuovo visibile. */
+  /** Anche per la chiusura del browser senza animazione. */
   cleanup = () => {
     this.request = null;
     this.closing = null;

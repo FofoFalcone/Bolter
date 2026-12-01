@@ -1,30 +1,14 @@
 {%- comment -%}
-  Form di iscrizione alla newsletter: {% form 'customer' %} nativo (crea il cliente con accepts_marketing), funziona
-  senza JS e mantiene il controllo hCaptcha. L'esito arriva dopo il ricaricamento con il messaggio che prende il focus.
-  Usato da sections/newsletter.liquid e dal blocco "Newsletter" di sections/footer.liquid.
-
-  Va messo dentro <contact-form data-sending-label="…"> (frontend/entrypoints/contact-form.js) per lo stato di invio:
-  il pulsante ha data-contact-submit e l'etichetta data-contact-label.
-  Il consenso è una casella senza name: blocca l'invio finché non è spuntata e non aggiunge campi al cliente.
-
-  Probabile limite, non verificato su uno store: con due form 'customer' nella stessa pagina (es. la section newsletter
-  e il blocco del footer) la conferma compare in entrambi, perché l'esito sembra dipendere dalla pagina e non dal
-  singolo form.
-
-  Parametri:
-  - form_id: id del form, unico nella pagina (base degli id dei campi)
-  - tags: tag aggiunti al cliente (contact[tags])
-  - button_label: testo del pulsante (vuoto = "Iscriviti")
-  - success_message: messaggio di conferma (vuoto = testo predefinito tradotto)
-  - consent: 'checkbox' (casella obbligatoria) o 'notice' (testo informativo)
-  - class: classi del form (larghezza e allineamento)
+  Iscrizione alla newsletter con {% form 'customer' %} nativo (senza JS, hCaptcha). Va dentro <contact-form> per
+  lo stato di invio. Consenso = casella senza name: blocca l'invio senza aggiungere campi al cliente.
+  Non verificato: con due form 'customer' nella pagina la conferma potrebbe comparire in entrambi.
+  Parametri: form_id (unico), tags, button_label, success_message, consent ('checkbox'|'notice'), class.
 
   Uso: {% render 'newsletter-form', form_id: form_id, tags: s.tags, button_label: s.button_label, success_message: s.success_message, consent: s.consent, class: 'w-full max-w-lg' %}
 {%- endcomment -%}
 {%- liquid
   assign error_id = form_id | append: '-error'
 
-  # Testi svuotati dal merchant: quelli predefiniti, tradotti
   if button_label == blank
     assign button_label = 'sections.newsletter.submit' | t
   endif
@@ -68,7 +52,7 @@
       <label for="{{ form_id }}-email" class="text-body-sm font-semibold text-foreground">
         {{- 'sections.newsletter.email_label' | t -}}
       </label>
-      {%- comment -%} Campo e pulsante affiancati se il form è largo almeno 24rem (anche in una colonna stretta del footer) {%- endcomment -%}
+      {%- comment -%} @container, non md:, per la colonna stretta del footer {%- endcomment -%}
       <div class="flex flex-col gap-3 @sm:flex-row">
         <input
           id="{{ form_id }}-email"

@@ -1,14 +1,6 @@
 /*
- * Stati di caricamento, scelti in base a che cosa sta arrivando:
- *
- *   immagine            media-loading        riflesso sotto l'immagine, finché non è arrivata
- *   testo e struttura   skeleton             blocchi segnaposto con lo stesso riflesso (anteprima rapida, consigliati)
- *   azione              button[aria-busy]    tre puntini al posto dell'etichetta (components.css)
- *   pagina              navigation-progress  barra in alto se la pagina nuova tarda (scripts/loading-states.js)
- *   risultati           aria-busy + opacità  griglia di collezione e ricerca; spinner nel campo di ricerca
- *
- * Riflesso (idea dell'esempio Motion "Skeleton Shimmer", riscritto): `translate` su uno pseudo-elemento invece di
- * `background-position`, così gira sul compositor e non ridisegna a ogni fotogramma.
+ * Stati di caricamento per tipo di contenuto (elenco in CLAUDE.md).
+ * Riflesso con `translate` su uno pseudo-elemento, non `background-position`: gira sul compositor.
  */
 
 @keyframes loading-shimmer {
@@ -20,7 +12,7 @@
   }
 }
 
-/* Puntini dei pulsanti in attesa (components.css): ognuno cresce e torna, sfasato di un sesto del ciclo */
+/* Puntini dei pulsanti in attesa (components.css) */
 @keyframes button-dots {
   0%,
   100% {
@@ -53,10 +45,8 @@
 }
 
 /*
- * Contenitore di un'immagine (con overflow nascosto, posizionato). Il riflesso sta dietro l'immagine (z-index -1 nel
- * contesto creato da isolation): l'immagine resta sempre visibile e si disegna man mano che arriva, quindi niente
- * ritardi per l'LCP. Parte dopo 250ms: chi ha l'immagine in cache non lo vede mai. scripts/loading-states.js segna le
- * immagini arrivate con data-loaded: senza JS nessun riflesso. Stessi colori sopra qualsiasi palette: --color-background.
+ * Riflesso dietro l'immagine, mai sopra: nessun ritardo per l'LCP. Parte dopo 250ms, così con la cache non si vede.
+ * data-loaded lo mette scripts/loading-states.js: senza JS nessun riflesso.
  */
 @utility media-loading {
   isolation: isolate;
@@ -73,7 +63,6 @@
   }
 }
 
-/* Blocco segnaposto per testi e card in arrivo: dimensioni e forma dalle classi del markup */
 @utility skeleton {
   position: relative;
   overflow: hidden;
@@ -91,9 +80,8 @@
 }
 
 /*
- * Barra della navigazione: popover manuale (top layer), così si vede anche sopra un <dialog> aperto. Rallenta e non
- * arriva mai in fondo: non conosciamo l'avanzamento reale, sparisce quando la pagina nuova è pronta. Il filetto chiaro
- * la tiene visibile sopra la barra annunci, che può avere lo stesso colore del primario.
+ * Popover manuale (top layer): visibile anche sopra un <dialog>. Non arriva mai in fondo: l'avanzamento reale non è
+ * noto. Il filetto chiaro la stacca da una barra annunci del colore del primario.
  */
 @utility navigation-progress {
   position: fixed;

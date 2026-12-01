@@ -1,16 +1,9 @@
 /**
- * `vite build --watch` che si riavvia da solo quando cambiano gli entrypoint.
- *
- * Problema: vite-plugin-shopify calcola l'elenco degli entrypoint (frontend/entrypoints/*) all'avvio.
- * Un file aggiunto dopo non viene compilato e non finisce in snippets/vite-tag.liquid: la section che lo
- * richiama resta senza JS/CSS in silenzio (es. carrello senza cart.js → "Rimuovi" ricarica la pagina e
- * ogni rimozione aggiunge una voce alla cronologia del browser).
- *
- * Soluzione: si osserva la cartella degli entrypoint e, se l'elenco dei file cambia, si riavvia Vite.
+ * `vite build --watch` che si riavvia quando un entrypoint viene aggiunto o rimosso: vite-plugin-shopify ne fissa
+ * l'elenco all'avvio, e un file nuovo resterebbe fuori da vite-tag.liquid (section senza JS/CSS in silenzio).
  *
  * Uso: npm run watch   (argomenti extra dopo `--` passati a Vite, es. `-- --outDir .build-check`)
- *      --measure: output da produzione (minificato, senza sourcemap; mode "measure" in vite.config.js),
- *      usato da `npm run start:measure`
+ *      --measure: output minificato e senza sourcemap (mode "measure"), per `npm run start:measure`
  */
 
 import { spawn } from 'node:child_process';

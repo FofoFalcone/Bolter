@@ -1,12 +1,9 @@
 /**
  * Genera snippets/license.liquid da LICENSE e THIRD_PARTY_NOTICES.md: npm run license.
+ * Shopify carica solo le cartelle del tema: lo snippet (un commento Liquid, mai reso) porta gli avvisi MIT con
+ * il tema. Escluso da @source: il testo libero genererebbe classi Tailwind.
  *
- * Shopify carica solo le cartelle del tema, quindi i due file della radice restano nel repository e chi scarica
- * il tema dall'admin non li riceve. Lo snippet li porta nel tema come commento Liquid: non viene mai reso, non
- * pesa sulle pagine e soddisfa la condizione della licenza MIT (avviso incluso nelle copie distribuite).
- * Esclusa da @source in theme.css (il testo libero genererebbe classi Tailwind).
- *
- * Con --check non scrive: esce con codice 1 se lo snippet non corrisponde ai sorgenti (usato da prelint).
+ * --check: non scrive, esce con 1 se lo snippet non corrisponde ai sorgenti (prelint).
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

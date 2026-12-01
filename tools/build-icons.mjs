@@ -1,21 +1,10 @@
 /**
- * Genera snippets/icon.liquid (e icon-16/20/24.liquid, un file per griglia) dalle icone Heroicons elencate in
- * tools/icons.json.
+ * Genera snippets/icon.liquid e icon-16/20/24.liquid dalle icone Heroicons di tools/icons.json.
  *
  * Uso: npm run icons
- * Nel Liquid: {% render 'icon', name: 'chevron-down', size: 16, class: 'shrink-0' %}
  *
- * Nitidezza: Heroicons disegna ogni set su una griglia (16 micro, 20 mini, 24 outline/solid) e a quella misura i
- * bordi cadono su pixel interi. Ridotta (es. una 20 a 16px) l'icona finisce tra due pixel e sugli schermi a densità 1
- * si vede sgranata. Per questo la misura non va nella classe: il parametro `size` sceglie insieme il disegno e la
- * classe size-*. Sotto i 24px Heroicons esiste solo pieno, quindi le icone "outline" diventano piene a 16 e 20px
- * (stesso criterio del set ufficiale). Sopra i 24px si usa il disegno da 24.
- *
- * Un file per griglia: in un solo snippet le condizioni superavano il limite di complessità di Theme Check, e così
- * ogni render analizza solo i disegni della sua misura.
- *
- * Le icone sono inline (currentColor), con aria-hidden: il testo accessibile va fornito
- * dall'elemento che le contiene (es. un <button> con testo o aria-label).
+ * Un file per griglia: in un solo snippet le condizioni superavano il limite di complessità di Theme Check.
+ * Perché la misura passa da `size` e non dalla classe: vedi CLAUDE.md → Icone.
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -37,8 +26,7 @@ const icons = Object.entries(config)
   });
 const names = icons.map(({ name }) => name).join(', ');
 
-// Misure ammesse: valore del parametro size → griglia del disegno e classe Tailwind (scritta per intero: Tailwind legge
-// questo file generato, snippets/ è in @source)
+// Classi scritte per intero: Tailwind le legge nello snippet generato (snippets/ è in @source)
 const SIZES = [
   { size: '16', grid: 16, className: 'size-4' },
   { size: '20', grid: 20, className: 'size-5' },
@@ -55,7 +43,6 @@ function loadSvg(source) {
     .trim()
     .replace(/\s*(aria-hidden|data-slot)="[^"]*"/g, '') // evita attributi duplicati
     .replace(/>\s+</g, '><'); // una riga sola
-  // Attributi comuni sul tag <svg>; la classe (misura + parametro class) arriva da snippets/icon.liquid.
   return svg.replace(
     '<svg ',
     '<svg class="{{ icon_class }}" aria-hidden="true" focusable="false" data-icon="' + source + '" ',

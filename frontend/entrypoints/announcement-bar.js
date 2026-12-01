@@ -1,13 +1,7 @@
 /**
- * Barra annunci — custom element <announcement-bar> (sections/announcement-bar.liquid).
- * Caricato solo con più di un messaggio.
- *
- * - Rotazione "ticker": il messaggio corrente esce verso l'alto (data-state="before"), il nuovo entra dal
- *   basso (parte da "after"); con la freccia indietro la direzione si inverte. Transizioni CSS nel markup.
- * - Autoplay (data-autoplay = ms): fermo al passaggio del mouse, con il focus dentro, con la scheda in
- *   background e con prefers-reduced-motion; pulsante pausa/riproduzione (WCAG 2.2.2).
- * - Lettori di schermo: aria-live "off" mentre ruota da solo, "polite" quando l'utente lo controlla.
- * - Theme editor: selezionando un messaggio la barra lo mostra e si ferma.
+ * Barra annunci: custom element <announcement-bar> (sections/announcement-bar.liquid), caricato solo con più di
+ * un messaggio. Autoplay fermo con mouse o focus dentro, scheda in background e movimento ridotto, più pulsante di
+ * pausa (WCAG 2.2.2).
  */
 
 const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -64,7 +58,6 @@ class AnnouncementBar extends HTMLElement {
     return Boolean(this.delay) && !this.userPaused && !this.hovered && !this.focused && !document.hidden && !this.reducedMotion.matches;
   }
 
-  /** Avvia o ferma il timer e allinea pulsante pausa e aria-live allo stato. */
   update() {
     clearTimeout(this.timer);
     const playing = this.playing;
@@ -74,7 +67,7 @@ class AnnouncementBar extends HTMLElement {
     if (this.toggle) {
       this.toggle.setAttribute('aria-label', this.userPaused ? this.toggle.dataset.labelPlay : this.toggle.dataset.labelPause);
     }
-    // Messaggi annunciati solo quando cambiano per un'azione dell'utente
+    // Annunciati solo quando cambiano per un'azione dell'utente, non mentre ruotano da soli
     this.track?.setAttribute('aria-live', playing ? 'off' : 'polite');
   }
 

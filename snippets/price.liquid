@@ -1,11 +1,6 @@
 {%- comment -%}
-  Prezzo di un prodotto o di una variante (card prodotto, pagina prodotto).
-
-  Parametri:
-  - product: prodotto (obbligatorio, anche quando si passa variant)
-  - variant: variante specifica (pagina prodotto). Se assente si usa il prezzo minimo del prodotto
-    e, se le varianti hanno prezzi diversi, "A partire da".
-  - size: 'base' (default, card) o 'lg' (pagina prodotto)
+  Prezzo di un prodotto o di una variante.
+  Parametri: product (sempre), variant (assente = minimo e "A partire da"), size ('base'|'lg').
 
   Uso: {% render 'price', product: product, variant: current_variant, size: 'lg' %}
 {%- endcomment -%}
@@ -17,7 +12,7 @@
     assign unit_source = variant
     assign price_varies = false
 
-    # Opzione di acquisto scelta (parametro selling_plan dell'URL), o la prima se la variante ne richiede una
+    # Piano dall'URL, o il primo se la variante ne richiede uno
     assign selected_plan_id = product.selected_selling_plan.id
     for candidate in variant.selling_plan_allocations
       if candidate.selling_plan.id == selected_plan_id
@@ -60,7 +55,7 @@
   {%- endif -%}
   <span class="{{ price_class }} text-foreground">
     {%- if price_varies -%}
-      {%- comment -%} Prezzo formattato prima: in "t: price: price | money" money si applicherebbe al testo tradotto {%- endcomment -%}
+      {%- comment -%} Formattato prima: in "t: price: price | money" money andrebbe sul testo tradotto {%- endcomment -%}
       {%- assign formatted_price = price | money -%}
       {{ 'products.product.price.from_price' | t: price: formatted_price }}
     {%- else -%}

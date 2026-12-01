@@ -1,17 +1,9 @@
 /**
- * Avatar da cliente connesso di <shopify-account>: due correzioni che Shopify non espone (nessun part né variabile
- * per lo stato connesso), quindi un foglio adottato nello shadow root del componente.
- * - Hover: `scale: 1.05` porta il cerchio da 32 a 33,6 px e fa saltare l'iniziale. Il riscontro è il cambio di colore
- *   (variabile documentata, frontend/styles/header.css).
- * - Login con Shop: l'anello è una moneta 3D (preserve-3d, disco viola dietro con translateZ) che sfoca l'iniziale.
- *   Qui diventa piatta. Il bordo sgranato ha un'altra causa: sfondo dell'avatar, sfondo della moneta e anello finiscono
- *   sullo stesso bordo curvo, e i pixel semitrasparenti mescolano il colore scuro con il viola. Un solo disco viola con
- *   sopra quello interno, più piccolo, lascia sul bordo esterno solo il viola (scarto dal mix bianco/viola misurato il
- *   2026-11-06: da 24 a 0,25). Con la foto profilo l'anello resta quello di Shopify, sopra l'immagine.
- *   La rotazione di benvenuto (.animated) non si tocca.
- *
- * Sono classi interne e Shopify aggiorna il componente da solo: se cambiano, il foglio non ha più effetto e si torna
- * all'aspetto predefinito, senza errori. `:host` alza la specificità: l'ordine dei fogli non conta.
+ * Avatar da connesso di <shopify-account>: foglio adottato nello shadow root (nessun part né variabile per lo stato).
+ * - Hover senza `scale` (a 33,6 px l'iniziale saltava): il riscontro è il colore.
+ * - Moneta 3D del login con Shop resa piatta (sfocava l'iniziale), con un solo disco viola sotto quello interno: con
+ *   tre sfondi sullo stesso bordo curvo l'antialiasing lo sgranava. La rotazione di benvenuto (.animated) resta.
+ * Classi interne: se Shopify le cambia si torna all'aspetto predefinito, senza errori. `:host` alza la specificità.
  */
 
 const CSS = `
@@ -62,7 +54,7 @@ const CSS = `
 
 let sheet;
 
-/** Da chiamare a ogni connessione dell'header: il theme editor ricrea il componente quando ricarica la section. */
+/** A ogni connessione dell'header: il theme editor ricrea il componente. */
 export function refineAccountAvatar(root) {
   const accounts = root.querySelectorAll('shopify-account');
   if (!accounts.length) return;
