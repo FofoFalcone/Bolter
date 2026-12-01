@@ -1,15 +1,6 @@
 {%- comment -%}
-  Card di una collezione (pagina elenco collezioni, section collection-list): immagine (della collezione o del primo prodotto), titolo e numero
-  di prodotti. Tutta la card è un unico link.
-
-  Parametri:
-  - collection: collezione (obbligatorio)
-  - ratio_class: classe del rapporto d'aspetto (default aspect-square)
-  - full_width: true se la card sta in una section a tutta larghezza: aggiunge formati più grandi all'immagine
-  - sizes: attributo sizes dell'immagine
-  - show_count: true per il numero di prodotti
-  - loading: 'lazy' (default) o 'eager'
-  - fetchpriority: 'auto' (default) o 'high' per l'immagine LCP
+  Card di una collezione (elenco collezioni, collection-list): un unico link.
+  Parametri: collection, ratio_class (aspect-square), full_width, sizes, show_count, loading, fetchpriority.
 
   Uso: {% render 'collection-card', collection: collection, sizes: sizes, show_count: true %}
 {%- endcomment -%}
@@ -31,8 +22,7 @@
   class="group flex flex-col gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 >
   {%- comment -%}
-    Forma da Impostazioni tema → Stile → Forma delle immagini (snippets/head-styles.liquid): arco solo sulle immagini
-    verticali o quadrate, su un'orizzontale sarebbe un mezzo disco
+    Arco solo su immagini verticali o quadrate: su un'orizzontale sarebbe un mezzo disco
   {%- endcomment -%}
   <span
     class="media-loading relative block overflow-hidden rounded-lg bg-surface {{ ratio_class }}"

@@ -1,14 +1,8 @@
 /*
- * Collage (sections/collage.liquid): animazioni guidate dallo scroll, solo CSS (animation-timeline: view(), sul
- * compositor, nessun JS). Partono quando il collage entra nello schermo e finiscono quando esce: si muovono solo
- * mentre la pagina scorre, quindi non c'è movimento continuo da mettere in pausa (WCAG 2.2.2).
- * Dove le scroll timeline non sono supportate, o con movimento ridotto, il collage è statico.
- *
- * - collage__drift: parallasse delle tessere (--drift diverso per tessera). Su un contenitore interno: l'ingresso
- *   (data-animate-stagger) scrive `translate` inline sulla tessera, e un'animazione CSS sullo stesso elemento lo
- *   sostituirebbe.
- * - collage__spin: il bollino tondo ruota di mezzo giro.
- * - collage__sway: l'etichetta oscilla di qualche grado.
+ * Collage (sections/collage.liquid): animazioni legate allo scroll, solo CSS. Si muovono solo mentre la pagina
+ * scorre, quindi nessuna pausa da offrire (WCAG 2.2.2).
+ * collage__drift sta su un contenitore interno: l'ingresso (data-animate-stagger) scrive `translate` inline sulla
+ * tessera, e un'animazione sullo stesso elemento lo sostituirebbe.
  */
 @layer components {
   @media (prefers-reduced-motion: no-preference) {

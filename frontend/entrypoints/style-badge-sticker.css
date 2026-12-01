@@ -1,8 +1,6 @@
 /*
- * Impostazioni tema → Stile → Forma dei badge → "Adesivo" (badge di snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
- *
- * Adesivo inclinato con contorno e ombra piena nel colore del testo del badge (neo-brutalista). Colori dello schema.
+ * Impostazioni tema → Stile → Forma dei badge → "Adesivo" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  */
 @layer theme, base, components, utilities;
 

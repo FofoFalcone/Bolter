@@ -1,10 +1,6 @@
 {%- comment -%}
-  Ritiro in negozio. Non si aggiunge dal theme editor (niente preset): viene renderizzata con la Section Rendering API
-  all'URL della variante, /variants/<id>/?section_id=pickup-availability (frontend/scripts/pickup-availability.js).
-  In questo contesto esiste product_variant, non product: il titolo del prodotto lo inserisce il JS.
-
-  Riepilogo con la sede più vicina (la prima dell'elenco) e <dialog> nativo con tutte le sedi.
-  store_availability.available e pick_up_time comprendono già i trasferimenti tra sedi.
+  Ritiro in negozio: solo Section Rendering su /variants/<id>/ (frontend/scripts/pickup-availability.js), niente
+  preset. Qui esiste product_variant, non product: il titolo del prodotto lo inserisce il JS.
 {%- endcomment -%}
 {%- assign pick_up_availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
 

@@ -1,16 +1,11 @@
 {%- comment -%}
-  Barra annunci sopra l'header (solo nel gruppo header). Messaggi = theme blocks blocks/_announcement.liquid.
-  - Un messaggio: barra statica, nessun JS.
-  - Più messaggi: rotazione "ticker" (esce verso l'alto, il nuovo entra dal basso) con frecce e pausa
-    (WCAG 2.2.2), ferma al passaggio del mouse, con il focus dentro e con prefers-reduced-motion.
-    JS: frontend/entrypoints/announcement-bar.js (caricato solo in questo caso).
-  - Nessuna ombra né bordo: la barra si appoggia all'header, che ha già il suo bordo.
+  Barra annunci (gruppo header), messaggi = theme blocks blocks/_announcement.liquid.
+  JS frontend/entrypoints/announcement-bar.js solo con più messaggi (rotazione con pausa, WCAG 2.2.2).
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign count = section.blocks.size
 
-  # Solo chiari o scuri (scelta dell'utente del 2026-11-11: tolta l'opzione verde per le promozioni)
   case s.style
     when 'light'
       assign style_class = 'bg-surface text-foreground'

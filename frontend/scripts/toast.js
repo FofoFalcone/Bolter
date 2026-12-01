@@ -1,14 +1,8 @@
 /**
- * Toast: riscontro breve di un'azione che non ha un punto proprio dove mostrarlo. Markup in snippets/toast.liquid.
- * Gli errori di un campo o di una riga restano accanto al campo o alla riga: qui solo ciò che non ha un posto vicino.
- *
- * - Uno alla volta: uno nuovo sostituisce il precedente.
- * - popover="manual" (top layer, nessuna chiusura con un clic fuori). Dentro un <dialog> modale va inserito nel dialog:
- *   fuori sarebbe inerte, quindi non cliccabile e non annunciato. Lì sta in alto, per non coprire i pulsanti d'azione.
- * - Conferme: spariscono dopo 5 s, con il timer fermo sotto il puntatore o col focus dentro. Errori: restano finché non
- *   vengono chiusi (WCAG 2.2.1).
- * - Lettori di schermo: regione sr-only riempita dopo l'inserimento (una regione live nata già piena spesso non viene
- *   letta); il testo visibile è aria-hidden e non viene letto due volte.
+ * Toast (snippets/toast.liquid) per esiti senza un posto vicino; uno alla volta, popover="manual". Con un <dialog>
+ * modale aperto va dentro il dialog (fuori sarebbe inerte), in alto per non coprirne i pulsanti. Gli errori restano
+ * finché non vengono chiusi (WCAG 2.2.1). La regione sr-only si riempie dopo l'inserimento: nata piena spesso non
+ * viene letta. API: showToast, showCartAddedToast, showCartUpdatedToast.
  */
 
 import { animate } from 'motion/mini';
@@ -34,9 +28,8 @@ function hide(toast) {
 }
 
 /**
- * @param {string} message
  * @param {{ tone?: 'success' | 'error', action?: { label: string, href: string, onSelect?: () => void } }} [options]
- *   `action.onSelect`: al posto della navigazione (es. aprire il cassetto). Ctrl/Cmd/Maiusc+clic seguono comunque il link.
+ *   `action.onSelect` sostituisce la navigazione (Ctrl/Cmd/Maiusc+clic seguono comunque il link).
  */
 export function showToast(message, { tone = 'success', action = null } = {}) {
   const template = getTemplate();
@@ -97,7 +90,7 @@ export function showToast(message, { tone = 'success', action = null } = {}) {
   }
 }
 
-/** Prodotto aggiunto quando non c'è un cassetto che lo mostri (carrello "Pagina"): conferma con il link al carrello. */
+/** Prodotto aggiunto senza un cassetto che lo mostri. */
 export function showCartAddedToast() {
   const data = getTemplate()?.dataset;
   if (!data) return;
@@ -105,9 +98,8 @@ export function showCartAddedToast() {
 }
 
 /**
- * Carrello cambiato da un agente o da un'app (Shopify.actions.updateCart) mentre il carrello non è in vista: il
- * cliente vede cosa è successo nella sua scheda. "Vai al carrello" apre il cassetto se c'è, altrimenti la pagina.
- * @param {{ open: () => void } | null} [drawer] il <cart-drawer>, se il carrello è a cassetto
+ * Carrello cambiato da Shopify.actions.updateCart fuori vista.
+ * @param {{ open: () => void } | null} [drawer] <cart-drawer> da aprire al posto della pagina carrello
  */
 export function showCartUpdatedToast(drawer = null) {
   const data = getTemplate()?.dataset;

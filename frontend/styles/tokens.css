@@ -1,17 +1,8 @@
 /*
- * Design token del tema (Tailwind CSS v4, configurazione CSS-first).
- *
- * Fonte: Simple Design System (Figma Community), file
- * https://www.figma.com/design/HReSVIoQDNA6ZLlMs6Biho — pagina "Foundations".
- * I nomi Figma originali sono indicati nei commenti (sds-…).
- *
- * Ogni variabile:
- * - genera le utility corrispondenti (es. --color-primary → bg-primary, text-primary, border-primary);
- * - è disponibile come custom property su :root anche nel CSS delle section.
- * `static` le emette sempre, anche se nessuna utility le usa.
- *
- * Spaziature: la scala SDS (4, 8, 12, 16, 24, 32, 64, 96, 160 px) coincide con quella di Tailwind
- * (--spacing: 0.25rem → p-1, p-2, p-3, p-4, p-6, p-8, p-16, p-24, p-40): nessun token custom.
+ * Design token: Simple Design System, https://www.figma.com/design/HReSVIoQDNA6ZLlMs6Biho ("Foundations").
+ * Nei commenti il nome Figma originale (sds-…).
+ * `static` emette le variabili su :root anche se nessuna utility le usa (servono al CSS delle section).
+ * Spaziature: la scala SDS coincide con quella di Tailwind, nessun token custom.
  */
 
 @theme static {
@@ -60,7 +51,7 @@
   --color-danger-surface: #fee9e7; /* sds-color-background-danger-tertiary */
   --color-danger-foreground: #900b09; /* sds-color-text-danger-default */
 
-  /* Ruoli degli schemi di colori (non nel SDS): valori SDS equivalenti, ricalcolati sotto */
+  /* Ruoli degli schemi (non nel SDS): valori SDS equivalenti, ricalcolati sotto */
   --color-headings: #1e1e1e; /* titoli */
   --color-card: #ffffff; /* sfondo delle card con riquadro */
   --color-card-foreground: #1e1e1e;
@@ -78,18 +69,14 @@
   --color-scrim: #ffffffcc; /* sds-color-background-utilities-scrim */
 
   /* ---------- Tipografia ---------- */
-  /* Famiglie: impostate dal merchant (Impostazioni tema → Tipografia, default Inter), vedi layout/theme.liquid */
+  /* Famiglie dal merchant (snippets/theme-fonts.liquid) */
   --font-sans: var(--font-body-family, 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
   --font-heading: var(--font-heading-family, var(--font-sans));
   --font-mono: 'Roboto Mono', ui-monospace, monospace; /* sds-typography-family-mono */
 
   /*
-   * Scala SDS (sostituisce text-xs…text-9xl di Tailwind): text-title-hero, text-heading, text-body…
-   * I quattro formati dei titoli si moltiplicano per --heading-scale (Impostazioni tema → Tipografia, stampata da
-   * snippets/head-styles.liquid; 1 se manca). Testo, sottotitoli piccoli e codice non cambiano.
-   * Peso dei titoli = quello scelto nel font dei titoli (--font-heading-weight, snippets/theme-fonts.liquid): il tema
-   * carica solo quel peso, e un 700 imposto a un serif scelto a 400 diventerebbe un grassetto simulato dal browser.
-   * text-heading resta al massimo 600, come nel SDS.
+   * Peso dei titoli = quello del font scelto (--font-heading-weight): il tema carica solo quel peso, un 700 fisso
+   * diventerebbe un grassetto simulato. text-heading al massimo 600, come nel SDS.
    */
   --text-*: initial;
   --text-title-hero: calc(4.5rem * var(--heading-scale, 1)); /* Title Hero 72/1.2 bold */
@@ -115,23 +102,23 @@
   --text-code: 1rem; /* Body Code 16/1.3 mono */
   --text-code--line-height: 1.3;
 
-  /*
-   * ---------- Raggi (sds-size-radius-*) ----------
-   * Moltiplicati per --radius-scale (Impostazioni tema → Stile → Angoli: 0, 0.5, 1, 1.5; 1 = SDS).
-   */
+  /* ---------- Raggi (sds-size-radius-*, × --radius-scale) ---------- */
   --radius-*: initial;
   --radius-sm: calc(0.25rem * var(--radius-scale, 1)); /* 100 = 4px */
   --radius-md: calc(0.5rem * var(--radius-scale, 1)); /* 200 = 8px */
   --radius-lg: calc(1rem * var(--radius-scale, 1)); /* 400 = 16px */
   --radius-xl: calc(1.5rem * var(--radius-scale, 1)); /* xl = 24px */
-  /* Forma dei pulsanti (Impostazioni tema → Pulsanti, --button-radius dal layout) → rounded-button */
   --radius-button: var(--button-radius, 9999px);
+  /*
+   * Controlli tondi (campioni, pallini, contatori…): squadrati con lo stile Graphic. rounded-full solo dove il
+   * cerchio è il disegno (collage, shop-the-look, spinner).
+   */
+  --radius-round: var(--round-radius, 9999px);
 
   /*
    * ---------- Ombre (SDS Drop Shadow 100–600) ----------
-   * Il valore SDS è il ripiego di --style-shadow-*: Impostazioni tema → Stile → Ombre le sostituisce con "nessuna" o
-   * "nette" (snippets/head-styles.liquid). Con var() nel token le utility shadow-* leggono la variabile invece di
-   * copiare il valore (verificato sul CSS compilato da Tailwind v4).
+   * SDS come ripiego di --style-shadow-* (stile del merchant). Con var() nel token le utility shadow-* leggono la
+   * variabile, ma non accettano un colore (shadow-black/20).
    */
   --shadow-*: initial;
   --shadow-100: var(--style-shadow-100, 0 1px 4px 0 #0c0c0d0d);
@@ -142,38 +129,24 @@
   --shadow-600: var(--style-shadow-600, 0 16px 32px -8px #0c0c0d66);
 
   /* ---------- Movimento ---------- */
-  /* Ease-out del tema (= DEFAULTS.ease in frontend/scripts/animations.js) → utility ease-theme */
+  /* = DEFAULTS.ease in frontend/scripts/animations.js */
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---------- Layout ---------- */
-  /* Breakpoint allineati ai componenti: md = 750px, lg = 990px */
+  /* md = 750px, lg = 990px */
   --breakpoint-md: 46.875rem;
   --breakpoint-lg: 61.875rem;
 
-  /*
-   * Larghezza massima del contenuto → max-w-page, utility page-width. Il valore reale viene da Impostazioni tema →
-   * Layout (snippets/head-styles.liquid); una section a tutta larghezza ridefinisce entrambe le variabili sul suo
-   * wrapper (snippets/section-width.liquid).
-   */
+  /* Valore reale da snippets/head-styles.liquid; section a tutta larghezza: snippets/section-width.liquid */
   --container-page: 80rem;
-  /* Margine laterale del contenuto */
   --page-gutter: 1.5rem;
 }
 
 /*
- * Colori derivati dai quattro colori di base (background, foreground, primary, primary-foreground):
- * sono obbligatori in ogni schema di colori (Impostazioni tema → Colori, schema della pagina stampato da
- * snippets/head-styles.liquid) e il resto si adatta. I valori in @theme sopra restano il riferimento SDS e
- * registrano le utility: le percentuali qui riproducono l'SDS con lo schema predefinito.
- *
- * Gli altri colori dello schema (titoli, bordi, pulsante secondario, card, badge, campi) sono facoltativi: arrivano
- * come --scheme-* (snippets/color-scheme-vars.liquid, `initial` se vuoti) e, se mancano, vale il calcolo qui sotto.
- *
- * Una section con uno schema diverso da quello della pagina (snippets/section-colors.liquid) ridefinisce i colori
- * sul suo wrapper con un {% style %}: serve ricalcolare lì anche i derivati, perché una custom property con var() si
- * risolve sull'elemento che la dichiara e i figli ereditano il valore già calcolato. Il selettore riconosce il
- * <style data-shopify> figlio diretto del wrapper. Stesso motivo per le card (utility card-colors, utilities.css):
- * dentro una card bordi, testi attenuati, badge e titoli si ricalcolano sui colori della card.
+ * Derivati dai quattro colori obbligatori dello schema; le percentuali riproducono l'SDS con lo schema predefinito.
+ * I colori facoltativi arrivano come --scheme-* (`initial` se vuoti → vale il calcolo).
+ * Ridichiarati sulle section con un proprio schema (<style data-shopify> figlio diretto) e sulle card: una custom
+ * property con var() si risolve dove è dichiarata e i figli ereditano il valore già calcolato.
  */
 :root,
 .shopify-section:has(> style[data-shopify]),
@@ -182,9 +155,8 @@
   --color-surface-hover: color-mix(in srgb, var(--color-foreground) 11%, var(--color-background));
   --color-surface-strong: color-mix(in srgb, var(--color-foreground) 17%, var(--color-background));
   /*
-   * Quota di testo calcolata per ogni schema in snippets/color-scheme-vars.liquid: --muted-mix dà almeno 4.5:1 anche
-   * su bg-surface, --strong-mix almeno 3:1 per i bordi dei controlli. Una percentuale fissa (65%) bastava su bianco e
-   * nero ma scendeva a 3-4:1 su fondi di tono medio o saturi. 65% e 61.3% (SDS) se lo schema non le stampa.
+   * --muted-mix (4.5:1 su bg-surface) e --strong-mix (3:1) calcolati per schema in color-scheme-vars: una
+   * percentuale fissa non regge il contrasto su fondi medi o saturi.
    */
   --color-muted: color-mix(in srgb, var(--color-foreground) var(--muted-mix, 65%), var(--color-background));
   --color-subtle: color-mix(in srgb, var(--color-foreground) 34%, var(--color-background));
@@ -214,9 +186,7 @@
   --color-scrim: color-mix(in srgb, var(--color-background) 80%, transparent);
 }
 
-/*
- * Colori delle card: fuori da .card-colors, che li usa come sfondo e testo (lì sarebbero un riferimento circolare).
- */
+/* Fuori da .card-colors, che li usa come sfondo e testo: lì sarebbero circolari */
 :root,
 .shopify-section:has(> style[data-shopify]) {
   --color-card: var(--scheme-card, var(--color-background));
@@ -227,14 +197,11 @@
   --transition-base: 200ms ease;
 
   /*
-   * Altezza dell'header, misurata da frontend/scripts/header.js (hero "Tutto lo schermo", header trasparente).
-   * Valori iniziali = altezze del markup (h-18 / md:min-h-20 + bordo di 1px), così al primo rendering non
-   * c'è salto di layout; con un logo più alto il JS corregge.
-   * header.js ripete questi valori e il breakpoint (HEADER_HEIGHT_DEFAULT, HEADER_HEIGHT_WIDE_QUERY) per non
-   * scrivere la variabile quando coincide: se li cambi qui, cambiali anche lì, o l'altezza misurata può non arrivare.
+   * Misurata da header.js; il valore iniziale = altezza del markup (niente salto al primo rendering). Valori e
+   * breakpoint ripetuti in header.js (HEADER_HEIGHT_DEFAULT, HEADER_HEIGHT_WIDE_QUERY): cambiali insieme.
    */
   --header-height: calc(4.5rem + 1px);
-  /* Bordo inferiore dell'header nella viewport: header.js lo imposta su <site-header> all'apertura dei pannelli e del cassetto mobile */
+  /* Impostato da header.js su <site-header> all'apertura dei pannelli */
   --header-bottom: var(--header-height);
 }
 

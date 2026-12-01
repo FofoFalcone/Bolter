@@ -1,16 +1,1 @@
-/*
- * Impostazioni tema → Stile → Testi delle card prodotto → "Centrati" (snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
- */
-@layer theme, base, components, utilities;
-
-@layer utilities {
-  .card-info[data-card-info='center'] {
-    align-items: center;
-    text-align: center;
-  }
-
-  .card-info[data-card-info='center'] .flex {
-    justify-content: center;
-  }
-}
+@layer theme,base,components;@layer utilities{.card-info[data-card-info=center]{text-align:center;align-items:center}.card-info[data-card-info=center] .flex{justify-content:center}}

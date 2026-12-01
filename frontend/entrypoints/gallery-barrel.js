@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Cilindro": elementi sulla superficie di un cilindro orizzontale o verticale.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Cilindro" di gallery.js: elementi su un cilindro orizzontale o verticale. */
 
 import { DEG, TAU, X_AXIS, Y_AXIS, autoOr, track } from '@/scripts/gallery-arrangements.js';
 

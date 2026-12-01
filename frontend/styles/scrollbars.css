@@ -1,19 +1,9 @@
 /*
- * Barre di scorrimento nei colori dello schema, al posto di quelle di sistema (grigie anche su uno schema scuro o
- * colorato, e larghe 17px dentro cassetti e pannelli su Windows).
- *
- * Solo le proprietà standard (scrollbar-color, scrollbar-width): niente ::-webkit-scrollbar. Chrome lo ignora già
- * quando ci sono le standard, e su Safari renderebbe sempre visibili le barre sovrapposte di macOS (che compaiono
- * solo mentre si scorre). Safari senza scrollbar-color tiene le sue.
- *
- * Colori: scrollbar-color si eredita, ma var() si risolve sull'elemento che la dichiara: va ripetuta dove lo schema
- * ricalcola i derivati (stessi selettori di tokens.css), altrimenti dentro una section scura resterebbe la barra
- * della pagina. Cursore = border-strong (almeno 3:1 sullo sfondo, come i bordi dei controlli), binario trasparente:
- * negli angoli arrotondati di un pannello non resta un rettangolo grigio tagliato.
- *
- * Larghezza: sottile nei contenitori interni (non si eredita, quindi selettore universale, che non pesa sulla
- * specificità). La pagina tiene la larghezza normale: è più facile da prendere col mouse, e --scrollbar-width
- * (frontend/scripts/scrollbar-width.js) continua a misurarla. Le utility [scrollbar-width:none|thin] vincono.
+ * Niente ::-webkit-scrollbar: su Safari renderebbe sempre visibili le barre sovrapposte di macOS.
+ * scrollbar-color si eredita ma var() si risolve dove è dichiarata: ripetuta dove lo schema ricalcola i derivati
+ * (stessi selettori di tokens.css). Binario trasparente: niente rettangolo negli angoli arrotondati.
+ * scrollbar-width non si eredita (da qui *); la pagina resta larga, più facile col mouse e misurata da
+ * scrollbar-width.js.
  */
 
 @layer base {

@@ -1,16 +1,8 @@
 {%- comment -%}
-  Invio del buono regalo a un'altra persona (dentro il form di un prodotto gift card). Nomi dei campi e limiti dalla
-  documentazione Shopify: email obbligatoria, nome fino a 255 caratteri, messaggio fino a 200, invio programmato fino a
-  90 giorni. La convalida di Shopify non funziona con il pagamento rapido: product-buy-buttons lo nasconde sui buoni.
-
-  - Senza JS: i campi sono visibili, la casella è disattivata e il campo nascosto vale "if_present" (i dati si inviano
-    solo se compilati).
-  - Con JS (frontend/scripts/product-page.js, syncRecipient): la casella apre i campi, che restano disattivati finché è
-    spenta, così non partono dati per sbaglio; si aggiunge il fuso orario del cliente per la data di invio.
-
-  Parametri:
-  - form: oggetto form del tag {% form 'product' %} (per gli errori senza JS)
-  - section_id: id della section (obbligatorio)
+  Destinatario del buono regalo, dentro il form prodotto; nomi e limiti dei campi dalla documentazione Shopify.
+  Senza JS il flag vale "if_present" (si invia solo se compilato); con JS i campi restano disattivati finché la
+  casella è spenta, così non partono dati per sbaglio.
+  Parametri: form (errori senza JS), section_id.
 
   Uso: {% render 'gift-card-recipient-form', form: form, section_id: section_id %}
 {%- endcomment -%}
@@ -18,7 +10,7 @@
   assign flag_name = 'properties[__shopify_send_gift_card_to_recipient]'
   assign today_seconds = 'now' | date: '%s'
   assign today = today_seconds | date: '%Y-%m-%d'
-  # 90 giorni in secondi: limite indicato da Shopify per l'invio programmato
+  # 90 giorni: limite di Shopify per l'invio programmato
   assign last_day = today_seconds | plus: 7776000 | date: '%Y-%m-%d'
 -%}
 {%- capture field_class -%}
