@@ -1,0 +1,20 @@
+{%- comment -%}
+  Risposta della Product Recommendations API (intent complementary) per il blocco "Accessori" di main-product:
+  solo le righe, richieste da frontend/scripts/product-addons.js. Niente preset: non si aggiunge dall'editor.
+  Il limite arriva dall'URL (parametro limit dell'API).
+{%- endcomment -%}
+<ul class="flex flex-col gap-2" role="list" data-addons-list>
+  {%- if recommendations.performed? -%}
+    {%- for addon in recommendations.products -%}
+      {% render 'product-addon', product: addon, id_prefix: 'Addon' %}
+    {%- endfor -%}
+  {%- endif -%}
+</ul>
+
+{% schema %}
+{
+  "name": "t:sections.product_addons.name",
+  "tag": "div",
+  "class": "section-product-addons"
+}
+{% endschema %}
