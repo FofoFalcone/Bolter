@@ -2,24 +2,42 @@
   Opzioni prodotto come radio, solo con JS: non sono campi del form (senza JS resta il <select> di
   product-buy-buttons). Cambio variante in frontend/scripts/product-page.js; data-product-url = combined listing.
   Ogni input+label ha un contenitore proprio, così peer-checked: non tocca le altre etichette.
-  Parametri: product, section_id, attributes.
+  Parametri: product, section_id, attributes, card_options ('*' = tutte, oppure nomi separati da virgola:
+  opzioni mostrate come card con immagine, prezzo e risparmio della variante; assente = nessuna).
 
   Uso: {% render 'product-variant-picker', product: product, section_id: section.id %}
 {%- endcomment -%}
 {%- unless product.has_only_default_variant -%}
   {%- liquid
     assign color_names = settings.product_card_swatch_options | downcase | split: ','
+    assign card_names = card_options | downcase | split: ','
     assign unavailable_label = 'products.product.unavailable' | t
+    assign sold_out_label = 'products.product.sold_out' | t
   -%}
   <div class="hidden flex-col gap-5 js:flex" data-product-part="variant-picker" {{ attributes }}>
     {%- for option in product.options_with_values -%}
       {%- liquid
+        assign option_name = option.name | downcase | strip
+        assign use_cards = false
+        if card_options == '*'
+          assign use_cards = true
+        else
+          for card_name in card_names
+            assign wanted_card = card_name | strip
+            if wanted_card != blank and option_name == wanted_card
+              assign use_cards = true
+              break
+            endif
+          endfor
+        endif
+
         assign use_swatches = false
         assign swatch_count = option.values | map: 'swatch' | compact | size
-        if swatch_count > 0
+        if use_cards
+          # Le card mostrano già l'immagine della variante
+        elsif swatch_count > 0
           assign use_swatches = true
         else
-          assign option_name = option.name | downcase | strip
           for color_name in color_names
             # Nome diverso dalla variabile del ciclo (CLAUDE.md → Convenzioni Liquid)
             assign wanted = color_name | strip
@@ -35,7 +53,7 @@
           {{- option.name | escape -}}:
           <span class="font-normal text-foreground/80">{{ option.selected_value | escape }}</span>
         </legend>
-        <div class="flex flex-wrap {% if use_swatches %}gap-3{% else %}gap-2{% endif %}">
+        <div class="{% if use_cards %}grid grid-cols-1 gap-3{% elsif use_swatches %}flex flex-wrap gap-3{% else %}flex flex-wrap gap-2{% endif %}">
           {%- for value in option.values -%}
             {%- liquid
               capture input_id
@@ -68,7 +86,56 @@
                   checked
                 {% endif %}
               >
-              {%- if swatch_background -%}
+              {%- if use_cards -%}
+                {%- liquid
+                  # Variante di questo valore con le altre opzioni già scelte (vuota se la combinazione non esiste)
+                  assign card_variant = value.variant
+                  assign card_media = card_variant.featured_media | default: value.swatch.image
+                  assign card_saving = 0
+                  if card_variant.compare_at_price > card_variant.price
+                    assign card_saving = card_variant.compare_at_price | minus: card_variant.price | times: 100 | divided_by: card_variant.compare_at_price
+                  endif
+                -%}
+                <label
+                  for="{{ input_id }}"
+                  class="relative flex min-h-11 cursor-pointer items-center gap-4 rounded-lg border border-border-strong bg-background p-3 text-start text-foreground transition-[border-color,box-shadow,scale] duration-150 hover:border-foreground motion-safe:active:scale-[0.99] peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary motion-reduce:transition-none"
+                >
+                  {%- if card_media -%}
+                    <span class="size-16 shrink-0 overflow-hidden rounded-md bg-surface{% unless value.available %} opacity-60{% endunless %}">
+                      {{-
+                        card_media
+                        | image_url: width: 128
+                        | image_tag: widths: '64, 128', sizes: '64px', loading: 'lazy', alt: '', class: 'size-full object-cover'
+                      -}}
+                    </span>
+                  {%- endif -%}
+                  <span class="flex min-w-0 flex-1 flex-col gap-1">
+                    <span class="text-body font-semibold text-pretty">{{ value | escape }}</span>
+                    {%- if card_variant != blank -%}
+                      <span class="flex flex-wrap items-baseline gap-x-2 text-body-sm">
+                        {%- if value.available -%}
+                          <span class="font-semibold">{{ card_variant.price | money }}</span>
+                          {%- if card_saving > 0 -%}
+                            <s class="text-muted">
+                              <span class="sr-only">{{ 'products.product.price.regular' | t }}</span>
+                              {{ card_variant.compare_at_price | money }}
+                            </s>
+                          {%- endif -%}
+                        {%- else -%}
+                          <span class="text-muted">{{ sold_out_label }}</span>
+                        {%- endif -%}
+                      </span>
+                    {%- elsif value.available == false -%}
+                      <span class="text-body-sm text-muted">{{ unavailable_label }}</span>
+                    {%- endif -%}
+                  </span>
+                  {%- if card_saving > 0 and value.available -%}
+                    <span class="shrink-0 self-start rounded-button bg-badge-sale px-2 py-1 text-body-sm font-semibold text-badge-sale-foreground">
+                      {{- 'products.product.save_percent' | t: percent: card_saving -}}
+                    </span>
+                  {%- endif -%}
+                </label>
+              {%- elsif swatch_background -%}
                 {%- comment -%} 44px: area di tocco minima {%- endcomment -%}
                 <label
                   for="{{ input_id }}"
