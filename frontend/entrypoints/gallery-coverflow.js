@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Coverflow": elemento centrale frontale, laterali ruotati e affiancati.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Coverflow" di gallery.js: centrale frontale, laterali ruotati e affiancati. */
 
 import { X_AXIS, clamp, track } from '@/scripts/gallery-arrangements.js';
 
@@ -16,8 +13,8 @@ export default track({
   },
   place(d, ctx) {
     const o = ctx.options;
-    const near = clamp(d, -1, 1); // tratto tra l'elemento centrale e i primi laterali
-    const side = d - near; // oltre: elementi laterali affiancati
+    const near = clamp(d, -1, 1);
+    const side = d - near;
     return {
       x: (near * o.center + side * o.spread) * ctx.width,
       // -|side| px: tra elementi laterali sovrapposti, il più vicino al centro resta davanti

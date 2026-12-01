@@ -1,21 +1,8 @@
 {%- comment -%}
-  Selettore delle opzioni prodotto (pagina prodotto, anteprima rapida): un gruppo di radio per opzione.
-  Solo con JS: i radio non sono campi del form, <product-page> (frontend/scripts/product-page.js) richiede
-  la section con `option_values` e sostituisce le parti [data-product-part]. Senza JS resta il <select>
-  dello snippet product-buy-buttons.
-  Ogni coppia input+label è in un contenitore proprio, così peer-checked: non tocca le altre etichette.
-
-  - Swatch (campioni): per l'opzione con colori o immagini collegati in Shopify (`product_option_value.swatch`,
-    metafield di categoria) o, in mancanza, con uno dei nomi in Impostazioni tema → Card prodotto → "Opzioni con
-    campione immagine" (immagine della variante come campione). Un valore senza campione resta un chip di testo.
-  - Combined listings: il valore che appartiene a un altro prodotto porta `data-product-url`
-    (`product_option_value.product_url`): product-page.js carica quel prodotto al posto di quello attuale.
-  - Valori non disponibili: barrati (chip) o con una diagonale (swatch), sempre selezionabili e annunciati.
-
-  Parametri:
-  - product: prodotto (obbligatorio)
-  - section_id: id della section, per id e name univoci (obbligatorio)
-  - attributes: attributi extra sul contenitore (es. block.shopify_attributes)
+  Opzioni prodotto come radio, solo con JS: non sono campi del form (senza JS resta il <select> di
+  product-buy-buttons). Cambio variante in frontend/scripts/product-page.js; data-product-url = combined listing.
+  Ogni input+label ha un contenitore proprio, così peer-checked: non tocca le altre etichette.
+  Parametri: product, section_id, attributes.
 
   Uso: {% render 'product-variant-picker', product: product, section_id: section.id %}
 {%- endcomment -%}
@@ -34,8 +21,7 @@
         else
           assign option_name = option.name | downcase | strip
           for color_name in color_names
-            # Variabile diversa da quella del ciclo: con `assign color_name = color_name | strip` la variabile del
-            # ciclo (scope interno) nascondeva quella assegnata e "Color", dopo la virgola, non veniva mai trovato.
+            # Nome diverso dalla variabile del ciclo (CLAUDE.md → Convenzioni Liquid)
             assign wanted = color_name | strip
             if wanted != blank and option_name == wanted
               assign use_swatches = true
@@ -83,13 +69,10 @@
                 {% endif %}
               >
               {%- if swatch_background -%}
-                {%- comment -%}
-                  Campione: 44px (area di tocco minima); selezionato = anello scuro staccato dal bordo, focus da
-                  tastiera = anello primary più distante. Non disponibile: diagonale (clippata dal cerchio).
-                {%- endcomment -%}
+                {%- comment -%} 44px: area di tocco minima {%- endcomment -%}
                 <label
                   for="{{ input_id }}"
-                  class="relative block size-11 cursor-pointer overflow-hidden rounded-full border border-border-strong [background:var(--swatch)_center/cover_no-repeat] transition-[outline-color,outline-offset,scale] duration-150 hover:outline-2 hover:outline-offset-2 hover:outline-border-strong motion-safe:active:scale-90 peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary motion-reduce:transition-none{% unless value.available %} opacity-60 after:absolute after:top-1/2 after:left-1/2 after:h-0.5 after:w-[150%] after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-foreground/80{% endunless %}"
+                  class="relative block size-11 cursor-pointer overflow-hidden rounded-round border border-border-strong [background:var(--swatch)_center/cover_no-repeat] transition-[outline-color,outline-offset,scale] duration-150 hover:outline-2 hover:outline-offset-2 hover:outline-border-strong motion-safe:active:scale-90 peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary motion-reduce:transition-none{% unless value.available %} opacity-60 after:absolute after:top-1/2 after:left-1/2 after:h-0.5 after:w-[150%] after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-foreground/80{% endunless %}"
                   style="--swatch: {{ swatch_background }};"
                 >
                   <span class="sr-only">

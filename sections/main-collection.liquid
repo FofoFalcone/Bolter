@@ -1,17 +1,8 @@
 {%- comment -%}
-  Pagina collezione (templates/collection.json): intestazione, filtri Search & Discovery, ordinamento, griglia
-  di card prodotto e paginazione.
-
-  - Senza JS tutto funziona con form GET e link (filtri, ordinamento, chip dei filtri attivi, pagine).
-  - Con JS (frontend/entrypoints/collection.js, <product-facets>): filtri e ordinamento aggiornano i risultati
-    senza ricaricare la pagina (Section Rendering API), con URL condivisibile e senza voci nella cronologia;
-    lo standard event shopify:collection:update parte a ogni modifica. Anteprima rapida al clic sulla card.
-  - Standard events: shopify:collection:view (intestazione, fuori dalle parti aggiornate: un solo evento),
-    shopify:product:view sulle card (snippets/product-card.liquid, contesto "collection").
-  - Filtri: snippets/facets-panel.liquid (cassetto sotto i 990px, barra laterale o barra orizzontale da 990px),
-    snippets/facets-active.liquid (chip), paginazione: snippets/pagination.liquid.
-  CSS: frontend/entrypoints/collection.css (cassetto dei filtri), in fondo alla section: un <link> nel body blocca
-  il rendering di ciò che segue, e il cassetto all'apertura della pagina è chiuso.
+  Pagina collezione. Senza JS funziona con form GET e link; con JS <product-facets>
+  (frontend/entrypoints/collection.js) aggiorna le parti con la Section Rendering API.
+  Filtri: snippets/facets-panel.liquid, facets-active.liquid; paginazione: snippets/pagination.liquid.
+  CSS frontend/entrypoints/collection.css in fondo: un <link> nel body blocca il rendering di ciò che segue.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -25,7 +16,6 @@
     assign page_max = '100vw'
     assign full_width = true
   endif
-  # A tutta larghezza servono formati più grandi; su "Pagina" restano fuori, così non si scaricano per sbaglio
   assign image_max = 1600
   assign image_widths = '400, 600, 800, 1000, 1200, 1600'
   if full_width
@@ -47,14 +37,13 @@
     assign toolbar = true
   endif
 
-  # Ordinamento attuale e URL "senza filtri" (mantiene l'ordinamento scelto)
+  # URL "senza filtri": mantiene l'ordinamento scelto
   assign sort_by = collection.sort_by | default: collection.default_sort_by
   assign clear_url = collection.url
   if collection.sort_by != blank
     assign clear_url = clear_url | append: '?sort_by=' | append: collection.sort_by
   endif
 
-  # Filtri attivi (badge del pulsante "Filtri" sotto i 990px)
   capture active_count
     render 'facets-active-count', results: collection
   endcapture
@@ -79,8 +68,7 @@
     if sidebar
       echo ' - 18rem'
     endif
-    # Sotto i 750px: margini della pagina (2 × 1,5rem) e spazio tra le colonne (1rem). Con "100vw - 2rem" la card
-    # risultava 16px più larga del vero e il telefono di Lighthouse mobile scaricava un formato in più (2026-11-11)
+    # Sotto i 750px: margini della pagina (2 × 1,5rem) + spazio tra le colonne (1rem), o si scarica un formato in più
     if columns_mobile == 1
       echo ') / ' | append: columns_lg | append: '), (min-width: 750px) calc((100vw - 4rem) / ' | append: columns_md | append: '), calc(100vw - 3rem)'
     else
@@ -106,8 +94,7 @@
     {% render 'breadcrumbs', class: 'mb-6 md:mb-8' %}
   {%- endif -%}
   {%- comment -%}
-    Standard event shopify:collection:view all'apertura della pagina. Avvolge solo l'intestazione: le parti
-    sostituite dai filtri non devono ricrearlo (l'elemento emette l'evento a ogni inserimento nella pagina).
+    Solo attorno all'intestazione: l'elemento emette l'evento a ogni inserimento, e le parti dei filtri vengono sostituite.
   {%- endcomment -%}
   <s-view-event class="block" view-event-payload='{{ collection | standard_event_data: "view" | escape }}'>
     <header class="grid gap-6{% if show_image %} md:grid-cols-2 md:items-center md:gap-12{% endif %}">
@@ -218,9 +205,7 @@
                   {%- liquid
                     assign loading = 'lazy'
                     assign fetchpriority = 'auto'
-                    # Card dopo la prima riga: immagini inserite quando la card stessa è a uno schermo dalla vista
-                    # (data-deferred-root, frontend/scripts/deferred-scripts.js). Con il solo lazy Chrome le
-                    # scaricava tutte all'apertura insieme alla foto LCP (Lighthouse mobile del 2026-11-12).
+                    # Dopo la prima riga: data-deferred-root sulla card (CLAUDE.md → JavaScript, deferred-media)
                     assign defer_media = true
                     if above_fold and paginate.current_page == 1 and forloop.index <= columns_lg
                       assign loading = 'eager'

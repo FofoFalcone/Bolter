@@ -1,11 +1,7 @@
 /**
- * Prima/dopo — custom element <before-after> (sections/before-after.liquid).
- *
- * La posizione del divisore è la variabile --position (%) sul riquadro: il CSS ritaglia "prima" e sposta il divisore.
- * - Cursore nativo (visivamente nascosto): tastiera e lettori di schermo, aria-valuetext con la percentuale.
- * - Puntatore: clic/tocco sposta il divisore nel punto (animato), trascinando lo segue (senza animazione).
- *   Il trascinamento parte solo da un movimento orizzontale: in verticale scorre la pagina (touch-action: pan-y).
- *   Niente inerzia nativa fantasma dopo uno swipe veloce (frontend/scripts/touch-fling.js).
+ * Prima/dopo: custom element <before-after> (sections/before-after.liquid). Un <input type="range"> visivamente
+ * nascosto serve tastiera e lettori di schermo; col puntatore basta un clic o un tocco, il trascinamento è facoltativo
+ * e parte solo in orizzontale (in verticale scorre la pagina).
  */
 
 import { preventTouchFling } from '@/scripts/touch-fling.js';
@@ -60,7 +56,7 @@ class BeforeAfter extends HTMLElement {
   onPointerDown = (event) => {
     if (event.button !== 0) return;
     this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
-    // Mouse e penna: il divisore va subito nel punto. Tocco: si aspetta di capire se è uno scorrimento verticale
+    // Col tocco si aspetta di capire se è uno scorrimento verticale
     if (event.pointerType !== 'touch') {
       event.preventDefault(); // niente selezione né trascinamento dell'immagine
       this.frame.setPointerCapture(event.pointerId);
@@ -85,7 +81,6 @@ class BeforeAfter extends HTMLElement {
   onPointerEnd = (event) => {
     const pointer = this.pointer;
     if (!pointer || pointer.id !== event.pointerId) return;
-    // Tocco senza trascinamento: è un tap, il divisore va nel punto
     if (event.type === 'pointerup' && !pointer.dragging) this.setPosition(this.percentAt(event.clientX), true);
     this.pointer = null;
   };

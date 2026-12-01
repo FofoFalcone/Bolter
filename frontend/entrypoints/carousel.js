@@ -1,18 +1,8 @@
 /**
- * Carosello — custom element <carousel-slider> (sections/carousel.liquid).
- *
- * Codice originale con API native: dagli esempi "Carousel" di Motion+ solo le idee.
- * Lo scorrimento resta quello del browser (scroll-snap): tocco, rotella, trackpad e tastiera funzionano anche senza
- * questo script. Qui si aggiungono:
- * - frecce e paginazione (pallini, contatore o barra). Una pagina è ciò che entra nello schermo, calcolata sulle
- *   larghezze reali: slide larghe e strette possono convivere;
- * - trascinamento col mouse (il tocco è già nativo). Lo snap si spegne durante il gesto, altrimenti il browser
- *   riporterebbe la traccia alla slide più vicina a ogni movimento;
- * - scorrimento automatico opzionale, con pausa (WCAG 2.2.2). Si ferma al passaggio del mouse, col focus, fuori dallo
- *   schermo e per sempre dopo un gesto del cliente; mai con movimento ridotto né nel theme editor;
- * - effetti e barra: frontend/entrypoints/carousel-effects.js, importato solo se servono.
- *
- * Non gestisce la direzione da destra a sinistra: il layout non imposta `dir` e le lingue del tema sono italiano e inglese.
+ * Carosello <carousel-slider> (sections/carousel.liquid). Codice originale: da Motion+ solo le idee.
+ * Lo scorrimento resta nativo (scroll-snap); qui frecce, paginazione, trascinamento col mouse (snap spento
+ * durante il gesto), scorrimento automatico con pausa (WCAG 2.2.2) ed effetti (carousel-effects.js, se servono).
+ * Niente supporto RTL: il tema non imposta `dir`.
  */
 
 const DOT_SIZE = 24; // px, area di tocco minima (WCAG 2.5.8)
@@ -21,8 +11,7 @@ const SETTLE_DELAY = 140; // ms senza scorrimento dopo cui la traccia è conside
 const DRAG_THRESHOLD = 5; // px: sotto è un clic
 const DRAG_PROJECTION = 180; // ms di velocità aggiunti alla posizione di rilascio
 
-// Copia locale, non import da scripts/reduced-motion.js: l'import aggiungeva un file all'entrypoint (2 → 3), cioè
-// una richiesta in più per una riga (misurato il 2026-11-11).
+// Copia locale, non import da scripts/reduced-motion.js: aggiungerebbe un file all'entrypoint per una riga
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -48,7 +37,7 @@ class CarouselSlider extends HTMLElement {
     this.pages = [0];
     this.stops = [0];
     this.page = 0;
-    // Cache delle misure azzerata: il theme editor può ricollegare lo stesso elemento dopo averlo spostato
+    // Il theme editor può ricollegare lo stesso elemento dopo averlo spostato
     this.metrics = null;
     this.progressStart = undefined;
     this.atStart = this.atEnd = undefined;
@@ -66,8 +55,7 @@ class CarouselSlider extends HTMLElement {
     this.setupEffects(signal);
     this.setupAutoplay(signal);
 
-    // Nessuna misura qui: il modulo gira mentre la pagina fa il primo layout, e leggere ora lo forzerebbe (con le
-    // scritture appena fatte). La prima notifica del ResizeObserver arriva dopo il layout e prima del primo paint.
+    // Nessuna misura qui (forzerebbe il layout): la prima notifica del ResizeObserver arriva prima del paint
     this.resizeObserver = new ResizeObserver(() => this.measure());
     this.resizeObserver.observe(this.track);
   }
@@ -87,9 +75,8 @@ class CarouselSlider extends HTMLElement {
   /* ------------------------------------------------------------------ Misure */
 
   /**
-   * Posizione di scorrimento a cui si ferma ogni slide. offsetLeft ignora le trasformazioni degli effetti.
-   * Chiamata solo dal ResizeObserver, con il layout appena calcolato: tutte le letture vengono prima di ogni scrittura,
-   * così nessuna forza un nuovo layout. Le misure restano in cache fino al resize successivo.
+   * Solo dal ResizeObserver: tutte le letture prima di ogni scrittura, così nessuna forza un layout.
+   * offsetLeft ignora le trasformazioni degli effetti.
    */
   measure() {
     const { track, slides } = this;
@@ -97,7 +84,7 @@ class CarouselSlider extends HTMLElement {
     const scrollWidth = track.scrollWidth;
     const position = track.scrollLeft;
     const boxes = slides.map((slide) => ({ left: slide.offsetLeft, width: slide.offsetWidth }));
-    // La riga dei comandi è nascosta mentre la traccia è statica: in quel caso la si misura solo se ricompare
+    // Riga dei comandi nascosta se statica: si misura solo se ricompare
     const wasStatic = this.hasAttribute('data-static');
     const dotsSpace = wasStatic ? null : this.measureDotsSpace();
 
@@ -106,8 +93,7 @@ class CarouselSlider extends HTMLElement {
     this.metrics = { width, scrollWidth, max };
     this.position = position;
 
-    // Effetti e barra con il layout ancora pulito: il costruttore di ViewTimeline aggiorna il layout del soggetto, e
-    // dopo le scritture qui sotto lo forzerebbe
+    // Prima delle scritture: il costruttore di ViewTimeline altrimenti forzerebbe il layout
     this.linkEffects();
     this.linkProgress();
 
@@ -120,13 +106,12 @@ class CarouselSlider extends HTMLElement {
     this.pages = centered ? [...new Set(this.stops)] : this.groupIntoPages(boxes, inset, width);
 
     this.toggleAttribute('data-static', isStatic);
-    // Riga nascosta (statica) = nessuno spazio, come la misurerebbe il browser. Se ricompare ora, va letta dopo
-    // averla mostrata: unico reflow, solo quando un resize fa passare la traccia da ferma a scorrevole.
+    // Se la riga ricompare va letta dopo averla mostrata: unico reflow, solo da statica a scorrevole
     this.renderDots(isStatic ? -ROW_GAP : (dotsSpace ?? this.measureDotsSpace()));
     if (this.total) this.total.textContent = String(this.pages.length);
     this.update(true);
 
-    // Blocco selezionato nel theme editor prima della prima misura (la section ricaricata riceve subito block:select)
+    // Blocco selezionato nel theme editor prima della prima misura
     if (this.pendingSlide !== undefined) {
       const index = this.pendingSlide;
       this.pendingSlide = undefined;
@@ -147,7 +132,7 @@ class CarouselSlider extends HTMLElement {
     return pages;
   }
 
-  /** Spazio per i pallini accanto ai pulsanti. La riga ha la larghezza del contenuto: non dipende dai pallini. */
+  /** La riga ha la larghezza del contenuto: non dipende dai pallini. */
   measureDotsSpace() {
     if (!this.dots || !this.dotTemplate) return 0;
     const row = this.dots.parentElement;
@@ -156,7 +141,7 @@ class CarouselSlider extends HTMLElement {
 
   renderDots(available) {
     if (!this.dots || !this.dotTemplate) return;
-    // Se i pallini non stanno nella riga accanto ai pulsanti, al loro posto il contatore: mai su due righe
+    // Pallini che non stanno nella riga → contatore: mai su due righe
     const tooMany = this.pages.length * DOT_SIZE > available;
     this.dots.hidden = tooMany;
     if (this.count) this.count.hidden = !tooMany;
@@ -187,9 +172,9 @@ class CarouselSlider extends HTMLElement {
     return nearest;
   }
 
-  /** Solo scritture: posizione letta nell'evento scroll (o in measure), larghezze dalla cache delle misure. */
+  /** Solo scritture: le letture sono in onScroll e measure. */
   update(force = false) {
-    if (!this.metrics) return; // Prima misura non ancora arrivata
+    if (!this.metrics) return;
     const { position } = this;
     const atStart = position <= 1;
     const atEnd = position >= this.metrics.max - 1;
@@ -218,8 +203,7 @@ class CarouselSlider extends HTMLElement {
   }
 
   onScroll = () => {
-    // Letta qui, all'inizio dei passi di rendering: nel requestAnimationFrame altri script (Motion, Lenis) potrebbero
-    // aver già scritto stili, e la lettura forzerebbe il layout
+    // Letta qui: nel rAF altri script (Motion, Lenis) potrebbero aver già scritto stili e forzerebbe il layout
     this.position = this.track.scrollLeft;
     cancelAnimationFrame(this.frame);
     this.frame = requestAnimationFrame(() => this.update());
@@ -227,9 +211,9 @@ class CarouselSlider extends HTMLElement {
     this.settleTimer = setTimeout(this.onSettled, SETTLE_DELAY);
   };
 
-  /** Scorrimento finito: lo snap torna attivo solo ora, per non far scattare la traccia durante l'atterraggio. */
+  /** Lo snap torna solo ora, per non far scattare la traccia durante l'atterraggio. */
   onSettled = () => {
-    if (this.dragging) return; // Mouse fermo durante il trascinamento: il gesto non è finito
+    if (this.dragging) return; // Mouse fermo, gesto non finito
     this.pendingPage = null;
     this.track.removeAttribute('data-dragging');
     this.scheduleAutoplay();
@@ -239,7 +223,7 @@ class CarouselSlider extends HTMLElement {
 
   goToPage(index, { announce = false } = {}) {
     const page = clamp(index, 0, this.pages.length - 1);
-    this.pendingPage = page; // Più clic ravvicinati avanzano di più pagine, anche se lo scorrimento è ancora in corso
+    this.pendingPage = page; // Più clic ravvicinati si sommano
     this.scrollTrackTo(this.pages[page]);
     if (announce && this.status) this.status.textContent = this.pageLabel(page);
   }
@@ -279,7 +263,6 @@ class CarouselSlider extends HTMLElement {
   onBlockSelect = (event) => {
     const index = this.slides.findIndex((item) => item === event.target || item.contains(event.target));
     if (index === -1) return;
-    // Senza misure le posizioni non sono ancora note: ci pensa measure()
     if (!this.metrics) this.pendingSlide = index;
     else this.scrollTrackTo(this.stops[index]);
   };
@@ -322,7 +305,7 @@ class CarouselSlider extends HTMLElement {
       drag.abort();
       if (!moved) return;
       this.dragging = false;
-      // Il rilascio genera un clic sull'elemento sotto il mouse: non deve aprire il link della card
+      // Il clic del rilascio non deve aprire il link della card
       this.suppressClick = true;
       setTimeout(() => (this.suppressClick = false), 50);
       this.land(velocity);
@@ -331,7 +314,6 @@ class CarouselSlider extends HTMLElement {
     window.addEventListener('pointercancel', finish, options);
   };
 
-  /** Dal rilascio: prosegue secondo la velocità e, con lo snap attivo, atterra sulla slide più vicina. */
   land(velocity) {
     const projected = this.track.scrollLeft - velocity * DRAG_PROJECTION;
     if (this.dataset.scroll === 'free') {
@@ -396,23 +378,19 @@ class CarouselSlider extends HTMLElement {
     if (signal.aborted) return;
     this.effects = effects;
     this.effectName = effect;
-    // Il collegamento avviene in measure(), con il layout pulito. Osservare di nuovo la traccia chiede una notifica
-    // dopo il prossimo layout (prima del paint), anche se la prima misura è già arrivata. Va tolta prima: Chromium
+    // Il collegamento avviene in measure(): si chiede una nuova notifica. unobserve prima, perché Chromium
     // ignora observe() su un elemento già osservato con lo stesso box.
     this.resizeObserver.unobserve(this.track);
     this.resizeObserver.observe(this.track);
   }
 
-  /** Effetto delle slide, una volta per collegamento: le timeline seguono da sole i resize. Solo da measure(). */
+  /** Una volta sola: le timeline seguono da sole i resize. Solo da measure(). */
   linkEffects() {
     if (!this.effects || !this.effectName || this.stopEffect) return;
     this.stopEffect = this.effects.linkEffect(this.effectName, this.track, this.slides);
   }
 
-  /**
-   * La barra parte dalla quota già visibile, che cambia con la larghezza: si ricollega solo quando cambia.
-   * Solo da measure(), prima delle sue scritture, con le larghezze appena lette.
-   */
+  /** La barra parte dalla quota già visibile: si ricollega solo quando cambia. Solo da measure(). */
   linkProgress() {
     if (!this.effects || !this.progressBar || !this.metrics) return;
     const { width, scrollWidth } = this.metrics;
@@ -425,7 +403,7 @@ class CarouselSlider extends HTMLElement {
 
   /* ------------------------------------------------------------------ Anteprima rapida */
 
-  /** <quick-view> della section, quando definito (quick-view.js si carica a parte). */
+  /** quick-view.js si carica a parte: può non essere ancora definito. */
   get quickView() {
     const element = this.dataset.quickView && document.getElementById(this.dataset.quickView);
     return element && typeof element.show === 'function' ? element : null;

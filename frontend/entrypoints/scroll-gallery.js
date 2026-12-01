@@ -1,27 +1,7 @@
 /**
- * Galleria orizzontale guidata dallo scroll — custom element <scroll-gallery>.
- *
- * Adattato dagli esempi Motion "Scroll pinning" (js-scroll-pinning) e
- * "Scroll horizontal" (react-scroll-horizontal):
- * - l'elemento è alto quanto la distanza da percorrere (calcolata in CSS) e contiene
- *   un'area sticky; traslazione orizzontale della traccia e barra di avanzamento sono animazioni
- *   `animate()` di motion/mini collegate allo scroll con `scroll(animation)`: con le scroll timeline
- *   native girano fuori dal main thread. Ricreate solo quando cambia la distanza (resize);
- * - attivo solo con PINNED_QUERY (stessa media query del CSS): altrimenti la traccia è
- *   un normale carosello scorrevole e questo script non fa nulla;
- * - focus da tastiera e selezione del blocco nel theme editor scorrono la pagina
- *   fino alla card corrispondente.
- *
- * Letture di layout: la distanza (offsetLeft delle card) si misura solo nel callback del ResizeObserver, che
- * arriva subito dopo il layout e prima del paint, anche la prima volta (subito dopo observe()). L'aggancio allo
- * scroll si fa all'inizio del fotogramma dopo (scheduleUpdate), con il layout ancora valido: scroll() di Motion
- * misura in modo sincrono section e viewport (clientHeight), e in connectedCallback, durante il caricamento,
- * forzava il layout della pagina. Non nel callback stesso: con l'offset 'start start'/'end end' scroll()
- * registra un ResizeObserver di Motion su questo elemento e su <html> (attach-animation.mjs, a * b < 0), e
- * durante la consegna delle osservazioni quelle nuove, meno profonde della traccia, verrebbero rimandate con
- * l'errore "ResizeObserver loop completed with undelivered notifications" su window.
- *
- * Caricato dalla section con {% render 'vite-tag', entry: 'scroll-gallery.js' %}.
+ * Galleria orizzontale guidata dallo scroll <scroll-gallery> (adattata dagli esempi Motion "Scroll pinning" e
+ * "Scroll horizontal"): area sticky, traccia e barra animate con scroll(animation) su timeline native.
+ * Attiva solo con PINNED_QUERY; altrimenti è un carosello normale e lo script non fa nulla.
  */
 
 import { animate } from 'motion/mini';
@@ -46,9 +26,7 @@ class ScrollGallery extends HTMLElement {
     this.addEventListener('focusin', this.handleFocusIn);
     document.addEventListener('shopify:block:select', this.handleBlockSelect);
 
-    // La distanza dipende dalla larghezza delle card: ricalcolata solo al resize, non a ogni frame;
-    // se cambia, le animazioni (che hanno la distanza nei keyframe) vengono ricreate.
-    // Il primo callback (distanza ancora indefinita) fa la configurazione iniziale: niente misure qui.
+    // Misure solo nel ResizeObserver (anche la prima): le animazioni si ricreano se cambia la distanza
     this.distance = undefined;
     this.resizeObserver = new ResizeObserver(() => {
       const previous = this.distance;
@@ -80,19 +58,15 @@ class ScrollGallery extends HTMLElement {
   teardown() {
     if (!this.scrollLink) return;
     const { animation, stop } = this.scrollLink;
-    // cancel() prima di stop(): stop() di Motion su un'animazione ancora attiva ne scrive i valori correnti
-    // negli stili inline (commitStyles, che per calcolarli ricalcola anche gli stili) e la traccia resterebbe
-    // spostata come carosello; annullata prima, stop() si limita a staccarla dallo scroll.
+    // cancel() prima di stop(): su un'animazione attiva stop() fa commitStyles e la traccia resterebbe spostata
     animation.cancel();
     stop();
     this.scrollLink = null;
   }
 
   /**
-   * Ricrea le animazioni all'inizio del fotogramma successivo, fuori dal callback del ResizeObserver (vedi in
-   * cima). Più richieste nello stesso fotogramma diventano una. Nel fotogramma d'attesa resta l'animazione
-   * precedente; la prima volta lo stato del CSS (traccia ferma, barra vuota), lo stesso visibile prima che lo
-   * script venga eseguito.
+   * Fotogramma dopo, non nel callback del ResizeObserver: scroll() vi registrerebbe un ResizeObserver di Motion
+   * ("ResizeObserver loop completed with undelivered notifications"), e in connectedCallback forzerebbe il layout.
    */
   scheduleUpdate() {
     cancelAnimationFrame(this.updateFrame);
@@ -106,8 +80,7 @@ class ScrollGallery extends HTMLElement {
     this.teardown();
     if (!this.isPinned || this.distance === undefined) return;
 
-    // Prima tutte le animazioni (scritture), poi un solo scroll(): Motion misura section e viewport una volta
-    // sola, dopo le scritture, invece di alternare scrittura e lettura per ogni elemento.
+    // Prima le animazioni, poi un solo scroll(): Motion misura una volta sola, dopo le scritture
     const transition = { ease: 'linear' };
     const animations = [animate(this.track, { translate: ['0 0', `${-this.distance}px 0`] }, transition)];
     if (this.progressBar) animations.push(animate(this.progressBar, { scale: ['0 1', '1 1'] }, transition));
@@ -116,7 +89,6 @@ class ScrollGallery extends HTMLElement {
     this.scrollLink = { animation, stop: scroll(animation, { target: this, offset: ['start start', 'end end'] }) };
   }
 
-  /** Scorre la pagina in modo che la card `item` sia al centro dell'area fissa. */
   scrollToItem(item, behavior = 'instant') {
     if (!this.isPinned || !this.distance) return;
     const progress = (item.offsetLeft - this.items[0].offsetLeft) / this.distance;

@@ -1,7 +1,4 @@
-{%- comment -%}
-  Pulsante per le section componibili (sections/content.liquid, blocks/group.liquid).
-  Senza link non compare nel negozio: nell'editor resta visibile come disattivato, così si può selezionare.
-{%- endcomment -%}
+{%- comment -%} Senza link: nascosto nel negozio, disattivato nell'editor per poterlo selezionare {%- endcomment -%}
 {%- liquid
   case block.settings.variant
     when 'neutral'
@@ -20,9 +17,8 @@
       assign size_class = ''
   endcase
 
-  # Testi generici ("Scopri di più") non dicono dove porta il link: se punta a un prodotto o a una
-  # collezione se ne aggiunge il nome per i lettori di schermo e i motori di ricerca (Lighthouse SEO,
-  # link-text, 2026-11-11). Il nome accessibile inizia comunque dal testo visibile (WCAG 2.5.3).
+  # Testi generici ("Scopri di più"): si aggiunge in sr-only il nome di prodotto/collezione (link-text SEO);
+  # il nome accessibile inizia comunque dal testo visibile (WCAG 2.5.3).
   assign link = block.settings.link
   assign link_context = ''
   if link contains '/products/'

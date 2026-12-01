@@ -1,19 +1,8 @@
 /**
- * Lightbox delle immagini del prodotto (markup in snippets/product-lightbox.liquid, aperto da <product-media>).
- *
- * <dialog> nativo: focus intrappolato, Esc e pagina inerte sono del browser; il blocco dello scroll è data-scroll-lock.
- * Tra un'immagine e l'altra si scorre in modo nativo (scroll-snap); frecce e tasti per chi non può o non vuole trascinare.
- *
- * Zoom:
- * - clic o tocco sull'immagine e pulsante: ingrandisce e riduce;
- * - due dita e pinch del trackpad (ctrl + rotella): zoom continuo attorno al punto tra le dita o sotto il puntatore;
- * - trascinamento, rotella e frecce: spostano l'immagine ingrandita; + e - cambiano l'ingrandimento.
- * Tutto con `scale` e `translate` sull'immagine (compositor). Il pinch usa touchmove, l'unico evento che permette di
- * fermare il browser quando le due dita arrivano sopra un'area che scorre; se lo scorrimento è già partito non è più
- * annullabile e si lascia finire.
- *
- * L'immagine vola dalla galleria al suo posto e ritorno. Nel frattempo sotto ha come sfondo la versione già scaricata
- * dalla galleria, così non si vede un riquadro vuoto mentre arriva quella grande.
+ * Lightbox delle immagini del prodotto (snippets/product-lightbox.liquid), creato da <product-media>.
+ * <dialog> nativo con data-scroll-lock, scorrimento nativo tra le immagini, zoom con `scale`/`translate`. Il pinch usa
+ * touchmove, l'unico evento che ferma il browser sopra un'area che scorre (se lo scorrimento è già partito si lascia
+ * finire). API: new ProductLightbox(host), open(index), close(), destroy().
  */
 
 import { animate } from 'motion/mini';
@@ -23,14 +12,14 @@ import { watchCenteredItem } from './centered-item.js';
 const FLIGHT = { duration: 0.45, ease: [0.22, 1, 0.36, 1] };
 const FADE = { duration: 0.25, ease: 'easeOut' };
 const ZOOM_TRANSITION = 'translate 250ms var(--ease-theme), scale 250ms var(--ease-theme)';
-const TOGGLE_SCALE = 2.5; // Ingrandimento di un clic, se l'immagine è abbastanza grande
-const MIN_MAX_SCALE = 2; // Anche un originale piccolo si può ingrandire un po'
+const TOGGLE_SCALE = 2.5;
+const MIN_MAX_SCALE = 2; // anche un originale piccolo si può ingrandire un po'
 const MAX_MAX_SCALE = 4;
-const SCALE_STEP = 1.5; // Tasti + e -
+const SCALE_STEP = 1.5;
 const WHEEL_ZOOM_SPEED = 0.01;
-const PAN_STEP = 80; // px: tasti freccia con l'immagine ingrandita
+const PAN_STEP = 80;
 const DRAG_THRESHOLD = 5; // px: sotto è un clic
-const MIN_PINCH_SCALE = 1.05; // Sotto, alla fine del pinch l'immagine torna a riposo
+const MIN_PINCH_SCALE = 1.05; // sotto, alla fine del pinch torna a riposo
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const centerOf = (rect) => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
@@ -47,7 +36,7 @@ function flip(base, rect) {
 }
 
 export class ProductLightbox {
-  /** @param {HTMLElement} host <product-media>: contiene il template del dialog e i pulsanti [data-media-open] */
+  /** @param {HTMLElement} host <product-media>, con il template del dialog e i pulsanti [data-media-open] */
   constructor(host) {
     this.host = host;
     host.append(host.querySelector('template[data-product-lightbox]').content.cloneNode(true));
@@ -71,7 +60,7 @@ export class ProductLightbox {
     const { signal } = this.abort;
     this.dialog.addEventListener('click', this.onClick, { signal });
     this.dialog.addEventListener('keydown', this.onKeydown, { signal });
-    // Esc: chiusura animata invece di quella immediata del browser
+    // Esc: chiusura animata invece di quella del browser
     this.dialog.addEventListener('cancel', this.onCancel, { signal });
     this.dialog.addEventListener('close', this.onClosed, { signal });
     this.track.addEventListener('pointerdown', this.onPointerDown, { signal });
@@ -102,7 +91,6 @@ export class ProductLightbox {
     return this.images[this.index];
   }
 
-  /** Immagine della galleria che corrisponde a quella del lightbox. */
   originOf(index) {
     return this.triggerOf(index)?.parentElement.querySelector('img') ?? null;
   }
@@ -144,7 +132,7 @@ export class ProductLightbox {
     );
   }
 
-  /** Chiusura animata; la promise si risolve a dialog chiuso. */
+  /** La promise si risolve a dialog chiuso. */
   close() {
     if (!this.dialog.open) return Promise.resolve();
     this.closing ??= this.animateClose()
@@ -154,11 +142,10 @@ export class ProductLightbox {
   }
 
   async animateClose() {
-    // Il carosello mobile torna sull'immagine che si stava guardando, anche senza animazioni
     const origin = this.originOf(this.index);
     this.alignCarousel(origin);
     if (prefersReducedMotion()) return;
-    // Quella da cui si era partiti torna visibile: durante la chiusura la pagina si rivede
+    // Durante la chiusura la pagina si rivede: l'immagine di partenza torna visibile
     this.showOrigin();
 
     const image = this.image;
@@ -195,7 +182,7 @@ export class ProductLightbox {
     await Promise.all(animations);
   }
 
-  /** Dialog chiuso (anche dal browser senza animazione): stato iniziale e focus sull'immagine vista per ultima. */
+  /** Anche per la chiusura del browser senza animazione. */
   onClosed = () => {
     this.closing = null;
     this.zoom = { scale: 1, x: 0, y: 0 };
@@ -214,7 +201,7 @@ export class ProductLightbox {
     this.triggerOf(this.index)?.focus({ preventScroll: true });
   };
 
-  /** Finché non arriva l'immagine grande si vede quella della galleria, già scaricata. */
+  /** Finché non arriva l'immagine grande, sotto si vede quella della galleria, già scaricata. */
   prepareImage(origin) {
     const image = this.image;
     image.loading = 'eager';
@@ -231,7 +218,6 @@ export class ProductLightbox {
     );
   }
 
-  /** L'immagine in volo "si stacca" dalla galleria. */
   hideOrigin(origin) {
     this.showOrigin();
     origin.style.visibility = 'hidden';
@@ -247,15 +233,14 @@ export class ProductLightbox {
     return parseFloat(getComputedStyle(origin.parentElement).borderTopLeftRadius) || 0;
   }
 
-  /** Se la galleria è un carosello si porta al centro l'elemento. Con la griglia, da 990px, non scorre e non cambia nulla. */
+  /** Il carosello mobile torna sull'immagine vista per ultima (la griglia non scorre). */
   alignCarousel(origin) {
     const item = origin?.closest('li');
     const list = item?.parentElement;
     if (!list) return;
     const offset = centerOf(item.getBoundingClientRect()).x - centerOf(list.getBoundingClientRect()).x;
-    // scrollTo, non scrollBy: con lo snap obbligatorio uno scorrimento relativo aggancia lo snap successivo nella sua
-    // direzione anche per mezzo pixel. Con la seconda di tre immagini (centro a +0,5px) si tornava sulla terza
-    // (segnalato dall'utente, misurato il 2026-11-11); uno scorrimento assoluto aggancia lo snap più vicino
+    // scrollTo, non scrollBy: con lo snap obbligatorio uno scorrimento relativo, anche di mezzo pixel, aggancia lo
+    // snap successivo; uno assoluto quello più vicino
     list.scrollTo({ left: list.scrollLeft + offset, behavior: 'instant' });
   }
 
@@ -267,7 +252,6 @@ export class ProductLightbox {
     if (this.indexLabel) this.indexLabel.textContent = String(index + 1);
     this.previousButton?.setAttribute('aria-disabled', String(index === 0));
     this.nextButton?.setAttribute('aria-disabled', String(index === this.slides.length - 1));
-    // Le vicine sono pronte prima di arrivarci
     for (const neighbour of [this.images[index - 1], this.images[index + 1]]) {
       if (neighbour) neighbour.loading = 'eager';
     }
@@ -288,12 +272,11 @@ export class ProductLightbox {
     return clamp(Number(image.getAttribute('width')) / image.offsetWidth, MIN_MAX_SCALE, MAX_MAX_SCALE);
   }
 
-  /** Centro dell'area dell'immagine: fisso, perché l'immagine a riposo è centrata nella sua slide. */
   stageCenter() {
     return centerOf(this.image.parentElement.getBoundingClientRect());
   }
 
-  /** Lo spostamento si ferma quando il bordo dell'immagine arriva a quello dello schermo. */
+  /** Lo spostamento si ferma al bordo dello schermo. */
   bounded(scale, x, y) {
     const image = this.image;
     const slide = image.parentElement;
@@ -302,7 +285,7 @@ export class ProductLightbox {
     return { scale, x: clamp(x, -limitX, limitX), y: clamp(y, -limitY, limitY) };
   }
 
-  /** Zoom che tiene fermo sullo schermo il punto `point`. */
+  /** Tiene fermo sullo schermo `point`. */
   zoomTo(scale, point = this.stageCenter(), animated = false) {
     const next = clamp(scale, 1, this.maxScale());
     const center = this.stageCenter();
@@ -341,7 +324,7 @@ export class ProductLightbox {
     this.zoomButton.setAttribute('aria-pressed', String(scale > 1));
   }
 
-  /** Il browser sceglie dallo stesso srcset la versione adatta all'ingrandimento massimo; quella vecchia resta finché non arriva. */
+  /** Dallo stesso srcset il browser sceglie la versione per l'ingrandimento massimo. */
   sharpen() {
     const image = this.image;
     if (image.dataset.sharp !== undefined) return;
@@ -467,7 +450,7 @@ export class ProductLightbox {
     }
   };
 
-  /** La finestra cambia larghezza (rotazione): le misure dello zoom non valgono più, e la slide va riallineata. */
+  /** Rotazione: le misure dello zoom non valgono più e la slide va riallineata. */
   onResize = () => {
     if (window.innerWidth === this.width) return;
     this.width = window.innerWidth;

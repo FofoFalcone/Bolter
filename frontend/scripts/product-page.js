@@ -1,31 +1,10 @@
 /**
- * Prodotto — custom element <product-page>: pagina prodotto (sections/main-product.liquid) e anteprima
- * rapida (sections/quick-view.liquid, dentro <quick-view>).
- *
- * Il markup funziona senza JS (selettore varianti nativo <select name="id">, form di aggiunta al
- * carrello verso /cart/add). Qui i miglioramenti progressivi:
- *
- * 1. Varianti (metodo consigliato da Shopify): i radio delle opzioni portano l'id del
- *    product_option_value; al cambio si richiede la section con `option_values` + `section_id`
- *    (Section Rendering API) e si sostituiscono solo le parti [data-product-part]. Prezzi,
- *    disponibilità e media restano renderizzati in Liquid: nessuna formattazione di prezzi in JS.
- *    Combined listings: se il valore scelto appartiene a un altro prodotto (data-product-url) si carica
- *    la section di quel prodotto e si sostituisce tutto il prodotto (swapProduct).
- *    Opzioni di acquisto (radio name="selling_plan", snippets/product-selling-plans.liquid): stessa richiesta con il
- *    parametro selling_plan, che aggiorna il prezzo; i valori già scritti (quantità, destinatario) restano.
- * 2. Aggiunta al carrello senza ricaricare: POST a cart/add.js chiedendo anche la section dell'header
- *    (bundled section rendering) per aggiornare il contatore del carrello.
- * 3. Animazione "vola nel carrello" adattata dall'esempio Motion "Add to basket"
- *    (https://motion.dev/examples/js-add-to-basket): traiettoria curva calcolata qui e animata con
- *    motion/mini (WAAPI) invece di `arc` + spring del pacchetto completo (~20 KB in meno).
- *    Con prefers-reduced-motion: solo il cambio di testo del pulsante.
- *
- * Attributi:
- * - data-update-url="false": la variante scelta non va nell'URL (anteprima rapida e prodotto in evidenza: la pagina è un'altra);
- * - data-product-swap="false": un valore di un altro prodotto (combined listing) apre la sua pagina invece di
- *   sostituire il prodotto (prodotto in evidenza: la section rende sempre il prodotto scelto nelle impostazioni);
- * - data-cart-context: contesto dello standard event shopify:cart:lines-update ('product' default,
- *   'dialog' nell'anteprima rapida).
+ * <product-page>: pagina prodotto, anteprima rapida e prodotto in evidenza. Senza JS funzionano <select name="id">
+ * e il form verso /cart/add. Varianti via Section Rendering con `option_values` (sostituisce le [data-product-part]:
+ * prezzi sempre dal Liquid), combined listings (swapProduct), aggiunta con cart/add.js, volo nel carrello (idea
+ * dall'esempio Motion "Add to basket", https://motion.dev/examples/js-add-to-basket, con motion/mini).
+ * Attributi: data-update-url="false" (variante non nell'URL), data-product-swap="false" (un combined listing apre
+ * la sua pagina), data-cart-context (contesto di shopify:cart:lines-update, default 'product').
  */
 
 import { animate } from 'motion/mini';
@@ -65,8 +44,7 @@ class ProductPage extends HTMLElement {
 
     this.syncRecipient();
     this.syncQuantity();
-    // Ritiro in negozio: JS scaricato solo se il blocco è in pagina. Si controlla la parte e non il componente:
-    // con la variante iniziale esaurita il componente arriva solo al cambio variante
+    // La parte, non il componente: con la variante iniziale esaurita il componente arriva solo al cambio variante
     if (this.querySelector('[data-product-part="pickup"]')) import('./pickup-availability.js');
   }
 
@@ -113,11 +91,10 @@ class ProductPage extends HTMLElement {
     const { signal } = this.variantRequest;
     this.setAttribute('aria-busy', 'true');
 
-    // Combined listing: il valore appartiene a un altro prodotto → si carica quel prodotto
     const productUrl = changedInput.dataset.productUrl;
     const pathOf = (url) => new URL(url, window.location.origin).pathname;
     if (productUrl && pathOf(productUrl) !== pathOf(this.dataset.productUrl)) {
-      // Prodotto in evidenza: la section mostra il prodotto delle sue impostazioni, non quello dell'URL richiesto
+      // Prodotto in evidenza: la section renderebbe il prodotto delle sue impostazioni, non quello richiesto
       if (this.dataset.productSwap === 'false') {
         window.location.assign(productUrl);
         return;
@@ -125,7 +102,7 @@ class ProductPage extends HTMLElement {
       try {
         await this.swapProduct(productUrl, optionValueIds, changedInput, signal);
       } catch (error) {
-        // Il prodotto collegato usa un altro template (section diversa) o la richiesta è fallita: pagina normale
+        // Es. il prodotto collegato usa un altro template: navigazione normale
         if (error.name !== 'AbortError') window.location.assign(productUrl);
       } finally {
         if (!signal.aborted) this.removeAttribute('aria-busy');
@@ -134,7 +111,6 @@ class ProductPage extends HTMLElement {
     }
 
     try {
-      // shopify:product:select (standard event): parte subito, si risolve con la variante calcolata dal server
       await withProductSelectEvent({
         target: this,
         product: { id: this.dataset.productGid, title: this.dataset.productTitle, handle: this.dataset.productHandle },
@@ -148,20 +124,15 @@ class ProductPage extends HTMLElement {
     }
   }
 
-  /**
-   * URL a cui si richiede la section: quello del prodotto, o quello dentro la collezione se la section lo indica
-   * (data-section-url, anteprima rapida aperta da una collezione). Il confronto dei combined listings resta su
-   * data-product-url.
-   */
+  /** data-section-url: anteprima rapida aperta da una collezione. I combined listings confrontano data-product-url. */
   get sectionUrl() {
     return this.dataset.sectionUrl ?? this.dataset.productUrl;
   }
 
   /** Section Rendering API: sostituisce le parti aggiornate e restituisce la variante (formato standard event). */
   async renderVariant(optionValueIds, changedInput, signal) {
-    this.limitRequest?.abort(); // La risposta descriverebbe la variante precedente
+    this.limitRequest?.abort(); // descriverebbe la variante precedente
     const sellingPlan = this.querySelector('input[name="selling_plan"]:checked')?.value ?? '';
-    // Prodotto senza opzioni (nessun radio delle varianti): la variante si indica direttamente
     const selection = optionValueIds.length ? `option_values=${optionValueIds.join(',')}` : `variant=${this.dataset.variantId}`;
     const planParam = sellingPlan ? `&selling_plan=${sellingPlan}` : '';
     const url = `${this.sectionUrl}?${selection}${planParam}&section_id=${this.dataset.sectionId}`;
@@ -171,7 +142,7 @@ class ProductPage extends HTMLElement {
     const next = html.querySelector('product-page');
     if (!next) return null;
 
-    // Le parti sostituite perderebbero quanto scritto dal cliente (quantità, dati del destinatario del buono regalo)
+    // Le parti sostituite perderebbero quanto scritto dal cliente
     const kept = Array.from(this.querySelectorAll('[data-preserve-field]')).map((field) => [
       field.id,
       field.type === 'checkbox' ? field.checked : field.value,
@@ -180,7 +151,7 @@ class ProductPage extends HTMLElement {
     this.querySelectorAll('[data-product-part]').forEach((part) => {
       const replacement = next.querySelector(`[data-product-part="${part.dataset.productPart}"]`);
       if (!replacement) return;
-      // La galleria si sostituisce solo se cambia l'immagine della variante (evita flash inutili)
+      // Galleria solo se cambia l'immagine della variante (evita flash)
       if (part.dataset.productPart === 'media' && part.dataset.featuredMediaId === replacement.dataset.featuredMediaId) {
         return;
       }
@@ -191,7 +162,7 @@ class ProductPage extends HTMLElement {
     this.syncRecipient();
     this.syncQuantity();
 
-    // Il focus resta sull'opzione appena scelta (il radio è stato sostituito)
+    // Il radio è stato sostituito: il focus torna sul nuovo
     document.getElementById(changedInput.id)?.focus();
     this.announceVariant();
 
@@ -205,16 +176,13 @@ class ProductPage extends HTMLElement {
       window.history.replaceState({}, '', pageUrl);
     }
 
-    // Dati della variante nel formato degli standard events (filtro Liquid standard_event_data)
     const eventData = next.querySelector('[data-product-event-data]')?.textContent;
     return eventData ? JSON.parse(eventData).product?.selectedVariant ?? null : null;
   }
 
   /**
-   * Combined listings (metodo indicato da Shopify per i prodotti con molte varianti): la section si richiede
-   * all'URL del prodotto collegato, con le stesse `option_values`, e si sostituisce tutto il prodotto
-   * (<s-view-event> compreso: entrando in pagina emette shopify:product:view per il nuovo prodotto, quindi
-   * niente shopify:product:select, che descriverebbe una variante del prodotto precedente).
+   * Combined listings: si sostituisce tutto il prodotto, <s-view-event> compreso (emette shopify:product:view del
+   * nuovo prodotto), quindi niente shopify:product:select, che descriverebbe il prodotto precedente.
    */
   async swapProduct(productUrl, optionValueIds, changedInput, signal) {
     const url = new URL(productUrl, window.location.origin);
@@ -229,7 +197,7 @@ class ProductPage extends HTMLElement {
 
     const currentRoot = this.closest('s-view-event') ?? this;
     const nextRoot = nextPage.closest('s-view-event') ?? nextPage;
-    // Anteprima rapida: il titolo dà il nome al dialog (aria-labelledby), l'id deve restare lo stesso
+    // Anteprima rapida: il titolo è l'aria-labelledby del dialog, l'id deve restare lo stesso
     const titleId = currentRoot.querySelector('[data-quick-view-title]')?.id;
     if (titleId) nextRoot.querySelector('[data-quick-view-title]')?.setAttribute('id', titleId);
 
@@ -248,16 +216,15 @@ class ProductPage extends HTMLElement {
       if (page.dataset.variantId) pageUrl.searchParams.set('variant', page.dataset.variantId);
       window.history.replaceState({}, '', pageUrl);
       if (oldTitle && page.dataset.productTitle) document.title = document.title.replace(oldTitle, page.dataset.productTitle);
-      // Percorso di navigazione (fuori dalla parte sostituita, per tenere la collezione di provenienza): solo il nome
+      // Breadcrumb fuori dalla parte sostituita (tiene la collezione di provenienza): solo il nome
       const crumb = document.querySelector('[data-breadcrumb-current]');
       if (crumb && page.dataset.productTitle) crumb.textContent = page.dataset.productTitle;
     }
   }
 
   /**
-   * Annuncio per i lettori di schermo dopo il cambio variante: prezzo (con le etichette nascoste dello snippet
-   * price, es. "Prezzo scontato") e stato del pulsante (es. "Esaurito"). Le parti aggiornate vengono sostituite,
-   * quindi le loro regioni live non annuncerebbero nulla: si usa [data-product-status], che resta in pagina.
+   * Annuncia prezzo e stato del pulsante. Le regioni live delle parti sostituite non annuncerebbero nulla: si usa
+   * [data-product-status], che resta in pagina.
    */
   announceVariant() {
     const status = this.querySelector('[data-product-status]');
@@ -266,7 +233,7 @@ class ProductPage extends HTMLElement {
     status.textContent = [text('[data-product-part="price"]'), text('[data-add-label]')].filter(Boolean).join('. ');
   }
 
-  /** Rimette un valore nel campo rinnovato; la quantità si adatta alla regola della nuova variante. */
+  /** La quantità si adatta alla regola della nuova variante. */
   restoreField(field, value) {
     if (!field) return;
     if (field.type === 'checkbox') {
@@ -279,16 +246,13 @@ class ProductPage extends HTMLElement {
     }
     const { min, step, top } = quantityBounds(field);
     const snapped = min + Math.round((Math.max(Number(value) || min, min) - min) / step) * step;
-    // Max sotto il minimo (non si può aggiungere nulla): il campo è disabilitato e mostra il minimo
+    // Max sotto il minimo: il campo è disabilitato e mostra il minimo
     field.value = Math.max(min, Math.min(snapped, top));
   }
 
   /* ---------- Destinatario del buono regalo ---------- */
 
-  /**
-   * Con JS decide la casella: il campo nascosto "if_present" serve solo senza JS. I campi sono attivi solo con la
-   * casella accesa, così a casella spenta il buono non parte per nessuno (snippets/gift-card-recipient-form.liquid).
-   */
+  /** Il campo "if_present" serve solo senza JS. Campi attivi solo a casella accesa: spenta, il buono non parte. */
   syncRecipient() {
     this.querySelectorAll('[data-gift-recipient]').forEach((recipient) => {
       const toggle = recipient.querySelector('[data-recipient-toggle]');
@@ -304,7 +268,6 @@ class ProductPage extends HTMLElement {
     });
   }
 
-  /** Errori restituiti da Shopify per campo (email, name, message, send_on): segnati sul campo, il primo prende il focus. */
   markRecipientErrors(form, errors) {
     form.querySelectorAll('[data-recipient-fields] [aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
     if (!errors || typeof errors !== 'object') return;
@@ -315,7 +278,6 @@ class ProductPage extends HTMLElement {
     fields[0]?.focus();
   }
 
-  /** Dopo l'aggiunta al carrello il prossimo buono non deve ripartire con gli stessi dati. */
   resetRecipient(form) {
     const toggle = form.querySelector('[data-recipient-toggle]');
     if (!toggle) return;
@@ -349,10 +311,8 @@ class ProductPage extends HTMLElement {
   }
 
   /**
-   * Il carrello è cambiato: quante unità si possono ancora aggiungere dipende da quante ce ne sono già
-   * (snippets/variant-quantity-limit.liquid), quindi si rilegge la section. Niente richiesta se la variante non ha limiti.
-   * Il pulsante di aggiunta non si sostituisce: può avere il focus, e con il cassetto aperto il browser deve poterglielo
-   * restituire. Per lo stesso motivo si spegne con aria-disabled, che lascia il focus dov'è.
+   * Il limite aggiungibile dipende dal carrello: si rilegge la section. Il pulsante non si sostituisce e si spegne con
+   * aria-disabled: può avere il focus, che il cassetto alla chiusura gli restituisce.
    */
   async refreshCartLimit() {
     const addButton = this.querySelector('button[name="add"]');
@@ -390,7 +350,7 @@ class ProductPage extends HTMLElement {
       addButton.toggleAttribute('data-limited', nextButton.hasAttribute('data-limited'));
       addButton.disabled = false;
       addButton.setAttribute('aria-disabled', String(nextButton.disabled));
-      // Durante "Aggiunto" l'etichetta resta: la nuova arriva da sola allo scadere del messaggio (onSubmit)
+      // Durante "Aggiunto" l'etichetta resta: la nuova arriva allo scadere del messaggio
       if (!['adding', 'added'].includes(addButton.dataset.state)) this.setButtonState(addButton, 'idle');
     } catch (error) {
       if (error.name !== 'AbortError') console.error('[product-page] aggiornamento del limite di quantità non riuscito', error);
@@ -419,8 +379,6 @@ class ProductPage extends HTMLElement {
 
     try {
       const formData = new FormData(form);
-      // shopify:cart:lines-update (standard event) avvolge la richiesta; postCart chiede anche
-      // l'HTML aggiornato di header e carrelli (cassetto, se presente)
       const data = await withCartEvent({
         target: this,
         eventClass: 'CartLinesUpdateEvent',
@@ -441,11 +399,10 @@ class ProductPage extends HTMLElement {
       this.setButtonState(button, 'added');
       setTimeout(() => this.setButtonState(button, 'idle'), SUCCESS_LABEL_MS);
 
-      // L'anteprima rapida si chiude prima che si apra il carrello a cassetto (cart.js), se attivo
+      // L'anteprima rapida si chiude prima che si apra il cassetto
       await quickView?.afterAddToCart?.();
       document.dispatchEvent(new CustomEvent('cart:item-added', { detail: data }));
-      // Senza cassetto nulla mostrerebbe l'aggiunta: dopo la chiusura dell'anteprima rapida il pulsante non si vede più.
-      // Vale anche per il cassetto non ancora definito (cart.js arriva a pagina caricata, vite-tag-deferred)
+      // Cassetto assente o non ancora definito (cart.js è differito): il toast è l'unico riscontro
       if (!customElements.get('cart-drawer')) showCartAddedToast();
     } catch (error) {
       errorBox.textContent = error.data ? error.message : errorBox.dataset.genericError;
@@ -463,13 +420,11 @@ class ProductPage extends HTMLElement {
     button.setAttribute('aria-busy', String(state === 'adding'));
   }
 
-  /** L'immagine del prodotto "vola" nel carrello dell'header, che poi sobbalza (esempio "Add to basket"). */
   async flyToCart() {
     const target = this.headerSection?.querySelector('[data-header-cart]');
     const sourceImage = this.querySelector('[data-product-part="media"] img');
     if (!target || !sourceImage || prefersReducedMotion()) return;
 
-    // L'header "a scomparsa" deve essere visibile per far atterrare l'animazione
     this.headerSection.removeAttribute('data-header-hidden');
 
     const from = sourceImage.getBoundingClientRect();
@@ -511,7 +466,6 @@ class ProductPage extends HTMLElement {
     );
     flyer.remove();
 
-    // Il carrello "incassa" il colpo
     animate(target, { scale: [1, 1.15, 0.95, 1] }, { duration: 0.4, ease: 'easeOut' });
   }
 }

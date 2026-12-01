@@ -1,9 +1,6 @@
 /*
- * Pagina collezione — sections/main-collection.liquid, snippets/facets-panel.liquid
- * Lo stile è nelle utility Tailwind del markup (anche lo slider del prezzo <price-range>); qui solo il cassetto
- * dei filtri sotto i 990px (popover nativo): entrata da sinistra e sfondo in dissolvenza (@starting-style +
- * transition-behavior: allow-discrete). Da 990px il popover è sempre visibile nella pagina (classi lg: del markup)
- * e queste regole non valgono. Blocco dello scroll della pagina: frontend/styles/scroll-lock.css.
+ * Pagina collezione (sections/main-collection.liquid, snippets/facets-panel.liquid): animazione del cassetto dei
+ * filtri sotto i 990px. Da 990px il popover è sempre visibile nella pagina.
  */
 
 @layer components {

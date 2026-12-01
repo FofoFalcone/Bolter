@@ -1,6 +1,6 @@
 /*
- * Impostazioni tema → Stile → Testi delle card prodotto → "Centrati" (snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ * Impostazioni tema → Stile → Testi delle card prodotto → "Centrati" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  */
 @layer theme, base, components, utilities;
 

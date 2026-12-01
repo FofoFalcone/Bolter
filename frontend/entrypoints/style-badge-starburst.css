@@ -1,8 +1,6 @@
 /*
- * Impostazioni tema → Stile → Forma dei badge → "Stella" (badge di snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
- *
- * Bollino a stella inclinato (14 punte), come i prezzi in vetrina degli anni '70. Colori dello schema.
+ * Impostazioni tema → Stile → Forma dei badge → "Stella" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
  */
 @layer theme, base, components, utilities;
 

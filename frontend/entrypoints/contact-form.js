@@ -1,10 +1,7 @@
 /**
- * Modulo di contatto — custom element <contact-form> (sections/contact-form.liquid, sections/newsletter.liquid e
- * blocco "Newsletter" di sections/footer.liquid, form in snippets/newsletter-form.liquid).
- *
- * Il form resta quello nativo di Shopify (invio con ricaricamento: serve anche al controllo hCaptcha, che può
- * reindirizzare a /challenge). Il componente aggiunge solo lo stato di invio: pulsante "Invio in corso…" con
- * aria-busy e niente doppi invii. Al ritorno con "indietro" (bfcache) il pulsante torna utilizzabile.
+ * Stato di invio dei form: custom element <contact-form> (sections/contact-form.liquid, newsletter.liquid,
+ * blocco Newsletter del footer). Il form resta nativo, con ricaricamento: serve a hCaptcha, che può reindirizzare
+ * a /challenge.
  */
 
 class ContactForm extends HTMLElement {
@@ -18,6 +15,7 @@ class ContactForm extends HTMLElement {
     this.abort = new AbortController();
     const { signal } = this.abort;
     this.form.addEventListener('submit', this.onSubmit, { signal });
+    // Ritorno con "indietro" (bfcache): il pulsante torna utilizzabile
     window.addEventListener('pageshow', this.reset, { signal });
   }
 
@@ -26,7 +24,6 @@ class ContactForm extends HTMLElement {
   }
 
   onSubmit = (event) => {
-    // Già in invio: il secondo clic non manda un altro messaggio
     if (this.button.getAttribute('aria-busy') === 'true') {
       event.preventDefault();
       return;

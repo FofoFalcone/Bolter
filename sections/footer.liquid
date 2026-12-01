@@ -1,23 +1,14 @@
 {%- comment -%}
-  Footer del negozio (section group "footer-group").
-  Riferimento: Simple Design System (Figma) → Sections / Footer (colonna brand + liste di link "Text Link List").
-
-  - Newsletter (blocco, al massimo uno): fascia sopra le colonne oppure una colonna. Form condiviso con la section
-    newsletter (snippets/newsletter-form.liquid), stato di invio con <contact-form> (contact-form.js, solo se c'è).
-  - Colonna brand: logo (o nome del negozio), breve descrizione, link ai social (Impostazioni tema → Social media),
-    "Segui su Shop".
-  - Colonne: blocchi "Menu" (link_list Shopify), "Testo", "Newsletter" in colonna. Da 990px un binario per blocco,
-    in proporzione al contenuto (--footer-columns): funziona con qualsiasi numero di blocchi.
-  - Riga finale: copyright, dati aziendali (ragione sociale, sede, P.IVA: in Italia la partita IVA va indicata sul
-    sito), link alle policy del negozio, paese/lingua, icone dei metodi di pagamento attivi.
-  Stile: solo utility Tailwind.
+  Footer (gruppo footer). Newsletter: form condiviso snippets/newsletter-form.liquid, stato di invio con
+  <contact-form> (contact-form.js, solo se c'è il blocco). Da 990px un binario per blocco (--footer-columns).
+  Dati aziendali: in Italia la partita IVA va indicata sul sito.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
 {%- liquid
   assign s = section.settings
 
-  # Social: id usato nelle impostazioni tema (social_<id>_link) e nome del brand da mostrare
+  # id delle impostazioni tema (social_<id>_link) e nome del brand
   assign social_ids = 'instagram,facebook,tiktok,youtube,x,linkedin' | split: ','
   assign social_names = 'Instagram,Facebook,TikTok,YouTube,X,LinkedIn' | split: ','
   assign has_social = false
@@ -47,8 +38,7 @@
     endfor
   endif
 
-  # Binari della griglia da 990px: brand più largo, newsletter e testo più larghi dei menu.
-  # La newsletter "a fascia" sta sopra la griglia e non ha un binario.
+  # La newsletter "a fascia" sta sopra la griglia e non ha un binario
   assign footer_columns = 'minmax(0,1.5fr)'
   assign newsletter_band = nil
   assign has_newsletter = false
@@ -79,7 +69,6 @@
 -%}
 
 <footer class="border-t border-border bg-background">
-  {%- comment -%} Newsletter a fascia: titolo a sinistra, form a destra da 990px {%- endcomment -%}
   {%- if newsletter_band -%}
     {%- assign block = newsletter_band -%}
     {%- assign form_id = 'FooterNewsletter-' | append: block.id -%}
@@ -113,10 +102,6 @@
     </div>
   {%- endif -%}
 
-  {%- comment -%}
-    Sotto i 750px i menu stanno affiancati su due colonne, brand, testi e newsletter occupano la riga intera.
-    Tra 750 e 990px quattro colonne (brand su due); da 990px un binario per blocco.
-  {%- endcomment -%}
   <div
     class="page-width grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:gap-x-8 md:py-16 lg:grid-cols-(--footer-columns) lg:gap-x-12"
     style="--footer-columns: {{ footer_columns }};"
@@ -305,9 +290,8 @@
       {%- if show_country or show_language or s.show_payment_icons -%}
         <div class="flex flex-col gap-6 lg:items-end">
           {%- comment -%}
-            Paese/valuta e lingua: form 'localization' nativo, funziona senza JS. Si conferma con il pulsante: cambiare
-            paese alla sola scelta dell'opzione sarebbe un cambio di contesto inatteso (WCAG 3.2.2), e con le frecce alcuni
-            browser lo farebbero a ogni opzione. Solo i selettori con più di un'opzione.
+            Conferma con il pulsante: cambiare alla sola scelta dell'opzione è un cambio di contesto inatteso
+            (WCAG 3.2.2) e con le frecce alcuni browser cambierebbero a ogni opzione.
           {%- endcomment -%}
           {%- if show_country or show_language -%}
             {%- form 'localization', id: 'FooterLocalizationForm', class: 'flex flex-wrap items-end gap-3' -%}
@@ -382,9 +366,7 @@
   </div>
 
   {%- comment -%}
-    Nome del negozio a tutta larghezza (Impostazioni tema → Stile → Nome del negozio grande nel footer): firma
-    tipografica degli stili Graphic, Editorial e Retro (contorno luminoso). Decorativo (il nome è già nel logo e nel copyright), quindi
-    nascosto ai lettori di schermo. Misura del testo in snippets/head-styles.liquid.
+    Nome del negozio grande: decorativo (il nome è già nel logo e nel copyright). Misura in snippets/head-styles.liquid.
   {%- endcomment -%}
   {%- if settings.style_footer_wordmark -%}
     <div class="footer-wordmark page-width pb-4" aria-hidden="true" style="--chars: {{ shop.name.size | at_least: 1 }};">
@@ -395,9 +377,8 @@
 
 {%- if has_newsletter -%}
   {%- comment -%}
-    Senza section_index: nel gruppo footer section.index conta dal gruppo, quindi il footer vale 1 e lo script
-    partiva subito con priorità alta come se fosse la prima section della pagina (Lighthouse mobile, 2026-11-12).
-    Il footer viene sempre dopo <main>: si carica quando si avvicina alla vista.
+    Senza section_index: nel gruppo footer section.index conta dal gruppo, e con 1 lo script partirebbe subito
+    come per la prima section della pagina.
   {%- endcomment -%}
   {% render 'vite-tag-deferred', entry: 'contact-form.js' %}
 {%- endif -%}

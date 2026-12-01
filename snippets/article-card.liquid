@@ -1,17 +1,7 @@
 {%- comment -%}
-  Card di un articolo del blog (pagina blog, e riusabile in altre section). Tutta la card è cliccabile: il link del
-  titolo si estende con ::after; i tag restano testo (il filtro per tag è nella pagina del blog).
-  In evidenza (featured): immagine e testo affiancati da 990px, titolo più grande.
-
-  Parametri:
-  - article: articolo (obbligatorio)
-  - featured: true per la card in evidenza (primo articolo)
-  - ratio: proporzioni dell'immagine 'landscape' (16:9, default) | 'square' | 'portrait' (4:5)
-  - full_width: true se la card sta in una section a tutta larghezza: aggiunge formati più grandi all'immagine
-  - sizes: attributo sizes dell'immagine
-  - loading / fetchpriority: 'lazy' / 'auto' (default); 'eager' / 'high' per l'immagine LCP
-  - show_image, show_date, show_author, show_excerpt: parti visibili (default true)
-  - heading_tag: tag del titolo (default 'h2')
+  Card di un articolo: link del titolo esteso con ::after, quindi i tag restano testo (niente link annidati).
+  Parametri: article, featured, ratio ('landscape'|'square'|'portrait'), full_width, sizes, loading /
+  fetchpriority, show_image / show_date / show_author / show_excerpt (default true), heading_tag ('h2').
 
   Uso: {% render 'article-card', article: article, sizes: sizes, featured: forloop.first %}
 {%- endcomment -%}

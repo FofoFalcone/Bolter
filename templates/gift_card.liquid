@@ -1,9 +1,7 @@
 {% layout none %}
 {%- comment -%}
-  Pagina del buono regalo (deve essere un template Liquid, non JSON). Shopify la serve dal dominio
-  checkout.shopify.com: niente header, footer né JS del tema; asset e link al negozio sono assoluti.
-  Saldo, stato, codice da copiare, QR (libreria di Shopify, con gift_card.qr_identifier), Apple Wallet, messaggio di chi
-  regala e stampa. Lo script inline non passa da Vite né da Theme Check: dopo ogni modifica controllarne la sintassi.
+  Template Liquid obbligatorio, servito da checkout.shopify.com: niente JS del tema, asset e link al negozio assoluti.
+  Lo script inline non passa da Vite né da Theme Check: dopo ogni modifica controllarne la sintassi.
 {%- endcomment -%}
 {%- liquid
   assign formatted_balance = gift_card.balance | money
@@ -154,7 +152,7 @@
 
     <script>
       (function () {
-        // qrcode.js è in defer: viene eseguito dopo questo script, ma prima di DOMContentLoaded
+        {%- comment -%} qrcode.js è in defer: arriva dopo questo script, ma prima di DOMContentLoaded {%- endcomment %}
         document.addEventListener('DOMContentLoaded', function () {
           var qr = document.querySelector('[data-gift-card-qr]');
           if (qr && window.QRCode) {

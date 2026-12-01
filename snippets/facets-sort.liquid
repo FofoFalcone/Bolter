@@ -1,15 +1,7 @@
 {%- comment -%}
-  Form di ordinamento dei risultati. Condiviso da collezione e ricerca.
-  Form a parte dal pannello dei filtri: funziona anche senza filtri. Senza JS mantiene i filtri attivi con campi
-  nascosti e mostra il pulsante "Applica"; con JS <product-facets> legge solo la select (data-facets-sort).
-  La condizione per mostrarlo (ordinamento attivo, risultati presenti) resta nella section.
-
-  Parametri:
-  - results: collection o search
-  - section_id: id della section (id univoco della select)
-  - action: URL del form (collection.url o routes.search_url)
-  - sort_by: ordinamento attuale
-  - terms: termini di ricerca (solo nella ricerca: input nascosti q e options[prefix])
+  Ordinamento di collezione e ricerca, in un form a parte dai filtri (funziona anche senza): senza JS ripete i
+  filtri attivi in campi nascosti.
+  Parametri: results, section_id, action, sort_by, terms (solo ricerca).
 
   Uso: {% render 'facets-sort', results: collection, section_id: section.id, action: collection.url, sort_by: sort_by %}
 {%- endcomment -%}

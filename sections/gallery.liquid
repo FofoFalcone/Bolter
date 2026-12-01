@@ -1,21 +1,9 @@
 {%- comment -%}
-  Galleria animata con otto disposizioni 3D: lista, griglia, coverflow, pila, cilindro, anello,
-  spirale e sfera. Ogni disposizione ha le sue opzioni nello schema (mostrate con visible_if).
-  Sotto i 750px può usare una disposizione diversa (arrangement_mobile, es. spirale su mobile e griglia su
-  desktop): gallery.js la cambia al volo se la finestra attraversa quella larghezza.
-  Ispirata al componente Gallery di Motion+ (https://motion.dev/examples/react-gallery-playground),
-  reimplementata da zero con le API gratuite di Motion: nessun codice Motion+.
-
-  - JS attivo: scena 3D con trascinamento, inerzia, frecce, tastiera e apertura dell'elemento.
-  - Senza JS: carosello nativo con scroll-snap, didascalie e link sotto ogni elemento.
-  - Gli elementi sono posizionati dal JS con transform: niente data-animate.
-  - Blocchi prodotto: la card prodotto del tema (snippets/product-card.liquid, layout 'fill'), uguale a
-    quella delle altre section. Con JS il clic sulla card in primo piano apre l'anteprima rapida
-    (snippets/quick-view.liquid) al posto dell'apertura nella galleria; senza JS, o con l'anteprima
-    disattivata nel blocco, è un link alla pagina prodotto.
-  JS: frontend/entrypoints/gallery.js + le sole disposizioni scelte (frontend/entrypoints/gallery-<arrangement>.js,
-  base comune in frontend/scripts/gallery-arrangements.js)
-  CSS: frontend/entrypoints/gallery.css
+  Galleria 3D con otto disposizioni (anche diversa sotto i 750px). Ispirata a Motion+ Gallery, reimplementata
+  con le API gratuite di Motion: nessun codice Motion+. Senza JS è un carosello con scroll-snap.
+  Elementi posizionati dal JS con transform: niente data-animate.
+  JS: frontend/entrypoints/gallery.js + gallery-<arrangement>.js (base in frontend/scripts/gallery-arrangements.js).
+  CSS: frontend/entrypoints/gallery.css.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'inline-css', entry: 'gallery.css' %}
@@ -28,23 +16,19 @@
   endif
   assign instructions_id = 'GalleryInstructions-' | append: section.id
   assign quick_view_id = 'QuickView-' | append: section.id
-  # Larghezza reale dell'elemento: min(item_width, 70vw), cioè item_width da item_width / 0.7 px in su (arrotondato per
-  # eccesso) e 70vw sotto. Scritto senza min() perché vale in ogni browser; prima 70vw anche dove l'elemento è già al
-  # massimo (412px: 288 invece di 280 → con DPR 1,75 scaricava 600 invece di 500)
+  # sizes = min(item_width, 70vw), scritto con una media query (da item_width / 0.7 px in su) senza min()
   assign sizes_breakpoint = s.item_width | times: 10 | plus: 6 | divided_by: 7
   assign image_sizes = '(min-width: ' | append: sizes_breakpoint | append: 'px) ' | append: s.item_width | append: 'px, 70vw'
   assign default_link_label = 'sections.gallery.link' | t
   assign placeholder_title = 'products.product.placeholder_title' | t
 
-  # Immagini inserite a uno schermo dalla galleria (snippets/deferred-media.liquid), non quando lo decide il browser:
-  # con loading="lazy" su una connessione lenta partivano all'apertura della home e rallentavano la foto della hero.
-  # Non nelle prime due section, che possono essere già in vista (con Section Rendering section.index è vuoto).
+  # deferred-media (CLAUDE.md → JavaScript); mai nelle prime due section. Con Section Rendering section.index è vuoto.
   assign defer_media = false
   if section.index > 2
     assign defer_media = true
   endif
 
-  # Disposizione sotto i 750px: "Uguale al desktop" (o setting assente nelle section salvate prima) = la stessa
+  # Setting assente nelle section salvate prima = come il desktop
   assign arrangement_mobile = s.arrangement_mobile
   if arrangement_mobile == blank or arrangement_mobile == 'same'
     assign arrangement_mobile = s.arrangement
@@ -58,8 +42,6 @@
     endif
   endfor
 
-  # Didascalie e link sotto la scena (con JS, per l'elemento in primo piano): se nessun elemento ne ha, la section
-  # finisce con la scena, senza padding inferiore
   assign has_details = false
   for block in section.blocks
     if block.settings.caption != blank or s.enable_open and block.settings.link != blank
@@ -68,10 +50,8 @@
     endif
   endfor
 
-  # Barra flottante in fondo alla scena (frecce e contatore, pausa dei video). La scena le riserva una fascia
-  # (--gallery-controls-space, padding inferiore della scena): gli elementi si dispongono sopra, quindi la barra
-  # non copre l'elemento in primo piano, mentre ciò che sporge (griglia, disposizioni 3D) le passa sotto.
-  # 4rem = barra da 44px a 16px dal fondo, più un piccolo margine.
+  # Fascia riservata alla barra dei comandi (padding inferiore della scena), così non copre l'elemento in primo
+  # piano. 4rem = barra da 44px a 16px dal fondo più un margine.
   assign show_arrows = false
   if section.blocks.size > 1
     assign show_arrows = true
@@ -81,15 +61,13 @@
     assign controls_space = '4rem'
   endif
 
-  # Altezza della scena sotto i 750px: coverflow e pila stanno su un piano, l'elemento più un margine basta (l'altezza
-  # scelta nell'editor lascerebbe un vuoto attorno alla card). Le disposizioni 3D hanno bisogno di tutta la scena.
-  # L'altezza scelta comprende la fascia della barra.
+  # Sotto i 750px coverflow e pila stanno su un piano: basta l'elemento più un margine, l'altezza scelta lascerebbe
+  # un vuoto attorno alla card.
   assign stage_height = 'max(min(' | append: s.stage_height | append: 'px, 80svh), calc(var(--gallery-item-height) + 4rem + var(--gallery-controls-space)))'
   assign stage_height_mobile = stage_height
   if arrangement_mobile == 'coverflow' or arrangement_mobile == 'stack'
     assign stage_height_mobile = 'calc(var(--gallery-item-height) + 4rem + var(--gallery-controls-space))'
   endif
-  # Schermo intero (come la hero): lo schermo sotto l'header, a ogni larghezza; mai meno dell'elemento più i margini
   if s.full_height
     assign stage_height = 'max(calc(100svh - var(--header-height, 0px)), calc(var(--gallery-item-height) + 4rem + var(--gallery-controls-space)))'
     assign stage_height_mobile = stage_height
@@ -105,9 +83,7 @@
 -%}
 
 {%- comment -%}
-  Con JS la section va da bordo a bordo con la scena: niente padding superiore senza titolo né testo introduttivo,
-  niente padding inferiore senza didascalie/link sotto la scena (la barra dei comandi è dentro di essa). Senza JS
-  (carosello scorrevole) i padding restano.
+  Con JS la scena va a filo: niente padding sopra senza titolo né sotto senza didascalie (la barra è nella scena).
 {%- endcomment -%}
 {%- liquid
   assign has_header = false
@@ -136,10 +112,6 @@
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
-    {%- comment -%}
-      --gallery-item-*: misure degli elementi (anche nel carosello senza JS); --gallery-stage-height:
-      altezza della scena 3D, limitata su mobile; --gallery-perspective: distanza della camera.
-    {%- endcomment -%}
     <animated-gallery
       class="group/gallery block"
       role="region"
@@ -225,9 +197,8 @@
 
       <div class="relative">
         {%- comment -%}
-          Scena: con JS (js:) diventa un'area 3D a altezza fissa; senza JS è un carosello scorrevole. Il padding inferiore
-          è la fascia della barra dei comandi: gallery.js misura il content box, quindi le disposizioni (e l'elemento
-          aperto) occupano l'area sopra, e il piano si centra lì.
+          Il padding inferiore è la fascia della barra: gallery.js misura il content box, quindi le disposizioni
+          e l'elemento aperto stanno sopra.
         {%- endcomment -%}
         <div
           data-gallery-stage
@@ -274,10 +245,7 @@
                 {{ block.shopify_attributes }}
               >
                 {%- if block.type == 'product' -%}
-                  {%- comment -%}
-                    Card prodotto del tema (impostazioni del tema → Card prodotto), alta quanto l'elemento della
-                    galleria; il suo controllo principale (anteprima rapida o link) è il data-gallery-control.
-                  {%- endcomment -%}
+                  {%- comment -%} Il controllo principale della card (anteprima rapida o link) è il data-gallery-control {%- endcomment -%}
                   <div class="h-(--gallery-item-height)">
                     {% render 'product-card',
                       product: block_product,
@@ -385,11 +353,8 @@
 
         {%- if show_arrows or has_video -%}
           {%- comment -%}
-            Barra flottante: fuori dalla scena (un pointerdown sui pulsanti non avvia il trascinamento), sopra la sua
-            fascia inferiore. Sfondo dello schema e ombra: resta leggibile anche sopra gli elementi che le passano sotto.
-            Si nasconde con un elemento aperto (frecce inattive, il video aperto ha i suoi comandi). Con "Mostra
-            frecce" spento le frecce restano raggiungibili da tastiera (compaiono col focus); la barra si vede da sola
-            solo per la pausa dei video.
+            Fuori dalla scena: un pointerdown sui pulsanti non deve avviare il trascinamento. Con "Mostra frecce"
+            spento le frecce restano raggiungibili da tastiera (compaiono col focus).
           {%- endcomment -%}
           <div class="pointer-events-none absolute inset-x-0 bottom-4 hidden justify-center px-4 js:flex">
             <div
@@ -418,9 +383,7 @@
               {%- endif -%}
               {%- if has_video -%}
                 {%- comment -%}
-                  Pausa/riproduzione dei video (WCAG 2.2.2: contenuto in movimento oltre 5 secondi), visibile quando l'elemento
-                  in primo piano è un video. La scelta vale per tutti i video della galleria; con movimento ridotto parte in
-                  pausa. Il nome accessibile (Pausa/Riproduci) lo aggiorna gallery.js.
+                  Pausa dei video (WCAG 2.2.2), per tutti i video della galleria; nome accessibile aggiornato da gallery.js.
                 {%- endcomment -%}
                 <button
                   type="button"
@@ -462,10 +425,8 @@
     {%- endif -%}
 
     {%- comment -%}
-      Solo le disposizioni scelte (gallery-list.js, gallery-grid.js, …): si scaricano insieme a gallery.js, che poi
-      importa quella della larghezza attuale senza nuove richieste. I valori di "arrangement" nello schema coincidono
-      con i nomi dei file. Con una disposizione diversa su mobile si scaricano entrambe (file piccoli, il codice comune
-      è già in gallery.js): chi ruota il tablet o allarga la finestra la trova pronta.
+      Solo le disposizioni scelte, in parallelo a gallery.js che poi le importa senza nuove richieste.
+      I valori di "arrangement" nello schema coincidono con i nomi dei file.
     {%- endcomment -%}
     {%- assign arrangement_entry = 'gallery-' | append: s.arrangement | append: '.js' -%}
     {% render 'vite-tag-deferred', entry: arrangement_entry, section_index: section.index %}
@@ -478,10 +439,8 @@
 </div>
 
 {%- comment -%}
-  ExcessiveSettingsCount (43 su 40): 30 setting dipendono dalle disposizioni scelte (visible_if) e il pannello mostra
-  solo quelli di una o, con una disposizione diversa su mobile, due di esse, quindi il problema che la regola segnala
-  (un pannello troppo lungo) qui resta contenuto. Dividere
-  la section per disposizione moltiplicherebbe le section quasi uguali.
+  ExcessiveSettingsCount: la maggior parte dei setting dipende dalla disposizione (visible_if), quindi il pannello
+  resta corto; dividere la section per disposizione moltiplicherebbe section quasi uguali.
 {%- endcomment -%}
 {% # theme-check-disable ExcessiveSettingsCount %}
 {% schema %}
