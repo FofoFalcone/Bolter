@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin language editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "collection_tabs": {
@@ -859,7 +850,7 @@
         },
         "enable_open": {
           "label": "Apri gli elementi al clic",
-          "info": "L'elemento in primo piano si ingrandisce dentro la galleria. Il link del blocco compare sotto la galleria."
+          "info": "L'elemento in primo piano si ingrandisce dentro la galleria e il link del blocco resta un pulsante. Se è spento, il link è tutta la card."
         },
         "open_room": {
           "label": "Margine dell'elemento aperto",
@@ -885,6 +876,14 @@
           "info": "Sotto i 750px di larghezza. Le impostazioni in comune tra le due disposizioni (come raggio e asse) valgono per entrambe.",
           "options": {
             "same": "Uguale al desktop"
+          }
+        },
+        "text_position": {
+          "label": "Didascalia e pulsante",
+          "info": "Per i blocchi immagine e video. Sotto la galleria compaiono quelli dell'elemento in primo piano.",
+          "options": {
+            "inside": "Nella card",
+            "below": "Sotto la galleria"
           }
         }
       },
