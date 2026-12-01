@@ -155,6 +155,7 @@ class AnimatedGallery extends HTMLElement {
     this.counter = this.querySelector('[data-gallery-counter]');
     this.status = this.querySelector('[data-gallery-status]');
     // Solo con i testi sotto la galleria: mostrano quelli dell'elemento in primo piano
+    this.details = this.querySelector('[data-gallery-details]');
     this.caption = this.querySelector('[data-gallery-caption]');
     this.link = this.querySelector('[data-gallery-link]');
 
@@ -403,6 +404,7 @@ class AnimatedGallery extends HTMLElement {
     const caption = item.dataset.caption ?? '';
 
     if (this.counter) this.counter.textContent = position;
+    this.revealDetails(item);
     if (this.caption) {
       this.caption.textContent = caption;
       this.caption.hidden = !caption;
@@ -423,6 +425,22 @@ class AnimatedGallery extends HTMLElement {
         this.status.textContent = label ? `${position}: ${label}` : position;
       }, 300);
     }
+  }
+
+  /** Testi sotto la galleria: entrano solo quando cambia l'elemento, non al primo rendering. */
+  revealDetails(item) {
+    if (!this.details) return;
+    const previous = this.detailsItem;
+    this.detailsItem = item;
+    if (!previous || previous === item || reducedMotion.matches) return;
+    this.details.getAnimations().forEach((animation) => animation.cancel());
+    this.details.animate(
+      [
+        { opacity: 0, transform: 'translateY(0.5rem)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
   }
 
   setVideosPaused(paused) {
