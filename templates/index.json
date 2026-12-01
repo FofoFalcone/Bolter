@@ -12,8 +12,10 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop.png",
+        "image_mobile": "shopify://shop_images/hero-desktop.png",
+        "layout": "overlay",
+        "sticker": "",
         "width": "full",
         "height": "full",
         "content_horizontal": "center",
@@ -150,7 +152,7 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/new-2.png",
             "overlay": 30,
             "text_tone": "dark",
             "heading": "Automated Collection",
@@ -369,7 +371,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/f958ce84-c90e-4053-bde1-a833ea58c50c.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
