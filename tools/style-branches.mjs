@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkBuildOutput, describeMissing } from './build-output.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAIN = 'main';
@@ -53,6 +54,7 @@ function setup() {
   const driver = path.join(root, 'tools', 'style-merge.mjs').split(path.sep).join('/');
   git(['config', 'merge.bolter-style.name', 'Contenuti degli stili Bolter (tools/style-merge.mjs)']);
   git(['config', 'merge.bolter-style.driver', `node "${driver}" %O %A %B %P`]);
+  git(['config', 'core.hooksPath', '.githooks']);
   const file = path.resolve(root, git(['rev-parse', '--git-common-dir']), 'info', 'attributes');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
@@ -125,6 +127,14 @@ function mergeMain(dir, branch) {
 
 function update() {
   setup();
+  // Gli stili prendono l'output della build di main così com'è: se è incompleto, lo sarebbero tutti i temi collegati
+  const { missing } = checkBuildOutput(MAIN);
+  if (missing.length) {
+    fail(
+      `${MAIN} ha l'output della build incompleto (${missing.length} file citati non sono nel commit):\n` +
+        `${describeMissing(missing)}\n\n  Su ${MAIN}: npm run build, git add assets snippets/vite-tag.liquid, commit; poi rilancia.`,
+    );
+  }
   let failed = 0;
   const open = currentBranch();
   for (const style of STYLES) {
