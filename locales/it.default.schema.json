@@ -3291,6 +3291,210 @@
     },
     "product_addons": {
       "name": "Accessori del prodotto"
+    },
+    "media_accordion": {
+      "name": "Accordion con media",
+      "settings": {
+        "section_width": {
+          "label": "Larghezza",
+          "info": "Cambia qualcosa solo sugli schermi più larghi della larghezza massima della pagina.",
+          "options": {
+            "page": "Pagina",
+            "full": "Tutto lo schermo"
+          }
+        },
+        "heading": {
+          "label": "Titolo",
+          "default": "Pensato nei dettagli"
+        },
+        "intro": {
+          "label": "Introduzione"
+        },
+        "layout": {
+          "label": "Posizione del media",
+          "info": "Da 990px in su; sotto il media è sopra le voci.",
+          "options": {
+            "media_left": "A sinistra",
+            "media_right": "A destra"
+          }
+        },
+        "media_ratio": {
+          "label": "Formato del media",
+          "options": {
+            "square": "Quadrato",
+            "portrait": "Verticale (4:5)",
+            "landscape": "Orizzontale (4:3)"
+          }
+        },
+        "open_first": {
+          "label": "Prima voce aperta"
+        },
+        "header_1": {
+          "content": "Colori"
+        },
+        "color_scheme": {
+          "label": "Schema di colori"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Voce",
+          "settings": {
+            "title": {
+              "label": "Titolo",
+              "default": "Una caratteristica"
+            },
+            "text": {
+              "label": "Testo",
+              "default": "<p>Spiega in poche righe a cosa serve e perché fa la differenza.</p>"
+            },
+            "image": {
+              "label": "Immagine"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Al posto dell'immagine: parte senza audio e in loop quando la voce è aperta."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Accordion con media"
+        }
+      }
+    },
+    "product_specs": {
+      "name": "Specifiche",
+      "settings": {
+        "heading": {
+          "label": "Titolo",
+          "default": "Specifiche"
+        },
+        "intro": {
+          "label": "Introduzione"
+        },
+        "paragraph_1": {
+          "content": "Nel template prodotto collega il valore di ogni specifica a un metafield (icona delle fonti dinamiche): la stessa section vale per tutti i prodotti, e le specifiche senza valore non compaiono."
+        },
+        "columns": {
+          "label": "Gruppi affiancati",
+          "info": "Da 750px in su.",
+          "options": {
+            "1": "Una colonna",
+            "2": "Due colonne"
+          }
+        },
+        "visible_rows": {
+          "label": "Righe visibili",
+          "info": "Le altre compaiono con \"Mostra tutte\". 0 = tutte visibili."
+        },
+        "header_1": {
+          "content": "Colori"
+        },
+        "color_scheme": {
+          "label": "Schema di colori"
+        }
+      },
+      "blocks": {
+        "group": {
+          "name": "Gruppo",
+          "settings": {
+            "heading": {
+              "label": "Titolo del gruppo",
+              "default": "Caratteristiche"
+            }
+          }
+        },
+        "spec": {
+          "name": "Specifica",
+          "settings": {
+            "label": {
+              "label": "Nome",
+              "default": "Dimensioni"
+            },
+            "value": {
+              "label": "Valore",
+              "info": "Collegalo a un metafield del prodotto oppure scrivilo."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Specifiche",
+          "blocks": {
+            "block_1": {
+              "heading": "Caratteristiche"
+            },
+            "block_2": {
+              "label": "Dimensioni"
+            },
+            "block_3": {
+              "label": "Peso"
+            },
+            "block_4": {
+              "label": "Materiale"
+            },
+            "block_5": {
+              "heading": "Assistenza"
+            },
+            "block_6": {
+              "label": "Garanzia"
+            }
+          }
+        }
+      }
+    },
+    "whats_in_box": {
+      "name": "Nella confezione",
+      "settings": {
+        "heading": {
+          "label": "Titolo",
+          "default": "Nella confezione"
+        },
+        "intro": {
+          "label": "Introduzione"
+        },
+        "image": {
+          "label": "Foto d'insieme",
+          "info": "Facoltativa: tutto il contenuto della confezione in una foto, a lato della griglia da 990px."
+        },
+        "columns": {
+          "label": "Colonne",
+          "info": "Con la foto d'insieme al massimo 3."
+        },
+        "header_1": {
+          "content": "Colori"
+        },
+        "color_scheme": {
+          "label": "Schema di colori"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Pezzo",
+          "settings": {
+            "image": {
+              "label": "Immagine",
+              "info": "Meglio su fondo trasparente o bianco: l'immagine non viene ritagliata."
+            },
+            "title": {
+              "label": "Nome",
+              "default": "Accessorio"
+            },
+            "quantity": {
+              "label": "Quantità",
+              "info": "Es. ×2. Vuoto = nessuna indicazione."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Nella confezione"
+        }
+      }
     }
   },
   "settings_schema": {

@@ -377,6 +377,14 @@
       "label": "On this page",
       "empty_editor": "Add at least two sections with a heading after the index: the links use their headings."
     },
+    "product_specs": {
+      "show_all": "Show all specifications ({{ total }})",
+      "show_less": "Show less",
+      "empty_value": "No value for this product"
+    },
+    "whats_in_box": {
+      "quantity": "Quantity:"
+    },
     "product_recommendations": {
       "related_heading": "You may also like",
       "complementary_heading": "Pair it with",

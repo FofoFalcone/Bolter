@@ -377,6 +377,14 @@
       "label": "In questa pagina",
       "empty_editor": "Servono almeno due section con un titolo dopo l'indice: i link usano i loro titoli."
     },
+    "product_specs": {
+      "show_all": "Mostra tutte le specifiche ({{ total }})",
+      "show_less": "Mostra meno",
+      "empty_value": "Nessun valore per questo prodotto"
+    },
+    "whats_in_box": {
+      "quantity": "Quantità:"
+    },
     "product_recommendations": {
       "related_heading": "Ti potrebbe piacere",
       "complementary_heading": "Abbinalo a",

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Gruppo di specifiche (sections/product-specs.liquid): titolo facoltativo e righe <dt>/<dd> già pronte.
+  Non si spezza tra due colonne.
+  Parametri: heading, rows (HTML), attributes (shopify_attributes del blocco gruppo).
+
+  Uso: {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
+{%- endcomment -%}
+<div class="mb-10 break-inside-avoid last:mb-0" {{ attributes }}>
+  {%- if heading != blank -%}
+    <h3 class="mb-2 text-body font-semibold text-headings">{{ heading | escape }}</h3>
+  {%- endif -%}
+  <dl class="border-t border-border-strong">
+    {{- rows -}}
+  </dl>
+</div>
