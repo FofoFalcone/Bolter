@@ -1,1 +1,18 @@
-@layer theme,base,components;@layer utilities{.card-badge[data-badge=sticker]{top:calc(var(--spacing) * 3);left:calc(var(--spacing) * 3);border:var(--style-border-width,1px) solid currentColor;text-transform:uppercase;letter-spacing:.04em;border-radius:0;rotate:-4deg;box-shadow:2px 2px}}
+/*
+ * Impostazioni tema → Stile → Forma dei badge → "Adesivo" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .card-badge[data-badge='sticker'] {
+    top: calc(var(--spacing) * 3);
+    left: calc(var(--spacing) * 3);
+    border: var(--style-border-width, 1px) solid currentColor;
+    border-radius: 0;
+    box-shadow: 2px 2px 0 0 currentColor;
+    rotate: -4deg;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}

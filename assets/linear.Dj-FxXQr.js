@@ -1,0 +1,20 @@
+/*! Motion (c) 2024 Motion B.V., MIT License */
+// node_modules/motion-utils/dist/es/time-conversion.mjs
+/**
+* Converts seconds to milliseconds
+*
+* @param seconds - Time in seconds.
+* @return milliseconds - Converted time in milliseconds.
+*/
+var secondsToMilliseconds = /* @__NO_SIDE_EFFECTS__ */ (seconds) => seconds * 1e3;
+var millisecondsToSeconds = /* @__NO_SIDE_EFFECTS__ */ (milliseconds) => milliseconds / 1e3;
+// node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs
+var generateLinearEasing = (easing, duration, resolution = 10) => {
+	let points = "";
+	const numPoints = Math.max(Math.round(duration / resolution), 2);
+	for (let i = 0; i < numPoints; i++) points += Math.round(easing(i / (numPoints - 1)) * 1e4) / 1e4 + ", ";
+	return `linear(${points.substring(0, points.length - 2)})`;
+};
+export { millisecondsToSeconds as n, secondsToMilliseconds as r, generateLinearEasing as t };
+
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoibGluZWFyLkRqLUZ4WFFyLmpzIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIi4uL25vZGVfbW9kdWxlcy9tb3Rpb24tdXRpbHMvZGlzdC9lcy90aW1lLWNvbnZlcnNpb24ubWpzIiwiLi4vbm9kZV9tb2R1bGVzL21vdGlvbi1kb20vZGlzdC9lcy9hbmltYXRpb24vd2FhcGkvdXRpbHMvbGluZWFyLm1qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIENvbnZlcnRzIHNlY29uZHMgdG8gbWlsbGlzZWNvbmRzXG4gKlxuICogQHBhcmFtIHNlY29uZHMgLSBUaW1lIGluIHNlY29uZHMuXG4gKiBAcmV0dXJuIG1pbGxpc2Vjb25kcyAtIENvbnZlcnRlZCB0aW1lIGluIG1pbGxpc2Vjb25kcy5cbiAqL1xuLyojX19OT19TSURFX0VGRkVDVFNfXyovXG5jb25zdCBzZWNvbmRzVG9NaWxsaXNlY29uZHMgPSAoc2Vjb25kcykgPT4gc2Vjb25kcyAqIDEwMDA7XG4vKiNfX05PX1NJREVfRUZGRUNUU19fKi9cbmNvbnN0IG1pbGxpc2Vjb25kc1RvU2Vjb25kcyA9IChtaWxsaXNlY29uZHMpID0+IG1pbGxpc2Vjb25kcyAvIDEwMDA7XG5cbmV4cG9ydCB7IG1pbGxpc2Vjb25kc1RvU2Vjb25kcywgc2Vjb25kc1RvTWlsbGlzZWNvbmRzIH07XG4vLyMgc291cmNlTWFwcGluZ1VSTD10aW1lLWNvbnZlcnNpb24ubWpzLm1hcFxuIiwiY29uc3QgZ2VuZXJhdGVMaW5lYXJFYXNpbmcgPSAoZWFzaW5nLCBkdXJhdGlvbiwgLy8gYXMgbWlsbGlzZWNvbmRzXG5yZXNvbHV0aW9uID0gMTAgLy8gYXMgbWlsbGlzZWNvbmRzXG4pID0+IHtcbiAgICBsZXQgcG9pbnRzID0gXCJcIjtcbiAgICBjb25zdCBudW1Qb2ludHMgPSBNYXRoLm1heChNYXRoLnJvdW5kKGR1cmF0aW9uIC8gcmVzb2x1dGlvbiksIDIpO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgbnVtUG9pbnRzOyBpKyspIHtcbiAgICAgICAgcG9pbnRzICs9IE1hdGgucm91bmQoZWFzaW5nKGkgLyAobnVtUG9pbnRzIC0gMSkpICogMTAwMDApIC8gMTAwMDAgKyBcIiwgXCI7XG4gICAgfVxuICAgIHJldHVybiBgbGluZWFyKCR7cG9pbnRzLnN1YnN0cmluZygwLCBwb2ludHMubGVuZ3RoIC0gMil9KWA7XG59O1xuXG5leHBvcnQgeyBnZW5lcmF0ZUxpbmVhckVhc2luZyB9O1xuLy8jIHNvdXJjZU1hcHBpbmdVUkw9bGluZWFyLm1qcy5tYXBcbiJdLCJpZ25vcmVMaXN0IjpbMCwxXSwibWFwcGluZ3MiOiI7Ozs7Ozs7QUFPQSxJQUFNLG9EQUF5QixZQUFZLFVBQVU7QUFFckQsSUFBTSxvREFBeUIsaUJBQWlCLGVBQWU7O0FDVC9ELElBQU0sd0JBQXdCLFFBQVEsVUFDdEMsYUFBYSxPQUNSO0NBQ0QsSUFBSSxTQUFTO0NBQ2IsTUFBTSxZQUFZLEtBQUssSUFBSSxLQUFLLE1BQU0sV0FBVyxVQUFVLEdBQUcsQ0FBQztDQUMvRCxLQUFLLElBQUksSUFBSSxHQUFHLElBQUksV0FBVyxLQUMzQixVQUFVLEtBQUssTUFBTSxPQUFPLEtBQUssWUFBWSxFQUFFLElBQUksR0FBSyxJQUFJLE1BQVE7Q0FFeEUsT0FBTyxVQUFVLE9BQU8sVUFBVSxHQUFHLE9BQU8sU0FBUyxDQUFDLEVBQUU7QUFDNUQifQ==
