@@ -5,6 +5,7 @@
   "scripts": {
     "watch": "node tools/watch.mjs",
     "build": "vite build",
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "build:check": "vite build --outDir .build-check --emptyOutDir",
     "chunks:save": "npm run build:check && node tools/compare-chunks.mjs save",
     "chunks:compare": "npm run build:check && node tools/compare-chunks.mjs",

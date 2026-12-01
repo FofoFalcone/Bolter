@@ -50,7 +50,7 @@ Standard storefront events and actions (giugno 2026): helper in `frontend/script
 
 ## Regole non negoziabili
 
-- **Mai modificare `assets/` o `snippets/vite-tag.liquid`**: sono output generato (in `.gitignore`). Le sorgenti stanno in `frontend/`.
+- **Mai modificare `assets/` o `snippets/vite-tag.liquid`**: sono output generato. Le sorgenti stanno in `frontend/`. Sono **tracciati** in git, perché l'integrazione GitHub pubblica il branch senza build: un commit su `main` che cambia `frontend/` include l'output di `npm run build` (nel watch è non minificato), con i file nuovi e quelli eliminati. Prima erano in `.gitignore` e i file con hash non arrivavano mai nel commit: temi senza JS finché non si faceva un push con la CLI. L'hook `.githooks/pre-commit` (`tools/build-output.mjs`, attivato da `npm install` o `styles:setup`) blocca i commit che citano file mancanti, e `styles:update` non parte se `main` è in quello stato.
 - **Mai eseguire push o comandi che scrivono sullo store** (`shopify theme push`, `shopify:push:*`, `shopify theme publish`, `delete`, `rename`) senza richiesta esplicita dell'utente nel messaggio corrente. Per la produzione chiedi sempre conferma.
   Questa regola è anche imposta tecnicamente in `.claude/settings.json`: push in produzione, `--live`/`--allow-live`, `publish`, `delete` e `rename` sono bloccati (regole `deny` + hook `PreToolUse`); il push sul tema di sviluppo richiede conferma. Se un comando viene bloccato, non cercare di aggirarlo: indica all'utente il comando da eseguire manualmente.
 - **Mai modificare `config/settings_data.json`** salvo richiesta esplicita: contiene le personalizzazioni del merchant.
