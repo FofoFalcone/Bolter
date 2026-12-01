@@ -48,6 +48,15 @@
     "gallery_DU63QJ": {
       "type": "gallery",
       "blocks": {
+        "image_kcac8B": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/set-adesivi-1_32a724d4-0df5-4989-b3ae-361784956db4.jpg",
+            "caption": "Tutti i nostri migliori prodotti",
+            "link": "shopify://collections/felpe-e-giacche",
+            "link_label": "Discover"
+          }
+        },
         "product_hYzqUM": {
           "type": "product",
           "settings": {
@@ -85,6 +94,7 @@
         }
       },
       "block_order": [
+        "image_kcac8B",
         "product_hYzqUM",
         "product_nt7TtG",
         "product_YDMhXB",
