@@ -6090,6 +6090,10 @@
       padding-top: calc(var(--spacing) * 8);
     }
 
+    .md\:pt-10 {
+      padding-top: calc(var(--spacing) * 10);
+    }
+
     .md\:pb-0 {
       padding-bottom: 0;
     }
