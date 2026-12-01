@@ -455,12 +455,13 @@
       </div>
 
       {%- if has_details -%}
-        <div class="page-width hidden flex-col items-center gap-3 pt-6 text-center js:flex">
-          <p data-gallery-caption class="text-body text-foreground" hidden></p>
+        {%- comment -%} Titolo e pulsante dell'elemento in primo piano: gallery.js li aggiorna e li fa entrare a ogni cambio {%- endcomment -%}
+        <div data-gallery-details class="page-width hidden flex-col items-center gap-5 pt-8 text-center js:flex md:pt-10">
+          <p data-gallery-caption class="max-w-2xl text-heading text-balance text-headings md:text-subtitle" hidden></p>
           {%- if s.enable_open -%}
             <a
               data-gallery-link
-              class="button button-neutral button-sm"
+              class="button button-primary"
               data-default-label="{{ default_link_label | escape }}"
               hidden
             ></a>
