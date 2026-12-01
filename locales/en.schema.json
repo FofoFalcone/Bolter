@@ -457,6 +457,10 @@
         "show_breadcrumbs": {
           "label": "Show breadcrumbs",
           "info": "Breadcrumb trail above the title (Home › …). Below 750px only the link to the parent page is shown."
+        },
+        "show_buy_bar": {
+          "label": "Sticky buy bar",
+          "info": "Appears at the bottom when the \"Add to cart\" button scrolls out of view."
         }
       },
       "blocks": {
@@ -479,7 +483,20 @@
           }
         },
         "variant_picker": {
-          "name": "Variant picker"
+          "name": "Variant picker",
+          "settings": {
+            "option_style": {
+              "label": "Option style",
+              "options": {
+                "buttons": "Buttons and color swatches",
+                "cards": "Cards with image and price"
+              }
+            },
+            "card_option_names": {
+              "label": "Options shown as cards",
+              "info": "Comma-separated names, e.g. Bundle. Empty = all options. Cards show the variant image, the price and the saving on the compare-at price."
+            }
+          }
         },
         "quantity_selector": {
           "name": "Quantity selector"
@@ -527,6 +544,35 @@
           "settings": {
             "paragraph_1": {
               "content": "Appears only if at least one location has pickup enabled in Settings → Shipping and delivery."
+            }
+          }
+        },
+        "addons": {
+          "name": "Add-ons",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "info": "Empty = \"Complete your purchase\"."
+            },
+            "text": {
+              "label": "Text"
+            },
+            "source": {
+              "label": "Products",
+              "options": {
+                "complementary": "Complementary (Search & Discovery app)",
+                "manual": "Picked by hand"
+              }
+            },
+            "limit": {
+              "label": "Maximum number of products"
+            },
+            "products": {
+              "label": "Products picked by hand",
+              "info": "Used only with \"Picked by hand\"."
+            },
+            "paragraph_1": {
+              "content": "Customers tick the add-ons and add them to the cart together with the product. Sold-out products and products that require a subscription are not shown."
             }
           }
         }
@@ -3231,6 +3277,29 @@
           }
         }
       }
+    },
+    "page_index": {
+      "name": "Page index",
+      "settings": {
+        "paragraph_1": {
+          "content": "One link for each following section that has a heading; the link text is the section heading. It stays at the top while scrolling and highlights the section being read."
+        },
+        "label": {
+          "label": "Name for screen readers",
+          "info": "Empty = \"On this page\"."
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Page index"
+        }
+      }
+    },
+    "product_addons": {
+      "name": "Product add-ons"
     }
   },
   "settings_schema": {

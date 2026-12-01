@@ -1,0 +1,89 @@
+{%- comment -%}
+  Riga di un accessorio (blocco "Accessori" di main-product): casella + immagine, nome, prezzo e, con più varianti,
+  scelta della variante. Non è un campo del form: product-addons.js aggiunge le caselle spuntate al prodotto.
+  Prodotti senza varianti disponibili o con abbonamento obbligatorio non si mostrano.
+  Parametri: product, id_prefix (unico nella pagina).
+
+  Uso: {% render 'product-addon', product: addon, id_prefix: block.id %}
+{%- endcomment -%}
+{%- liquid
+  assign addon_variant = product.selected_or_first_available_variant
+  assign show_addon = true
+  if product.available == false or addon_variant.available == false or addon_variant.requires_selling_plan
+    assign show_addon = false
+  endif
+  assign addon_id = id_prefix | append: '-' | append: product.id
+-%}
+{%- if show_addon -%}
+  <li
+    class="flex items-start gap-3 rounded-lg border border-border bg-background p-3 transition-colors duration-150 has-checked:border-primary motion-reduce:transition-none"
+    data-addon
+  >
+    <label for="{{ addon_id }}" class="group flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+      <span class="relative mt-0.5 flex size-5 shrink-0">
+        <input
+          type="checkbox"
+          id="{{ addon_id }}"
+          value="{{ addon_variant.id }}"
+          class="peer checkbox group-hover:border-foreground"
+          data-addon-input
+        >
+        {% render 'icon',
+          name: 'check',
+          size: 16,
+          class: 'check-tick pointer-events-none absolute inset-0 m-auto text-primary-foreground'
+        %}
+      </span>
+      {%- if product.featured_media -%}
+        <span class="size-14 shrink-0 overflow-hidden rounded-md bg-surface">
+          {{-
+            product.featured_media
+            | image_url: width: 112
+            | image_tag: widths: '56, 112', sizes: '56px', loading: 'lazy', alt: '', class: 'size-full object-cover'
+          -}}
+        </span>
+      {%- endif -%}
+      <span class="flex min-w-0 flex-1 flex-col gap-1">
+        <span class="text-body-sm font-semibold text-pretty text-foreground">{{ product.title | escape }}</span>
+        <span class="flex flex-wrap items-baseline gap-x-2 text-body-sm" data-addon-price>
+          <span class="text-foreground">{{ addon_variant.price | money }}</span>
+          {%- if addon_variant.compare_at_price > addon_variant.price -%}
+            <s class="text-muted">
+              <span class="sr-only">{{ 'products.product.price.regular' | t }}</span>
+              {{ addon_variant.compare_at_price | money }}
+            </s>
+          {%- endif -%}
+        </span>
+      </span>
+    </label>
+
+    {%- unless product.has_only_default_variant -%}
+      {%- comment -%} Fuori dalla label: un clic sul menu non deve spuntare la casella {%- endcomment -%}
+      <select
+        class="max-w-36 shrink-0 self-center rounded-md border border-input-border bg-input py-1.5 ps-2 pe-7 text-body-sm text-input-foreground"
+        aria-label="{{ 'products.product.addons.variant' | t: product: product.title | escape }}"
+        data-addon-variant
+      >
+        {%- for addon_option in product.variants -%}
+          {%- if addon_option.available and addon_option.requires_selling_plan == false -%}
+            {%- capture addon_price_html -%}
+              <span class="text-foreground">{{ addon_option.price | money }}</span>
+              {%- if addon_option.compare_at_price > addon_option.price -%}
+                <s class="text-muted"><span class="sr-only">{{ 'products.product.price.regular' | t }}</span> {{ addon_option.compare_at_price | money }}</s>
+              {%- endif -%}
+            {%- endcapture -%}
+            <option
+              value="{{ addon_option.id }}"
+              data-price-html="{{ addon_price_html | strip | escape }}"
+              {% if addon_option.id == addon_variant.id %}
+                selected
+              {% endif %}
+            >
+              {{- addon_option.title | escape -}}
+            </option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    {%- endunless -%}
+  </li>
+{%- endif -%}

@@ -25,7 +25,7 @@
   view-event-payload='{{ product | standard_event_data: "view", context: "page" | escape }}'
 >
 <product-page
-  class="page-width grid gap-8 {% if section.settings.show_breadcrumbs %}pt-6 pb-8 md:pt-8 md:pb-12{% else %}py-8 md:py-12{% endif %} lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
+  class="group/product page-width grid gap-8 {% if section.settings.show_breadcrumbs %}pt-6 pb-8 md:pt-8 md:pb-12{% else %}py-8 md:py-12{% endif %} lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
   data-section-id="{{ section.id }}"
   data-product-url="{{ product.url }}"
   data-variant-id="{{ current_variant.id }}"
@@ -105,9 +105,16 @@
           </div>
 
         {%- when 'variant_picker' -%}
+          {%- liquid
+            assign card_options = ''
+            if block.settings.option_style == 'cards'
+              assign card_options = block.settings.card_option_names | default: '*'
+            endif
+          -%}
           {% render 'product-variant-picker',
             product: product,
             section_id: section.id,
+            card_options: card_options,
             attributes: block.shopify_attributes
           %}
 
@@ -119,6 +126,65 @@
             form_id: product_form_id,
             attributes: block.shopify_attributes
           %}
+
+        {%- when 'addons' -%}
+          {%- liquid
+            assign addons_manual = false
+            if block.settings.source == 'manual'
+              assign addons_manual = true
+            endif
+            assign addons_heading = block.settings.heading
+            if addons_heading == blank
+              assign addons_heading = 'products.product.addons.heading' | t
+            endif
+            assign addons_heading_id = 'AddonsHeading-' | append: block.id
+          -%}
+          {%- comment -%}
+            Solo con JS (product-addons.js le aggiunge al prodotto). Complementari: le righe arrivano dalla
+            Product Recommendations API (sections/product-addons.liquid); senza consigli il blocco sparisce.
+          {%- endcomment -%}
+          <product-addons
+            class="hidden flex-col gap-3 js:flex"
+            {% unless addons_manual %}
+              data-url="{{ routes.product_recommendations_url }}?section_id=product-addons&product_id={{ product.id }}&limit={{ block.settings.limit }}&intent=complementary"
+            {% endunless %}
+            role="group"
+            aria-labelledby="{{ addons_heading_id }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="flex flex-col gap-1">
+              <h2 id="{{ addons_heading_id }}" class="text-body font-semibold text-foreground">{{ addons_heading | escape }}</h2>
+              {%- if block.settings.text != blank -%}
+                <p class="text-body-sm text-muted">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- if addons_manual -%}
+              <ul class="flex flex-col gap-2" role="list" data-addons-list>
+                {%- for addon in block.settings.products -%}
+                  {%- unless addon.id == product.id -%}
+                    {% render 'product-addon', product: addon, id_prefix: block.id %}
+                  {%- endunless -%}
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              {%- comment -%} Scheletro: due righe, l'arrivo dei consigli non sposta il pulsante d'acquisto {%- endcomment -%}
+              <ul class="flex flex-col gap-2" aria-hidden="true" data-addons-list>
+                {%- for i in (1..2) -%}
+                  <li class="flex items-center gap-3 rounded-lg border border-border p-3">
+                    <span class="skeleton size-5 rounded-sm"></span>
+                    <span class="skeleton size-14 rounded-md"></span>
+                    <span class="flex flex-1 flex-col gap-2">
+                      <span class="skeleton h-4 w-3/4 rounded-sm"></span>
+                      <span class="skeleton h-4 w-1/4 rounded-sm"></span>
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if request.design_mode -%}
+              <p class="text-body-sm text-muted" data-addons-empty hidden>{{ 'products.product.addons.empty_editor' | t }}</p>
+            {%- endif -%}
+          </product-addons>
 
         {%- when 'pickup_availability' -%}
           {% render 'product-pickup',
@@ -169,6 +235,12 @@
       {%- endcase -%}
     {%- endfor -%}
   </accordion-group>
+
+  {%- comment -%} Solo con il blocco dei pulsanti: la barra invia quel form {%- endcomment -%}
+  {%- assign buy_blocks = section.blocks | where: 'type', 'buy_buttons' -%}
+  {%- if section.settings.show_buy_bar and buy_blocks.size > 0 -%}
+    {% render 'product-buy-bar', product: product, variant: current_variant, form_id: product_form_id %}
+  {%- endif -%}
 </product-page>
 </s-view-event>
 
@@ -219,6 +291,13 @@
       "id": "sticky_info",
       "label": "t:sections.main_product.settings.sticky_info.label",
       "info": "t:sections.main_product.settings.sticky_info.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buy_bar",
+      "label": "t:sections.main_product.settings.show_buy_bar.label",
+      "info": "t:sections.main_product.settings.show_buy_bar.info",
       "default": true
     },
     {
@@ -273,7 +352,31 @@
       "type": "variant_picker",
       "name": "t:sections.main_product.blocks.variant_picker.name",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "select",
+          "id": "option_style",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.option_style.label",
+          "options": [
+            {
+              "value": "buttons",
+              "label": "t:sections.main_product.blocks.variant_picker.settings.option_style.options.buttons"
+            },
+            {
+              "value": "cards",
+              "label": "t:sections.main_product.blocks.variant_picker.settings.option_style.options.cards"
+            }
+          ],
+          "default": "buttons"
+        },
+        {
+          "type": "text",
+          "id": "card_option_names",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.card_option_names.label",
+          "info": "t:sections.main_product.blocks.variant_picker.settings.card_option_names.info",
+          "visible_if": "{{ block.settings.option_style == 'cards' }}"
+        }
+      ]
     },
     {
       "type": "quantity_selector",
@@ -292,6 +395,61 @@
           "label": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
           "info": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.info",
           "default": true
+        }
+      ]
+    },
+    {
+      "type": "addons",
+      "name": "t:sections.main_product.blocks.addons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.blocks.addons.settings.heading.label",
+          "info": "t:sections.main_product.blocks.addons.settings.heading.info"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main_product.blocks.addons.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main_product.blocks.addons.settings.source.label",
+          "options": [
+            {
+              "value": "complementary",
+              "label": "t:sections.main_product.blocks.addons.settings.source.options.complementary"
+            },
+            {
+              "value": "manual",
+              "label": "t:sections.main_product.blocks.addons.settings.source.options.manual"
+            }
+          ],
+          "default": "complementary"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "t:sections.main_product.blocks.addons.settings.limit.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 3,
+          "visible_if": "{{ block.settings.source == 'complementary' }}"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "t:sections.main_product.blocks.addons.settings.products.label",
+          "info": "t:sections.main_product.blocks.addons.settings.products.info",
+          "limit": 10
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.addons.settings.paragraph_1.content"
         }
       ]
     },

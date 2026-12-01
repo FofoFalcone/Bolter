@@ -1,0 +1,1 @@
+import{a as e,c as t,d as n}from"./gallery-arrangements.B0tnjAlX.js";var r=n({direction:()=>e,spacing:e=>e.width,wrapStart:e=>e.count>1?-1:-.5,place(e,n){let r=n.options;return e<0?{x:e*n.width*1.1,z:1,rz:e*10,opacity:t(1+e,0,1)}:{y:-r.peek*e,z:-r.depth*e-e,opacity:t(r.visible+1-e,0,1)}}});export{r as default};
