@@ -1,1 +1,23 @@
-@layer theme,base,components;@layer utilities{.card-badge[data-badge=tag]{border-inline-start:3px solid var(--card-badge-accent,var(--color-badge-sale));background-color:var(--color-background);color:var(--color-foreground);letter-spacing:.12em;text-transform:uppercase;border-radius:0;font-size:.6875rem}.card-badge[data-badge=tag][data-badge-tone=neutral]{--card-badge-accent:var(--color-border-strong)}}
+/*
+ * Impostazioni tema → Stile → Forma dei badge → "Etichetta" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
+ *
+ * Il colore del badge fa solo da barretta: come testo può essere chiaro e non avrebbe contrasto.
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .card-badge[data-badge='tag'] {
+    border-radius: 0;
+    border-inline-start: 3px solid var(--card-badge-accent, var(--color-badge-sale));
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .card-badge[data-badge='tag'][data-badge-tone='neutral'] {
+    --card-badge-accent: var(--color-border-strong);
+  }
+}

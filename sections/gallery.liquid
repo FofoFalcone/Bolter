@@ -42,14 +42,6 @@
     endif
   endfor
 
-  assign has_details = false
-  for block in section.blocks
-    if block.settings.caption != blank or s.enable_open and block.settings.link != blank
-      assign has_details = true
-      break
-    endif
-  endfor
-
   # Fascia riservata alla barra dei comandi (padding inferiore della scena), così non copre l'elemento in primo
   # piano. 4rem = barra da 44px a 16px dal fondo più un margine.
   assign show_arrows = false
@@ -83,9 +75,25 @@
 -%}
 
 {%- comment -%}
-  Con JS la scena va a filo: niente padding sopra senza titolo né sotto senza didascalie (la barra è nella scena).
+  Con JS la scena va a filo: niente padding sopra senza titolo né sotto senza testi sotto la galleria (la barra
+  è nella scena). Setting assente nelle section salvate prima = testi nella card.
 {%- endcomment -%}
 {%- liquid
+  assign text_below = false
+  if s.text_position == 'below'
+    assign text_below = true
+  endif
+
+  assign has_details = false
+  if text_below
+    for block in section.blocks
+      if block.settings.caption != blank or s.enable_open and block.settings.link != blank
+        assign has_details = true
+        break
+      endif
+    endfor
+  endif
+
   assign has_header = false
   if s.heading != blank or s.intro != blank
     assign has_header = true
@@ -239,7 +247,7 @@
                 class="group/item flex w-(--gallery-item-width) shrink-0 snap-center flex-col gap-3 js:absolute js:top-[calc(var(--gallery-item-height)/-2)] js:left-[calc(var(--gallery-item-width)/-2)] js:backface-hidden js:will-change-transform"
                 data-caption="{{ caption | escape }}"
                 data-label="{{ item_name | escape }}"
-                {% if link != blank %}
+                {% if text_below and link != blank %}
                   data-link="{{ link }}" data-link-label="{{ link_label | escape }}"
                 {% endif %}
                 {{ block.shopify_attributes }}
@@ -262,7 +270,7 @@
                 {%- else -%}
                 <div
                   data-gallery-media
-                  class="media-loading relative h-(--gallery-item-height) overflow-hidden rounded-lg bg-surface shadow-300"
+                  class="@container/media media-loading relative h-(--gallery-item-height) overflow-hidden rounded-lg bg-surface shadow-300"
                 >
                   {%- if media != blank -%}
                     {%- if block.type == 'video' -%}
@@ -294,8 +302,45 @@
                     {{ placeholder | placeholder_svg_tag: 'size-full fill-subtle' }}
                   {%- endif -%}
 
+                  {%- comment -%}
+                    Testo e pulsante dentro la card, sopra un velo: colori fissi (sopra foto e video). Il velo non
+                    intercetta il puntatore, così trascinamento e apertura partono anche dal testo.
+                  {%- endcomment -%}
+                  {%- if text_below == false and caption != blank or text_below == false and link != blank -%}
+                    {%- liquid
+                      # Video: senza JS ha i comandi in basso, e aperto li riprende
+                      assign overlay_class = 'flex'
+                      if block.type == 'video'
+                        assign overlay_class = 'hidden js:flex group-data-opened/item:invisible group-data-opened/item:opacity-0'
+                      endif
+                      # Sopra il pulsante che apre solo se contiene un link da cliccare
+                      if s.enable_open and link != blank
+                        assign overlay_class = overlay_class | append: ' z-20'
+                      endif
+                    -%}
+                    <div class="{{ overlay_class }} pointer-events-none absolute inset-x-0 bottom-0 flex-col items-start gap-3 bg-linear-to-t from-black/75 from-35% to-transparent p-4 pt-16 text-start text-white transition-[opacity,visibility] duration-200 ease-theme @[20rem]/media:p-6 @[20rem]/media:pt-20 motion-reduce:transition-none">
+                      {%- if caption != blank -%}
+                        <p class="line-clamp-3 text-body font-semibold text-balance @[20rem]/media:text-subheading">{{ caption | escape }}</p>
+                      {%- endif -%}
+                      {%- if link != blank -%}
+                        {%- if s.enable_open -%}
+                          {%- comment -%} Link a parte: il resto della card apre l'elemento {%- endcomment -%}
+                          <a href="{{ link }}" class="button button-inverse button-sm pointer-events-auto max-w-full focus-visible:outline-white">
+                            <span class="truncate">{{ link_label | escape }}</span>
+                            {%- if caption != blank -%}<span class="sr-only">: {{ caption | escape }}</span>{%- endif -%}
+                          </a>
+                        {%- else -%}
+                          {%- comment -%} Solo aspetto: il link è tutta la card (data-gallery-control qui sotto) {%- endcomment -%}
+                          <span class="button button-inverse button-sm max-w-full" aria-hidden="true">
+                            <span class="truncate">{{ link_label | escape }}</span>
+                          </span>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
                   {%- capture control_class -%}
-                    absolute inset-0 rounded-lg focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary
+                    absolute inset-0 z-10 rounded-lg focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-white
                   {%- endcapture -%}
                   {%- if s.enable_open -%}
                     {%- comment -%} Pulsante sopra il media (non attorno: i controlli del video aperto restano usabili) {%- endcomment -%}
@@ -315,14 +360,20 @@
                       data-gallery-control
                       href="{{ link }}"
                       class="{{ control_class }} cursor-[inherit]"
-                      aria-label="{{ item_name | default: link_label | escape }}"
+                      {% if text_below %}
+                        aria-label="{{ item_name | default: link_label | escape }}"
+                      {% elsif item_name != blank %}
+                        aria-label="{{ link_label | append: ': ' | append: item_name | escape }}"
+                      {% else %}
+                        aria-label="{{ link_label | escape }}"
+                      {% endif %}
                     ></a>
                   {%- endif -%}
                 </div>
                 {%- endif -%}
 
-                {%- comment -%} Solo senza JS: con JS didascalia e link sono sotto la scena, per l'elemento in primo piano {%- endcomment -%}
-                {%- if caption != blank or s.enable_open and link != blank -%}
+                {%- comment -%} Testi sotto la galleria, senza JS: sotto la card (con JS li mostra la fascia sotto la scena) {%- endcomment -%}
+                {%- if text_below and caption != blank or text_below and s.enable_open and link != blank -%}
                   <div class="flex flex-col items-start gap-1 js:hidden">
                     {%- if caption != blank -%}
                       <p class="text-body text-foreground">{{ caption | escape }}</p>
@@ -1055,6 +1106,23 @@
       "label": "t:sections.gallery.settings.show_controls.label",
       "info": "t:sections.gallery.settings.show_controls.info",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:sections.gallery.settings.text_position.label",
+      "info": "t:sections.gallery.settings.text_position.info",
+      "options": [
+        {
+          "value": "inside",
+          "label": "t:sections.gallery.settings.text_position.options.inside"
+        },
+        {
+          "value": "below",
+          "label": "t:sections.gallery.settings.text_position.options.below"
+        }
+      ],
+      "default": "inside"
     },
     {
       "type": "header",

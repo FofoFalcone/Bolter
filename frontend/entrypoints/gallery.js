@@ -154,6 +154,7 @@ class AnimatedGallery extends HTMLElement {
     this.closeButton = this.querySelector('[data-gallery-close]');
     this.counter = this.querySelector('[data-gallery-counter]');
     this.status = this.querySelector('[data-gallery-status]');
+    // Solo con i testi sotto la galleria: mostrano quelli dell'elemento in primo piano
     this.caption = this.querySelector('[data-gallery-caption]');
     this.link = this.querySelector('[data-gallery-link]');
 
