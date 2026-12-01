@@ -1,0 +1,1722 @@
+{
+  "common": "A pure photograph with no typography and no graphic overlay: plain unprinted surfaces, blank unbranded products and packaging, faces turned away or out of frame.",
+  "styles": [
+    {
+      "id": "essential",
+      "vendor": "Voxelia",
+      "sector": "Stampa 3D",
+      "packshot": "E-commerce product photo, the product centered with generous margins on a seamless warm stone (#f3f2ee) background, soft diffused daylight from a large window, subtle soft shadow, true-to-life colors, sharp focus, clean minimal styling.",
+      "dna": "Clean commercial lifestyle photography, soft diffused daylight from a large window, neutral warm interiors in white and stone (#f3f2ee), one accent detail in vivid orange (#ff7a1f), tidy minimal styling, true-to-life colors, sharp focus. Generic unbranded 3D printer design.",
+      "collections": [],
+      "products": [],
+      "shop_the_look": [
+        "voxelia-atlas-x1",
+        "voxelia-petg-rapid"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A small 3D printing studio: an FDM 3D printer printing a vase in the center, finished printed objects on shelves around it, depth and atmosphere, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "The same 3D printing studio composed vertically: an FDM 3D printer printing a vase in the upper half, shelves with printed objects, the lower half a calm, darker and empty desk surface."
+        },
+        {
+          "slot": "carousel-collection",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A composition of 3D printed objects (vases, gears, small figures) on a table, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-lumen",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A resin 3D printer with the build plate rising out of the vat holding a finely detailed part, translucent amber resin, soft UV glow, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-atlas",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A large-format FDM 3D printer, close view of the nozzle laying the first layer on the build plate, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Spools of colorful filament on a shelf, one orange, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Macro of 3D printed layer lines in backlight, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Hands removing a freshly printed part from a flexible build plate, subject in the central square of the frame."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A tidy maker desk with an enclosed FDM 3D printer and a spool of PETG filament beside it, both clearly visible and well separated."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands finishing a 3D printed part: sanding it and removing supports at a workbench, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Fresh flowers in a 3D printed vase on a sunny windowsill, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "3D printed planters with succulents on a terrace table in sunlight, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A 3D printed lamp shade glowing warmly on a desk with dry leaves, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "3D printed ornaments and a small printed tree on a table by a frosted window, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ],
+      "existing_catalog": true,
+      "note": "Usa il catalogo Voxelia già nel negozio (prodotti e foto esistenti): qui solo le immagini di contenuto."
+    },
+    {
+      "id": "graphic",
+      "vendor": "Volt Supply",
+      "sector": "Streetwear e merch",
+      "packshot": "Bold streetwear e-commerce photo, the product centered with generous margins on a flat saturated seamless backdrop (yellow #ffe14d, hot pink #ff6bd6 or electric blue #3d5afe), direct on-camera flash with a hard crisp shadow, high contrast, punchy colors, no gradients, no blur.",
+      "dna": "Bold editorial streetwear photography, direct on-camera flash with hard crisp shadows, flat saturated backdrops in yellow (#ffe14d), hot pink (#ff6bd6) or electric blue (#3d5afe) with black accents, high contrast, low camera angles, graphic composition, urban setting, punchy colors, no gradients, no blur.",
+      "collections": [
+        "T-shirt",
+        "Felpe e giacche",
+        "Accessori"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "products": [
+        {
+          "handle": "t-shirt-static",
+          "title": "T-shirt oversize Static",
+          "collection": "T-shirt",
+          "type": "T-shirt",
+          "weight": 250,
+          "price": 35,
+          "sizes": true,
+          "desc": "Cotone pesante da 240 g, vestibilità oversize e spalla scesa. Grafica a zig-zag gialla in serigrafia sul petto.",
+          "shots": [
+            "a black oversized heavyweight t-shirt laid flat with an abstract yellow zigzag screen print on the chest, yellow backdrop",
+            "a person wearing the black oversized t-shirt with yellow zigzag print, cropped from the neck down, leaning on a concrete wall, flash"
+          ]
+        },
+        {
+          "handle": "t-shirt-loud",
+          "title": "T-shirt Loud",
+          "collection": "T-shirt",
+          "type": "T-shirt",
+          "weight": 240,
+          "price": 35,
+          "sizes": true,
+          "desc": "T-shirt bianca in cotone biologico con stampa pop rosa sulla schiena. Collo a costine, cuciture rinforzate.",
+          "shots": [
+            "a white t-shirt laid flat seen from the back with a big hot pink abstract starburst print, pink backdrop",
+            "a person seen from behind wearing the white t-shirt with the pink starburst back print, city street, flash, no face"
+          ]
+        },
+        {
+          "handle": "t-shirt-grid-manica-lunga",
+          "title": "Maglia a maniche lunghe Grid",
+          "collection": "T-shirt",
+          "type": "T-shirt",
+          "weight": 300,
+          "price": 42,
+          "sizes": true,
+          "desc": "Manica lunga blu elettrico con griglia nera stampata sulle maniche. Cotone pettinato, vestibilità regolare.",
+          "shots": [
+            "an electric blue long sleeve t-shirt laid flat with a black grid pattern printed on the sleeves, blue backdrop",
+            "a person wearing the electric blue long sleeve tee with grid sleeves, arms crossed, cropped at the chin, yellow wall, flash"
+          ]
+        },
+        {
+          "handle": "canotta-heatwave",
+          "title": "Canotta Heatwave",
+          "collection": "T-shirt",
+          "type": "Canotte",
+          "weight": 180,
+          "price": 29,
+          "compare": 35,
+          "sizes": true,
+          "desc": "Canotta gialla in jersey con giro manica ampio e piccola grafica nera a onda. Ultimi pezzi della stagione.",
+          "shots": [
+            "a yellow tank top laid flat with a small black wave graphic on the chest, pink backdrop",
+            "a person wearing the yellow tank top on a basketball court in harsh sunlight, cropped at the chin"
+          ]
+        },
+        {
+          "handle": "hoodie-volt",
+          "title": "Hoodie Volt",
+          "collection": "Felpe e giacche",
+          "type": "Felpe",
+          "weight": 700,
+          "price": 79,
+          "sizes": true,
+          "desc": "Felpa con cappuccio in cotone garzato da 420 g, nera con un fulmine giallo ricamato. Tasca a marsupio, polsini a costine.",
+          "shots": [
+            "a black heavyweight hoodie laid flat with an embroidered yellow lightning bolt on the chest, yellow backdrop",
+            "a person wearing the black hoodie with hood up, face hidden in shadow, on a skate ramp at night, hard flash"
+          ]
+        },
+        {
+          "handle": "felpa-club-rosa",
+          "title": "Felpa girocollo Club",
+          "collection": "Felpe e giacche",
+          "type": "Felpe",
+          "weight": 600,
+          "price": 69,
+          "sizes": true,
+          "desc": "Girocollo rosa acceso in felpa spazzolata, con toppa nera in ciniglia a forma di stella. Vestibilità comoda.",
+          "shots": [
+            "a hot pink crewneck sweatshirt laid flat with a black chenille star patch, blue backdrop",
+            "a person wearing the hot pink crewneck sitting on stairs, cropped at the chin, flash"
+          ]
+        },
+        {
+          "handle": "giacca-coach-blu",
+          "title": "Giacca coach",
+          "collection": "Felpe e giacche",
+          "type": "Giacche",
+          "weight": 550,
+          "price": 95,
+          "sizes": true,
+          "desc": "Giacca coach in nylon blu elettrico con bottoni automatici e fodera in rete. Antivento, ripiegabile.",
+          "shots": [
+            "an electric blue nylon coach jacket with snap buttons laid flat, yellow backdrop",
+            "a person wearing the blue coach jacket walking on a crosswalk, cropped at the chin, flash, motion"
+          ]
+        },
+        {
+          "handle": "pantaloni-cargo",
+          "title": "Pantaloni cargo",
+          "collection": "Felpe e giacche",
+          "type": "Pantaloni",
+          "weight": 750,
+          "price": 89,
+          "options": {
+            "name": "Taglia",
+            "values": [
+              [
+                "28",
+                89
+              ],
+              [
+                "30",
+                89
+              ],
+              [
+                "32",
+                89
+              ],
+              [
+                "34",
+                89
+              ]
+            ]
+          },
+          "desc": "Cargo neri in twill di cotone con tasche a soffietto e coulisse alla caviglia. Gamba ampia.",
+          "shots": [
+            "black wide-leg cargo pants with bellows pockets laid flat, pink backdrop",
+            "legs in the black cargo pants with chunky sneakers on a skateboard, low angle, flash"
+          ]
+        },
+        {
+          "handle": "cappellino-5-panel",
+          "title": "Cappellino 5 panel",
+          "collection": "Accessori",
+          "type": "Cappelli",
+          "weight": 120,
+          "price": 32,
+          "desc": "Cappellino giallo a 5 pannelli in nylon con chiusura regolabile. Visiera piatta, toppa nera tessuta.",
+          "shots": [
+            "a yellow 5-panel nylon cap with a flat brim and a small black woven patch, blue backdrop",
+            "the yellow cap hanging on a chain-link fence, hard flash, night"
+          ]
+        },
+        {
+          "handle": "tote-canvas",
+          "title": "Tote bag in canvas",
+          "collection": "Accessori",
+          "type": "Borse",
+          "weight": 350,
+          "price": 22,
+          "desc": "Tote in canvas da 12 once con stampa blu a tutta superficie e manici lunghi. Porta tutto, anche il laptop.",
+          "shots": [
+            "a heavy natural canvas tote bag with a bold electric blue abstract print, yellow backdrop",
+            "the tote bag on the shoulder of a person on a subway platform, cropped, flash"
+          ]
+        },
+        {
+          "handle": "set-adesivi",
+          "title": "Set di adesivi",
+          "collection": "Accessori",
+          "type": "Merch",
+          "weight": 50,
+          "price": 9,
+          "desc": "Dieci adesivi in vinile resistenti all'acqua con le grafiche della collezione. Per skate, laptop e borracce.",
+          "shots": [
+            "a pile of colorful vinyl stickers with abstract shapes like stars, lightning bolts and zigzags, no lettering, pink backdrop",
+            "the stickers applied on the underside of a skateboard deck, flash"
+          ]
+        },
+        {
+          "handle": "calzini-costine",
+          "title": "Calzini a costine",
+          "collection": "Accessori",
+          "type": "Calzini",
+          "weight": 100,
+          "price": 15,
+          "options": {
+            "name": "Taglia",
+            "values": [
+              [
+                "39-42",
+                15
+              ],
+              [
+                "43-46",
+                15
+              ]
+            ]
+          },
+          "desc": "Due paia di calzini in cotone a costine, uno rosa e uno nero. Polsino alto, tallone rinforzato.",
+          "shots": [
+            "two pairs of ribbed crew socks, one hot pink and one black, laid flat, yellow backdrop",
+            "feet in pink ribbed socks and black slides on a skateboard, low angle, flash"
+          ]
+        }
+      ],
+      "shop_the_look": [
+        "hoodie-volt",
+        "cappellino-5-panel"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A group of three young people in bold streetwear (black hoodie, pink sweatshirt, blue jacket) in front of a flat yellow wall, faces turned away or in shadow, hard flash, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "One person in a black hoodie with hood up and a yellow cap against a flat hot pink wall, vertical, face hidden, hard flash, the lower half calm, darker and empty."
+        },
+        {
+          "slot": "carousel-t-shirt",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Folded colorful t-shirts stacked in a pile on a flat blue backdrop, hard flash, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-felpe",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A person in an oversized black hoodie jumping, cropped at the chin, flat yellow backdrop, hard flash, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-accessori",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A yellow cap, pink socks and a canvas tote arranged graphically on a flat pink backdrop, hard flash, lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Close-up of a screen printing frame pushing yellow ink onto a black t-shirt, subject in the central square of the frame, hard flash."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Rows of hoodies on a metal clothing rack in a concrete garage, subject in the central square of the frame, hard flash."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A skateboard deck covered with colorful abstract stickers on asphalt, subject in the central square of the frame, hard flash."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A person sitting on a concrete ledge wearing a black hoodie with an embroidered yellow lightning bolt and a yellow 5-panel cap, face turned away, both items clearly visible, flat blue wall, hard flash."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands pulling a squeegee across a screen printing frame in a small print studio, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A person in a pink crewneck on a bike in a city park, cropped at the chin, flash, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A person in a yellow tank top at a basketball court, harsh sun, cropped at the chin, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A person in a blue coach jacket on a skate ramp with fallen leaves, face away, flash, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A person in a black hoodie with hands in the front pocket under a street light on a cold night, hood up, face in shadow, flash, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "vendor": "Lune Botanica",
+      "sector": "Skincare e benessere",
+      "packshot": "Soft beauty e-commerce photo, the product centered with generous headroom on a seamless creamy blush (#f6e3e7) background, gentle diffused morning light, soft shadow, a few natural props like a sprig, a petal or water drops, calm and airy, sharp product focus.",
+      "dna": "Soft airy beauty and wellness photography, gentle early-morning light, shallow depth of field, creamy blush (#f6e3e7), plum (#7c4d6b) and sage (#e3ebe2) tones, natural textures like linen, water ripples, petals and stone, calm and serene, subject centered with generous headroom.",
+      "collections": [
+        "Cura del viso",
+        "Cura del corpo",
+        "Rituali"
+      ],
+      "products": [
+        {
+          "handle": "siero-ialuronico",
+          "title": "Siero idratante all'acido ialuronico",
+          "collection": "Cura del viso",
+          "type": "Sieri",
+          "weight": 120,
+          "price": 34,
+          "desc": "Tre pesi molecolari di acido ialuronico con estratto di malva. Si assorbe subito; mattina e sera, prima della crema. 30 ml.",
+          "shots": [
+            "a frosted glass dropper bottle of facial serum with a plum colored cap",
+            "the serum dropper releasing a drop over a still water surface with soft ripples and pink petals"
+          ]
+        },
+        {
+          "handle": "crema-viso-rosa",
+          "title": "Crema viso alla rosa",
+          "collection": "Cura del viso",
+          "type": "Creme",
+          "weight": 150,
+          "desc": "Crema leggera con acqua di rosa damascena e burro di karité. Idrata senza ungere; per pelli normali e secche.",
+          "options": {
+            "name": "Formato",
+            "values": [
+              [
+                "30 ml",
+                29
+              ],
+              [
+                "50 ml",
+                42
+              ]
+            ]
+          },
+          "shots": [
+            "a matte blush pink cosmetic jar of face cream with the lid off showing the cream texture",
+            "a finger swatch of the rose face cream on a linen cloth next to the open jar and a rose"
+          ]
+        },
+        {
+          "handle": "olio-struccante",
+          "title": "Olio struccante",
+          "collection": "Cura del viso",
+          "type": "Detergenti",
+          "weight": 200,
+          "price": 24,
+          "desc": "Olio di jojoba e camelia che scioglie trucco e filtri solari e si emulsiona con l'acqua. 150 ml.",
+          "shots": [
+            "an amber glass pump bottle of cleansing oil",
+            "the cleansing oil bottle on the edge of a stone washbasin with a cotton muslin cloth and water droplets"
+          ]
+        },
+        {
+          "handle": "maschera-argilla-rosa",
+          "title": "Maschera all'argilla rosa",
+          "collection": "Cura del viso",
+          "type": "Maschere",
+          "weight": 180,
+          "price": 26,
+          "compare": 32,
+          "desc": "Argilla rosa francese e caolino per una pulizia delicata, anche delle pelli sensibili. Dieci minuti, una volta a settimana.",
+          "shots": [
+            "a small glass jar of pink clay face mask with a wooden spatula beside it",
+            "pink clay mask texture swirled in a ceramic bowl with a flat brush, top view"
+          ]
+        },
+        {
+          "handle": "olio-corpo-salvia",
+          "title": "Olio corpo alla salvia",
+          "collection": "Cura del corpo",
+          "type": "Oli",
+          "weight": 250,
+          "price": 32,
+          "desc": "Olio secco di mandorla e girasole profumato alla salvia sclarea. Si stende sulla pelle ancora umida. 100 ml.",
+          "shots": [
+            "a clear glass bottle of golden body oil with a sage leaf beside it, on sage green (#e3ebe2) backdrop",
+            "the body oil bottle on a bathtub edge with eucalyptus and a folded towel, soft light"
+          ]
+        },
+        {
+          "handle": "scrub-zucchero-lavanda",
+          "title": "Scrub zucchero e lavanda",
+          "collection": "Cura del corpo",
+          "type": "Scrub",
+          "weight": 350,
+          "price": 27,
+          "desc": "Zucchero di canna e olio di cocco con lavanda di Provenza. Leviga e lascia la pelle morbida. 250 g.",
+          "shots": [
+            "a wide glass jar of sugar scrub with dried lavender on top",
+            "a scoop of sugar scrub on a wooden spoon over the open jar with lavender sprigs, close-up"
+          ]
+        },
+        {
+          "handle": "crema-mani",
+          "title": "Crema mani",
+          "collection": "Cura del corpo",
+          "type": "Creme",
+          "weight": 90,
+          "price": 14,
+          "desc": "Tubetto da 50 ml con avena e calendula. Ripara le mani secche e si assorbe in pochi secondi.",
+          "shots": [
+            "a soft matte plum (#7c4d6b) hand cream tube standing upright",
+            "hands applying hand cream, close-up, linen sleeves, soft morning light"
+          ]
+        },
+        {
+          "handle": "burro-corpo",
+          "title": "Burro corpo",
+          "collection": "Cura del corpo",
+          "type": "Creme",
+          "weight": 300,
+          "price": 29,
+          "desc": "Burro di karité montato con olio di avocado, per le pelli più secche. Profumo leggero di fiori bianchi. 200 ml.",
+          "shots": [
+            "an open ceramic jar of whipped body butter showing a creamy swirl",
+            "the body butter jar on a stone stool next to a robe and dried flowers in a sunlit bathroom"
+          ]
+        },
+        {
+          "handle": "candela-calma",
+          "title": "Candela Calma",
+          "collection": "Rituali",
+          "type": "Candele",
+          "weight": 400,
+          "price": 30,
+          "desc": "Cera di soia e oli essenziali di lavanda e camomilla, per la sera. Vasetto in vetro riutilizzabile, 40 ore.",
+          "shots": [
+            "a soy candle in a frosted pink glass vessel, unlit",
+            "the lit candle on a bedside table with a book and a cup of tea, evening glow"
+          ]
+        },
+        {
+          "handle": "spazzola-massaggio",
+          "title": "Spazzola per massaggio a secco",
+          "collection": "Rituali",
+          "type": "Accessori",
+          "weight": 150,
+          "price": 19,
+          "desc": "Setole naturali di agave e corpo in legno di faggio. Si usa a secco prima della doccia, con movimenti verso il cuore.",
+          "shots": [
+            "a round beech wood dry body brush with natural agave bristles",
+            "the dry brush hanging on a hook next to linen towels in a calm bathroom"
+          ]
+        },
+        {
+          "handle": "rullo-quarzo-rosa",
+          "title": "Rullo di quarzo rosa",
+          "collection": "Rituali",
+          "type": "Accessori",
+          "weight": 200,
+          "price": 35,
+          "desc": "Rullo viso in quarzo rosa naturale con montatura silenziosa. Da tenere in frigo per un massaggio fresco.",
+          "shots": [
+            "a rose quartz facial roller lying diagonally",
+            "the rose quartz roller on a marble tray with a serum bottle and a few petals"
+          ]
+        },
+        {
+          "handle": "tisana-serale",
+          "title": "Tisana serale",
+          "collection": "Rituali",
+          "type": "Tisane",
+          "weight": 130,
+          "price": 12,
+          "desc": "Camomilla, melissa e fiori di tiglio da agricoltura biologica. Sacchetto da 100 g, circa 40 tazze.",
+          "shots": [
+            "a kraft paper pouch of loose herbal tea next to a small heap of dried chamomile flowers",
+            "a glass cup of herbal tea with chamomile flowers on a windowsill at dusk, soft steam"
+          ]
+        }
+      ],
+      "shop_the_look": [
+        "siero-ialuronico",
+        "crema-viso-rosa"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A serene bathroom vanity in soft morning light with skincare bottles, a pink candle, a linen towel and fresh flowers, sage and blush tones, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "Skincare bottles on a stone shelf with flowers, vertical composition with the products in the upper half and a calm, darker and empty lower half, soft morning light."
+        },
+        {
+          "slot": "carousel-viso",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A serum bottle and a cream jar on a wet stone surface with petals, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-corpo",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A body oil and a scrub jar on the edge of a bathtub with eucalyptus, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-rituali",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "An evening ritual: a lit candle, a cup of herbal tea and a rose quartz roller on a linen bed, lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Macro of pink cream and serum textures swirled together, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Water ripples around a frosted glass bottle with petals floating, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Dried lavender, chamomile and rose petals arranged on linen, top view, subject in the central square of the frame."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A bathroom shelf in morning light with a frosted glass dropper bottle with a plum cap and a matte blush pink face cream jar, both clearly visible and well separated, a sprig of flowers."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands blending botanical ingredients in a glass bowl in a bright small laboratory with dried flowers, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Cherry blossoms and a serum bottle on a windowsill, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A body oil bottle on sun-warmed stones near water with dappled light, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A cup of herbal tea and a candle with dried leaves on a wool blanket, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A hand cream and a candle by a frosted window, cozy knitwear, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "editorial",
+      "vendor": "Atelier Sette",
+      "sector": "Moda e oggetti di design",
+      "packshot": "Editorial fashion still life shot on medium format film, visible fine grain, the product centered with generous margins on a seamless cream (#f7f3ec) paper backdrop, natural window light with a soft long shadow, warm desaturated tones, quiet and sophisticated.",
+      "dna": "Editorial magazine photography shot on medium format film, visible fine grain, natural window light, warm desaturated palette of cream (#f7f3ec), terracotta (#a6492a) and olive (#454a2e), asymmetric composition with lots of negative space, architectural interiors, quiet and sophisticated.",
+      "collections": [
+        "Abbigliamento",
+        "Borse e accessori",
+        "Oggetti"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "products": [
+        {
+          "handle": "cappotto-cammello",
+          "title": "Cappotto in lana cammello",
+          "collection": "Abbigliamento",
+          "type": "Cappotti",
+          "weight": 1600,
+          "price": 320,
+          "sizes": true,
+          "desc": "Cappotto lungo in lana e cashmere color cammello, spalla morbida e revers a lancia. Fodera in viscosa, tasche a filetto.",
+          "shots": [
+            "a long camel wool coat on a wooden hanger against the backdrop",
+            "a model wearing the long camel coat walking through an empty architectural courtyard, face out of frame, wind in the coat"
+          ]
+        },
+        {
+          "handle": "camicia-popeline",
+          "title": "Camicia in popeline oversize",
+          "collection": "Abbigliamento",
+          "type": "Camicie",
+          "weight": 300,
+          "price": 120,
+          "sizes": true,
+          "desc": "Camicia crema in popeline di cotone, taglio ampio con spacchi laterali. Bottoni in madreperla.",
+          "shots": [
+            "a cream oversized cotton poplin shirt folded with the collar visible",
+            "a model wearing the cream poplin shirt tucked loosely, seated on a stone bench, cropped at the lips"
+          ]
+        },
+        {
+          "handle": "pantaloni-lino-oliva",
+          "title": "Pantaloni ampi in lino",
+          "collection": "Abbigliamento",
+          "type": "Pantaloni",
+          "weight": 400,
+          "price": 145,
+          "sizes": true,
+          "desc": "Pantaloni a vita alta in lino lavato color oliva, gamba ampia e pinces. Si portano con sandali o mocassini.",
+          "shots": [
+            "olive green wide-leg linen trousers folded neatly",
+            "legs in the olive linen trousers and leather loafers on terracotta tiles, long afternoon shadow"
+          ]
+        },
+        {
+          "handle": "maglia-cashmere-terracotta",
+          "title": "Maglia in cashmere",
+          "collection": "Abbigliamento",
+          "type": "Maglieria",
+          "weight": 350,
+          "price": 210,
+          "compare": 260,
+          "sizes": true,
+          "desc": "Girocollo in puro cashmere color terracotta, maglia rasata e bordi a costine. Morbido e leggero.",
+          "shots": [
+            "a folded terracotta (#a6492a) cashmere crewneck sweater",
+            "a model in the terracotta cashmere sweater by a window, cropped at the chin, hands in sleeves"
+          ]
+        },
+        {
+          "handle": "borsa-secchiello",
+          "title": "Borsa a secchiello in pelle",
+          "collection": "Borse e accessori",
+          "type": "Borse",
+          "weight": 700,
+          "price": 260,
+          "desc": "Secchiello in pelle conciata al vegetale color terracotta, coulisse in cuoio e tracolla regolabile.",
+          "shots": [
+            "a terracotta vegetable-tanned leather bucket bag with a drawstring",
+            "the leather bucket bag on a travertine table in a minimal room, side light"
+          ]
+        },
+        {
+          "handle": "mocassini-pelle",
+          "title": "Mocassini in pelle",
+          "collection": "Borse e accessori",
+          "type": "Scarpe",
+          "weight": 800,
+          "price": 230,
+          "options": {
+            "name": "Taglia",
+            "values": [
+              [
+                "37",
+                230
+              ],
+              [
+                "38",
+                230
+              ],
+              [
+                "39",
+                230
+              ],
+              [
+                "40",
+                230
+              ],
+              [
+                "41",
+                230
+              ]
+            ]
+          },
+          "desc": "Mocassini in vitello spazzolato marrone scuro, cuciti a mano, con suola in cuoio. Una calzata che si adatta al piede.",
+          "shots": [
+            "a pair of dark brown polished leather penny loafers, one in profile",
+            "feet in the leather loafers stepping on old stone stairs, film grain, long shadow"
+          ]
+        },
+        {
+          "handle": "foulard-seta",
+          "title": "Foulard in seta",
+          "collection": "Borse e accessori",
+          "type": "Foulard",
+          "weight": 80,
+          "price": 95,
+          "desc": "Foulard 90×90 cm in twill di seta con un disegno astratto in oliva e terracotta, orli arrotolati a mano.",
+          "shots": [
+            "a silk scarf with an abstract olive and terracotta pattern, softly folded",
+            "the silk scarf tied on the handle of a leather bag, close-up detail"
+          ]
+        },
+        {
+          "handle": "occhiali-acetato",
+          "title": "Occhiali da sole in acetato",
+          "collection": "Borse e accessori",
+          "type": "Occhiali",
+          "weight": 60,
+          "price": 160,
+          "desc": "Montatura in acetato tartarugato con lenti verdi a protezione totale UV. Astuccio in pelle incluso.",
+          "shots": [
+            "tortoiseshell acetate sunglasses with green lenses, folded",
+            "the sunglasses resting on an open magazine on a terrace table in strong sun"
+          ]
+        },
+        {
+          "handle": "vaso-scultoreo",
+          "title": "Vaso scultoreo in ceramica",
+          "collection": "Oggetti",
+          "type": "Vasi",
+          "weight": 1800,
+          "price": 140,
+          "desc": "Vaso in grès dalla forma organica, smaltato opaco color sabbia. Pezzo unico, foggiato a mano.",
+          "shots": [
+            "an organic sculptural sand-colored matte ceramic vase",
+            "the sculptural vase with a single dry branch on a plinth in an empty gallery-like room"
+          ]
+        },
+        {
+          "handle": "lampada-travertino",
+          "title": "Lampada da tavolo in travertino",
+          "collection": "Oggetti",
+          "type": "Illuminazione",
+          "weight": 3500,
+          "price": 290,
+          "desc": "Base in travertino romano e paralume in lino plissettato. Luce calda e diffusa, cavo in tessuto.",
+          "shots": [
+            "a table lamp with a travertine stone base and a pleated linen shade",
+            "the travertine lamp lit on a sideboard at dusk with books and a ceramic bowl"
+          ]
+        },
+        {
+          "handle": "libro-stanze",
+          "title": "Libro fotografico Stanze",
+          "collection": "Oggetti",
+          "type": "Libri",
+          "weight": 1200,
+          "price": 48,
+          "desc": "Duecento pagine di interni silenziosi fotografati su pellicola. Copertina in tela, stampa su carta naturale.",
+          "shots": [
+            "a closed cloth-bound coffee table photo book with a plain olive cover and no title visible",
+            "the photo book open on a linen sofa showing an interior photograph, no readable text"
+          ]
+        },
+        {
+          "handle": "portacandele-ottone",
+          "title": "Portacandele in ottone",
+          "collection": "Oggetti",
+          "type": "Decorazioni",
+          "weight": 900,
+          "price": 75,
+          "desc": "Coppia di portacandele in ottone massiccio tornito, che si brunisce con il tempo. Per candele classiche.",
+          "shots": [
+            "a pair of turned solid brass candle holders with tall cream candles",
+            "the brass candle holders lit on a dining table with linen and bread, low warm light"
+          ]
+        }
+      ],
+      "shop_the_look": [
+        "cappotto-cammello",
+        "borsa-secchiello"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A model in a long camel coat standing in a sunlit minimal architectural interior with arches and travertine floor, face turned away, lots of negative space, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "A model in a long camel coat in a tall arched doorway, vertical, face turned away, the lower half calm, darker and empty."
+        },
+        {
+          "slot": "carousel-abbigliamento",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A model in a cream poplin shirt and olive linen trousers leaning on a plastered wall, face out of frame, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-accessori",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A terracotta leather bucket bag, a silk scarf and sunglasses on a travertine table, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-oggetti",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A sculptural ceramic vase, a travertine lamp and brass candle holders on a sideboard, lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Close-up of wool coat fabric texture and a horn button, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A leather bag hanging on a chair in a sunlit empty room, long shadows, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A ceramic vase and a stack of books on a windowsill, olive tones, subject in the central square of the frame."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A model wearing a long camel wool coat and carrying a terracotta leather bucket bag, standing in a travertine courtyard, face out of frame, both items clearly visible."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands of a tailor cutting camel wool fabric with shears on a large wooden table, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A model in a cream shirt among blooming branches in a courtyard, face away, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A model in olive linen trousers on a terrace overlooking the sea, strong sun, face away, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A model in a terracotta cashmere sweater walking on a tree-lined avenue, face away, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A model in a camel coat on a foggy city bridge, face away, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "retro",
+      "vendor": "Pulsewave",
+      "sector": "Audio, gaming e luci neon",
+      "packshot": "Moody tech product photo, the product centered with generous margins on a deep indigo-black (#0d0b1e) seamless background, neon rim lights in magenta (#ff2fd6) and cyan (#00e5ff), glossy reflective floor, light haze, crisp details, futuristic.",
+      "dna": "Night-time cinematic photography, neon practical lights in magenta (#ff2fd6) and cyan (#00e5ff) with a touch of lime (#c6ff3d), deep indigo-black shadows (#0d0b1e), wet reflective surfaces, light haze, glowing edges, moody and futuristic. Set in modern city apartments, rooftops and rainy streets.",
+      "collections": [
+        "Audio",
+        "Gaming",
+        "Luci"
+      ],
+      "products": [
+        {
+          "handle": "cuffie-wireless",
+          "title": "Cuffie wireless over-ear",
+          "collection": "Audio",
+          "type": "Cuffie",
+          "weight": 320,
+          "price": 179,
+          "desc": "Cancellazione attiva del rumore, 40 ore di autonomia e cuscinetti in memory foam. Bluetooth multipunto e cavo jack incluso.",
+          "shots": [
+            "matte black over-ear wireless headphones with subtle magenta accents",
+            "the headphones resting on a desk in a dark room lit by a neon light, reflection on the desk"
+          ]
+        },
+        {
+          "handle": "speaker-led",
+          "title": "Speaker portatile con LED",
+          "collection": "Audio",
+          "type": "Speaker",
+          "weight": 650,
+          "price": 99,
+          "desc": "Speaker bluetooth resistente all'acqua (IPX7) con anello LED che segue il ritmo. 20 ore di musica.",
+          "shots": [
+            "a cylindrical portable bluetooth speaker with a glowing cyan LED ring",
+            "the speaker on a wet rooftop at night with city lights blurred behind, glowing ring"
+          ]
+        },
+        {
+          "handle": "auricolari-trasparenti",
+          "title": "Auricolari true wireless",
+          "collection": "Audio",
+          "type": "Auricolari",
+          "weight": 80,
+          "price": 119,
+          "desc": "Auricolari con custodia trasparente che lascia vedere i circuiti. Bassi profondi, modalità trasparenza, ricarica wireless.",
+          "shots": [
+            "true wireless earbuds in an open transparent charging case showing circuitry",
+            "a hand holding the transparent earbud case under neon light, close-up"
+          ]
+        },
+        {
+          "handle": "microfono-usb",
+          "title": "Microfono USB da streaming",
+          "collection": "Audio",
+          "type": "Microfoni",
+          "weight": 500,
+          "price": 89,
+          "compare": 109,
+          "desc": "Microfono a condensatore cardioide con braccio e tasto mute luminoso. Plug and play, perfetto per live e podcast.",
+          "shots": [
+            "a black USB condenser microphone on a small stand with a glowing magenta mute button",
+            "the microphone on a boom arm in a streaming setup with neon lights and a monitor glow, no readable screen"
+          ]
+        },
+        {
+          "handle": "tastiera-meccanica",
+          "title": "Tastiera meccanica 75%",
+          "collection": "Gaming",
+          "type": "Tastiere",
+          "weight": 900,
+          "desc": "Layout 75% in alluminio con retroilluminazione RGB per tasto e switch sostituibili a caldo. Connessione cablata, bluetooth o 2,4 GHz.",
+          "options": {
+            "name": "Switch",
+            "values": [
+              [
+                "Lineari",
+                139
+              ],
+              [
+                "Tattili",
+                139
+              ]
+            ]
+          },
+          "shots": [
+            "a compact 75% mechanical keyboard with translucent keycaps glowing magenta and cyan, blank keycaps without legends",
+            "the keyboard on a desk at night with a mouse and a glowing light bar, top view, blank keycaps"
+          ]
+        },
+        {
+          "handle": "mouse-ultraleggero",
+          "title": "Mouse wireless ultraleggero",
+          "collection": "Gaming",
+          "type": "Mouse",
+          "weight": 60,
+          "price": 69,
+          "desc": "58 grammi, sensore ottico da 26.000 DPI e 70 ore di batteria. Piedini in PTFE per uno scorrimento senza attrito.",
+          "shots": [
+            "a lightweight white wireless gaming mouse with a honeycomb shell",
+            "a hand on the gaming mouse on a dark desk mat with a cyan glowing edge"
+          ]
+        },
+        {
+          "handle": "controller-trasparente",
+          "title": "Controller wireless trasparente",
+          "collection": "Gaming",
+          "type": "Controller",
+          "weight": 250,
+          "price": 59,
+          "desc": "Scocca trasparente, levette con sensori a effetto Hall che non derivano e pulsanti posteriori programmabili. Per PC e mobile.",
+          "shots": [
+            "a transparent wireless game controller showing internal components, magenta LED",
+            "two hands holding the transparent controller in a dark room lit by screen glow"
+          ]
+        },
+        {
+          "handle": "tappetino-xxl",
+          "title": "Tappetino XXL luminoso",
+          "collection": "Gaming",
+          "type": "Tappetini",
+          "weight": 700,
+          "price": 39,
+          "desc": "Tappetino 90×40 cm in tessuto a trama fine con bordo LED a 12 effetti. Base in gomma antiscivolo.",
+          "shots": [
+            "a large black desk mat with a glowing cyan and magenta LED edge, three-quarter view",
+            "a full desk setup on the glowing desk mat with keyboard and mouse, neon lights in the background"
+          ]
+        },
+        {
+          "handle": "lampada-neon-onda",
+          "title": "Lampada neon a onda",
+          "collection": "Luci",
+          "type": "Lampade",
+          "weight": 900,
+          "price": 79,
+          "desc": "Tubo neon LED a forma d'onda su base in acrilico. Luce magenta, consumo ridotto, nessun tubo di vetro.",
+          "shots": [
+            "a glowing magenta LED neon tube shaped like a wave on a clear acrylic stand",
+            "the neon wave lamp on a shelf in a dark bedroom with records and plants, glow on the wall"
+          ]
+        },
+        {
+          "handle": "barre-luminose-rgb",
+          "title": "Barre luminose RGB",
+          "collection": "Luci",
+          "type": "Lampade",
+          "weight": 1000,
+          "price": 49,
+          "desc": "Coppia di barre LED da 30 cm con effetti sincronizzati alla musica e controllo da app.",
+          "shots": [
+            "a pair of vertical RGB light bars glowing cyan and magenta",
+            "the light bars on both sides of a monitor on a dark desk, colorful wash on the wall"
+          ]
+        },
+        {
+          "handle": "proiettore-cielo-stellato",
+          "title": "Proiettore cielo stellato",
+          "collection": "Luci",
+          "type": "Lampade",
+          "weight": 600,
+          "price": 45,
+          "desc": "Proietta nebulose e stelle in movimento sul soffitto, con timer e telecomando. Per camere e sale gioco.",
+          "shots": [
+            "a small dome shaped star projector device on a dark surface emitting cyan and magenta light",
+            "a dark bedroom ceiling covered with projected nebula and stars in magenta and cyan"
+          ]
+        },
+        {
+          "handle": "striscia-led",
+          "title": "Striscia LED RGB 5 m",
+          "collection": "Luci",
+          "type": "Lampade",
+          "weight": 300,
+          "price": 29,
+          "desc": "Cinque metri di LED RGB adesivi e tagliabili, con controller e app. Sedici milioni di colori.",
+          "shots": [
+            "a coiled RGB LED strip glowing in gradient from magenta to cyan",
+            "a room corner with a glowing LED strip along the ceiling and behind a desk, neon ambience"
+          ]
+        }
+      ],
+      "shop_the_look": [
+        "cuffie-wireless",
+        "tastiera-meccanica"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A night-time gaming and music room with a desk setup, headphones on a stand, a glowing keyboard, neon wave lamp on the wall and rain on the window, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "Over-ear headphones floating in haze lit by magenta and cyan neon, vertical, the lower half calm, darker and empty."
+        },
+        {
+          "slot": "carousel-audio",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Headphones and a portable speaker on a wet reflective surface with neon reflections, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-gaming",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A glowing mechanical keyboard with blank keycaps and a transparent controller on a dark desk, lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-luci",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A dark room washed in magenta and cyan from LED strips and a neon wave lamp, lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Macro of translucent keycaps glowing magenta and cyan, blank without legends, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Earbuds in a transparent case on a rain-wet surface with neon reflections, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A glowing neon wave lamp in haze, subject in the central square of the frame."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A dark desk at night with matte black over-ear headphones resting next to a compact mechanical keyboard with glowing translucent blank keycaps, both clearly visible and well separated, neon light in the background."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands soldering a circuit board under a magnifying lamp in a dark workshop with neon accents, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A rainy night street with neon reflections and blossoming trees, a person with headphones seen from behind, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A rooftop party at night with a glowing portable speaker and city lights, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A cozy gaming room on a rainy evening with a glowing desk setup, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Snow falling outside a window of a neon-lit bedroom with a star projector on the ceiling, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "riserva-casa-cucina",
+      "vendor": "Ordinario",
+      "sector": "Casa e cucina",
+      "packshot": "E-commerce product photo, the product centered with generous margins on a seamless warm stone (#f3f2ee) background, soft diffused daylight from a large window, subtle soft shadow, true-to-life colors, sharp focus, clean minimal styling.",
+      "dna": "Clean commercial lifestyle photography, soft diffused daylight, neutral warm interiors in white and stone (#f3f2ee), one accent detail in vivid orange (#ff7a1f), tidy minimal styling, true-to-life colors, sharp focus.",
+      "collections": [
+        "Cucina",
+        "Tavola",
+        "Casa"
+      ],
+      "products": [
+        {
+          "handle": "padella-ferro",
+          "title": "Padella in ferro",
+          "collection": "Cucina",
+          "type": "Pentole",
+          "weight": 1800,
+          "desc": "Ferro battuto da 2,5 mm che migliora a ogni uso. Va su gas, induzione e forno; manico rivettato che resta solido negli anni.",
+          "options": {
+            "name": "Diametro",
+            "values": [
+              [
+                "24 cm",
+                42
+              ],
+              [
+                "28 cm",
+                49
+              ]
+            ]
+          },
+          "shots": [
+            "a black carbon steel frying pan with a long riveted handle, seen from a three-quarter angle",
+            "the carbon steel frying pan on a gas stove searing vegetables, steam, a wooden spatula, warm kitchen"
+          ]
+        },
+        {
+          "handle": "set-coltelli-noce",
+          "title": "Set di coltelli con manico in noce",
+          "collection": "Cucina",
+          "type": "Coltelli",
+          "weight": 900,
+          "price": 89,
+          "desc": "Tre lame in acciaio inox forgiato (cuoco, santoku, spelucchino) con manico in noce oliato. Affilatura a mano, custodia in tela inclusa.",
+          "shots": [
+            "three kitchen knives with walnut wood handles laid parallel, chef knife, santoku and paring knife",
+            "the walnut handled chef knife slicing a tomato on a wooden board, hands only, kitchen counter"
+          ]
+        },
+        {
+          "handle": "tagliere-ulivo",
+          "title": "Tagliere in legno d'ulivo",
+          "collection": "Cucina",
+          "type": "Taglieri",
+          "weight": 1200,
+          "desc": "Ricavato da un unico pezzo di ulivo con le venature naturali. Ogni tagliere è diverso; si nutre con olio di lino.",
+          "options": {
+            "name": "Misura",
+            "values": [
+              [
+                "M · 35 cm",
+                39
+              ],
+              [
+                "L · 45 cm",
+                55
+              ]
+            ]
+          },
+          "shots": [
+            "an olive wood cutting board with a natural edge and visible grain, standing slightly tilted",
+            "the olive wood board on a kitchen counter with bread, cheese and a small orange bowl of olives"
+          ]
+        },
+        {
+          "handle": "barattoli-vetro-sughero",
+          "title": "Barattoli in vetro con sughero",
+          "collection": "Cucina",
+          "type": "Contenitori",
+          "weight": 1500,
+          "price": 29,
+          "desc": "Set di 3 barattoli in vetro borosilicato da 0,5, 1 e 1,5 litri con tappo in sughero naturale. Per pasta, legumi e caffè.",
+          "shots": [
+            "three clear glass storage jars of different heights with cork lids, empty",
+            "the three glass jars filled with pasta, lentils and coffee beans on an open kitchen shelf"
+          ]
+        },
+        {
+          "handle": "piatti-gres",
+          "title": "Piatti in gres",
+          "collection": "Tavola",
+          "type": "Piatti",
+          "weight": 2600,
+          "price": 48,
+          "desc": "Set di 4 piatti piani da 27 cm in gres smaltato a mano, con il bordo grezzo. Lavastoviglie e microonde.",
+          "shots": [
+            "a stack of four off-white handmade stoneware dinner plates with raw unglazed rims",
+            "a set dinner table seen from above with the stoneware plates, linen napkins and simple food"
+          ]
+        },
+        {
+          "handle": "bicchieri-vetro-soffiato",
+          "title": "Bicchieri in vetro soffiato",
+          "collection": "Tavola",
+          "type": "Bicchieri",
+          "weight": 1000,
+          "price": 36,
+          "desc": "Set di 4 bicchieri da 300 ml soffiati a bocca: piccole bolle e spessori irregolari sono il segno della lavorazione.",
+          "shots": [
+            "four clear hand-blown drinking glasses with tiny bubbles in the glass, arranged in a loose group",
+            "the hand-blown glasses filled with water and lemon slices on a sunny table, soft shadows"
+          ]
+        },
+        {
+          "handle": "caraffa-vetro",
+          "title": "Caraffa in vetro",
+          "collection": "Tavola",
+          "type": "Caraffe",
+          "weight": 700,
+          "price": 32,
+          "desc": "Caraffa da 1 litro in vetro borosilicato con becco salvagoccia. Leggera, resiste agli sbalzi di temperatura.",
+          "shots": [
+            "a simple clear glass carafe with a spout, one liter, empty",
+            "the glass carafe full of water with fresh mint on a breakfast table next to glasses"
+          ]
+        },
+        {
+          "handle": "tovaglioli-lino",
+          "title": "Tovaglioli in lino",
+          "collection": "Tavola",
+          "type": "Tessili",
+          "weight": 300,
+          "price": 34,
+          "compare": 42,
+          "desc": "Set di 4 tovaglioli 45×45 cm in lino lavato, morbidi già dal primo uso. Colore sabbia, orlo a giorno.",
+          "shots": [
+            "four folded sand-colored washed linen napkins stacked neatly",
+            "a sand linen napkin casually knotted on a stoneware plate with a fork, table setting detail"
+          ]
+        },
+        {
+          "handle": "plaid-merino",
+          "title": "Plaid in lana merino",
+          "collection": "Casa",
+          "type": "Tessili",
+          "weight": 1100,
+          "price": 119,
+          "desc": "Plaid 130×180 cm in lana merino tessuta in Italia, con frange corte. Caldo ma leggero, in un grigio pietra caldo.",
+          "shots": [
+            "a folded warm grey merino wool throw blanket with short fringes",
+            "the merino throw draped over a light linen sofa in a bright living room, an orange cushion"
+          ]
+        },
+        {
+          "handle": "candela-fico-cedro",
+          "title": "Candela fico e cedro",
+          "collection": "Casa",
+          "type": "Candele",
+          "weight": 400,
+          "price": 28,
+          "desc": "Cera vegetale e stoppino in cotone, 220 g per circa 45 ore. Note di foglia di fico, cedro e un fondo legnoso.",
+          "shots": [
+            "a scented candle in a matte white ceramic vessel with a wooden lid beside it, unlit",
+            "the lit candle on a side table next to a book and a small vase, warm evening light"
+          ]
+        },
+        {
+          "handle": "vaso-ceramica-arancio",
+          "title": "Vaso in ceramica smaltata",
+          "collection": "Casa",
+          "type": "Vasi",
+          "weight": 1300,
+          "desc": "Vaso in ceramica con smalto lucido arancio, tornito a mano. Impermeabile, anche per fiori freschi.",
+          "options": {
+            "name": "Misura",
+            "values": [
+              [
+                "Piccolo · 18 cm",
+                45
+              ],
+              [
+                "Grande · 30 cm",
+                65
+              ]
+            ]
+          },
+          "shots": [
+            "a glossy vivid orange (#ff7a1f) glazed ceramic vase with a rounded body",
+            "the orange ceramic vase with dried branches on a white console in a bright hallway"
+          ]
+        },
+        {
+          "handle": "cesto-juta",
+          "title": "Cesto in juta intrecciata",
+          "collection": "Casa",
+          "type": "Contenitori",
+          "weight": 800,
+          "price": 38,
+          "desc": "Cesto da 40 cm intrecciato a mano in juta naturale, con manici. Per plaid, giochi o come copri vaso.",
+          "shots": [
+            "a large round woven natural jute basket with two handles",
+            "the jute basket holding a folded throw next to a sofa in a calm living room"
+          ]
+        }
+      ],
+      "shop_the_look": [
+        "plaid-merino",
+        "candela-fico-cedro"
+      ],
+      "content": [
+        {
+          "slot": "hero-desktop",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "A bright, calm kitchen and dining space at morning: a wooden table set with stoneware plates and glass carafe, an open shelf with jars, an orange ceramic vase as the only accent, the lower third of the frame calm, darker and empty."
+        },
+        {
+          "slot": "hero-mobile",
+          "ratio": [
+            1152,
+            2048
+          ],
+          "subject": "The same bright kitchen scene composed vertically: an open shelf with glass jars and an orange vase in the upper half, the lower half a calm, darker and empty wooden table surface."
+        },
+        {
+          "slot": "carousel-cucina",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A kitchen counter with a carbon steel pan, an olive wood board and knives, vegetables, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-tavola",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A table set for two with stoneware plates, hand-blown glasses and linen napkins seen from a high angle, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "carousel-casa",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A cozy corner of a living room with a grey wool throw on an armchair, a jute basket and a candle, the lower-left corner calm and empty."
+        },
+        {
+          "slot": "new-1",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Close-up of hands pouring water from a glass carafe into a glass, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-2",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Detail of a stack of off-white stoneware plates and folded linen napkins on an open shelf, subject in the central square of the frame."
+        },
+        {
+          "slot": "new-3",
+          "ratio": [
+            2048,
+            1152
+          ],
+          "subject": "Detail of an orange glazed ceramic vase with branches against a white wall, soft shadow, subject in the central square of the frame."
+        },
+        {
+          "slot": "shop-the-look",
+          "ratio": [
+            2048,
+            1536
+          ],
+          "subject": "A calm living room: a warm grey merino throw folded on a light linen sofa and a scented candle in a matte white ceramic vessel on the side table next to it, both clearly visible and well separated."
+        },
+        {
+          "slot": "story",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Hands of a potter shaping a vase on a wheel in a bright workshop, subject in the central 70% of the frame."
+        },
+        {
+          "slot": "lookbook-primavera",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "Fresh flowers in a ceramic vase on a sunny breakfast table, the lower part of the frame in deep shadow, plain and empty, springtime atmosphere."
+        },
+        {
+          "slot": "lookbook-estate",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A table outdoors under a pergola with glasses of lemonade and a linen tablecloth, the lower part of the frame in deep shadow, plain and empty, summertime atmosphere."
+        },
+        {
+          "slot": "lookbook-autunno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A kitchen with a pot of soup, pumpkins and a wool throw on a chair, warm light, the lower part of the frame in deep shadow, plain and empty, autumn atmosphere."
+        },
+        {
+          "slot": "lookbook-inverno",
+          "ratio": [
+            1024,
+            1280
+          ],
+          "subject": "A living room by the window with candles lit and a wool blanket, cold light outside, the lower part of the frame in deep shadow, plain and empty, wintertime atmosphere."
+        }
+      ],
+      "note": "Catalogo casa e cucina generato il 2026-12-01 per Essential e poi sostituito dal catalogo Voxelia: riserva per uno stile futuro."
+    }
+  ]
+}
