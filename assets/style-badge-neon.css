@@ -1,1 +1,29 @@
-@layer theme,base,components;@layer utilities{.card-badge[data-badge=neon]{--card-badge-accent:var(--color-badge-sale);border:1px solid var(--card-badge-accent);border-radius:var(--radius-sm);color:var(--color-white);box-shadow:0 0 .5rem color-mix(in srgb, var(--card-badge-accent) 70%, transparent), inset 0 0 .375rem color-mix(in srgb, var(--card-badge-accent) 45%, transparent);letter-spacing:.08em;text-transform:uppercase;background-color:#000000bf;font-size:.75rem}.card-badge[data-badge=neon][data-badge-tone=neutral]{--card-badge-accent:#fff9;box-shadow:none}}
+/*
+ * Impostazioni tema → Stile → Forma dei badge → "Chip neon" (snippets/product-card.liquid).
+ * Leve di stile: vedi style-header-centered.css.
+ *
+ * Interno nero al 75% e testo bianco fissi: sopra la foto tengono 4.5:1 su qualsiasi immagine. Il colore del badge
+ * fa solo da contorno: come testo, su alcune palette non avrebbe contrasto sul nero.
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .card-badge[data-badge='neon'] {
+    --card-badge-accent: var(--color-badge-sale);
+    border: 1px solid var(--card-badge-accent);
+    border-radius: var(--radius-sm);
+    background-color: rgb(0 0 0 / 0.75);
+    color: var(--color-white);
+    box-shadow:
+      0 0 0.5rem color-mix(in srgb, var(--card-badge-accent) 70%, transparent),
+      inset 0 0 0.375rem color-mix(in srgb, var(--card-badge-accent) 45%, transparent);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card-badge[data-badge='neon'][data-badge-tone='neutral'] {
+    --card-badge-accent: rgb(255 255 255 / 0.6);
+    box-shadow: none;
+  }
+}

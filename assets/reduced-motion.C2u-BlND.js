@@ -1,0 +1,6 @@
+// frontend/scripts/reduced-motion.js
+/** Letta a ogni chiamata: l'utente può cambiarla con la pagina aperta. */
+var prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export { prefersReducedMotion as t };
+
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicmVkdWNlZC1tb3Rpb24uQzJ1LUJsTkQuanMiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiLi4vZnJvbnRlbmQvc2NyaXB0cy9yZWR1Y2VkLW1vdGlvbi5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKiogTGV0dGEgYSBvZ25pIGNoaWFtYXRhOiBsJ3V0ZW50ZSBwdcOyIGNhbWJpYXJsYSBjb24gbGEgcGFnaW5hIGFwZXJ0YS4gKi9cbmV4cG9ydCBjb25zdCBwcmVmZXJzUmVkdWNlZE1vdGlvbiA9ICgpID0+IHdpbmRvdy5tYXRjaE1lZGlhKCcocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKScpLm1hdGNoZXM7XG4iXSwibWFwcGluZ3MiOiI7O0FBQ0EsSUFBYSw2QkFBNkIsT0FBTyxXQUFXLGtDQUFrQyxDQUFDLENBQUMifQ==

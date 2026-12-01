@@ -1,1 +1,27 @@
-@layer theme,base,components;@layer utilities{.section-heading[data-heading-style=neon]:before{content:"";width:calc(var(--spacing) * 24);background:linear-gradient(90deg, var(--color-primary), var(--color-badge-sale));height:2px;box-shadow:0 0 .625rem color-mix(in srgb, var(--color-primary) 70%, transparent);border-radius:9999px;align-self:center}.section-heading[data-heading-style=neon].text-start:before{align-self:flex-start}.section-heading[data-heading-style=neon]>h2{text-shadow:0 0 .35em color-mix(in srgb, var(--color-primary) 55%, transparent)}}
+/*
+ * Impostazioni tema → Stile → Titoli delle section → "Neon" (snippets/section-header.liquid).
+ * Leve di stile: vedi style-header-centered.css.
+ *
+ * Tutto statico: uno sfarfallio con lampeggi veloci sarebbe un rischio per l'accessibilità (WCAG 2.3.1).
+ */
+@layer theme, base, components, utilities;
+
+@layer utilities {
+  .section-heading[data-heading-style='neon']::before {
+    content: '';
+    align-self: center;
+    width: calc(var(--spacing) * 24);
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-badge-sale));
+    box-shadow: 0 0 0.625rem color-mix(in srgb, var(--color-primary) 70%, transparent);
+  }
+
+  .section-heading[data-heading-style='neon'].text-start::before {
+    align-self: flex-start;
+  }
+
+  .section-heading[data-heading-style='neon'] > h2 {
+    text-shadow: 0 0 0.35em color-mix(in srgb, var(--color-primary) 55%, transparent);
+  }
+}
