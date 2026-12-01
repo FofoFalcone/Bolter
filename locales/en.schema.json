@@ -1080,6 +1080,20 @@
         "color_scheme": {
           "label": "Color scheme",
           "info": "Edit the schemes in Theme settings → Colors."
+        },
+        "layout": {
+          "label": "Layout",
+          "info": "With layouts other than \"Text on photo\" the text sits on a solid background from the color scheme and the photo is framed or placed beside it.",
+          "options": {
+            "overlay": "Text on photo",
+            "block": "Color block with photo",
+            "framed": "Framed photo",
+            "split": "Split with sticker"
+          }
+        },
+        "sticker": {
+          "label": "Sticker",
+          "info": "Short text across text and photo, e.g. \"New drop\". Empty = no sticker."
         }
       },
       "presets": {

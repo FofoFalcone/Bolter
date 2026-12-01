@@ -1,13 +1,7 @@
 /**
- * Prodotti consigliati — custom element <product-recommendations> (sections/product-recommendations.liquid).
- *
- * Product Recommendations API: quando la section sta per entrare nello schermo (IntersectionObserver, 400px
- * prima) richiede data-url (la stessa section renderizzata con l'oggetto `recommendations`) e sostituisce lo
- * scheletro. Senza consigli, o se la richiesta fallisce, la section sparisce (fuori dal theme editor).
- * Le card entrano con data-animate-scroll (frontend/scripts/animations.js): quelle già nello schermo all'arrivo dei
- * consigli subito, in sequenza, le altre quando ci si arriva (es. elenco più lungo dello schermo, o caricato in
- * anticipo di 400px); con movimento ridotto compaiono subito.
- * Il JS del selettore colore delle card si scarica solo se tra i consigli ci sono card che lo usano.
+ * Prodotti consigliati: <product-recommendations> (sections/product-recommendations.liquid). Poco prima che la
+ * section entri nello schermo richiede data-url (Product Recommendations API) e sostituisce lo scheletro.
+ * Senza consigli o con un errore la section sparisce (fuori dal theme editor).
  */
 
 import { initScrollRegions } from '@/scripts/scroll-regions.js';
@@ -33,8 +27,7 @@ class ProductRecommendations extends HTMLElement {
 
   async load() {
     this.request = new AbortController();
-    // Modulo delle animazioni in parallelo alla richiesta (stesso file che theme.js importa in modo dinamico: un
-    // import statico lo fondeva in questo entrypoint, 7 → 9 file e +5 KiB il 2026-11-12). Il contenuto si inserisce
+    // Import dinamico in parallelo alla richiesta: statico finirebbe nei file di questo entrypoint. Si inserisce
     // a modulo pronto, così le card da animare non compaiono per un fotogramma prima di essere nascoste.
     const animations = import('@/scripts/animations.js').catch(() => null);
     try {
@@ -50,7 +43,6 @@ class ProductRecommendations extends HTMLElement {
       const { initAnimations } = (await animations) ?? {};
       this.dataset.loaded = 'true';
       current.replaceWith(document.importNode(next, true));
-      // Elenco scorrevole sotto i 750px: focusabile da tastiera solo quando scorre (data-scroll-region)
       initScrollRegions(this);
 
       initAnimations?.(this, { animateInView: true });
@@ -60,7 +52,7 @@ class ProductRecommendations extends HTMLElement {
     }
   }
 
-  /** Nessun consiglio: la section non occupa spazio (nel theme editor resta l'avviso renderizzato dal server). */
+  /** Nel theme editor resta l'avviso renderizzato dal server. */
   hide() {
     if (window.Shopify?.designMode) return;
     this.closest('.shopify-section')?.setAttribute('hidden', '');

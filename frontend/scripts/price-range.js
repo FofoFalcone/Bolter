@@ -1,28 +1,13 @@
 /**
- * Slider del prezzo a due maniglie — custom element <price-range> (snippets/facets-panel.liquid).
- *
- * Componente del tema, senza librerie, secondo il pattern WAI-ARIA "Multi-Thumb Slider"
- * (https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/):
- * - due maniglie role="slider" con aria-valuenow / aria-valuetext (importo nella valuta del negozio); i limiti
- *   di ciascuna seguono l'altra (aria-valuemax del minimo = valore del massimo e viceversa), così non si incrociano;
- * - tastiera: frecce ±1, Pagina su/giù ±10% dell'intervallo, Home/Fine agli estremi consentiti;
- * - puntatore (mouse, tocco, penna): si trascina una maniglia oppure si tocca la barra, che sposta la maniglia
- *   più vicina e la lascia trascinare; pointer capture, nessuno scroll della pagina mentre si trascina;
- * - posizioni nelle variabili CSS --range-min / --range-max (in %), calcolate anche dal Liquid: nessun salto
- *   all'avvio. Lo stile è tutto nelle utility Tailwind del markup;
- * - importo in un'etichetta sopra la maniglia (hover, focus da tastiera, trascinamento anche col tocco), aria-hidden:
- *   ai lettori di schermo lo dice già aria-valuetext.
- *
- * Eventi (bubbling) per chi lo usa (frontend/entrypoints/collection.js):
- * - input: a ogni spostamento (trascinamento, tasto);
- * - change: a fine spostamento (rilascio della maniglia, tasto), quando conviene aggiornare i risultati.
- * Valori: element.values → { min, max } in unità intere; element.setValues(min, max) senza eventi (sincronizzazione
- * dai campi Da/A). L'attributo data-dragging resta durante il trascinamento.
+ * <price-range>: slider del prezzo a due maniglie (snippets/facets-panel.liquid), pattern WAI-ARIA Multi-Thumb
+ * Slider. I limiti ARIA di ogni maniglia seguono l'altra, così non si incrociano; --range-min/--range-max calcolate
+ * anche dal Liquid (nessun salto all'avvio).
+ * API: eventi input (a ogni spostamento) e change (a fine spostamento), `values` { min, max },
+ * setValues(min, max) senza eventi, data-dragging durante il trascinamento.
  */
 
 const formatters = new Map();
 
-/** Importo intero nella valuta `currency` (es. "40 €"), per aria-valuetext. */
 function formatPrice(value, currency) {
   if (!formatters.has(currency)) {
     let formatter = null;
@@ -75,7 +60,7 @@ class PriceRange extends HTMLElement {
     return { ...this.current };
   }
 
-  /** Imposta i valori senza emettere eventi (es. importi digitati nei campi Da/A). */
+  /** Senza eventi (es. importi digitati nei campi Da/A). */
   setValues(min, max) {
     this.current.max = clamp(Math.ceil(max), 0, this.limit);
     this.current.min = clamp(Math.floor(min), 0, this.current.max);
@@ -84,7 +69,6 @@ class PriceRange extends HTMLElement {
 
   /* ------------------------------------------------------------ Valori */
 
-  /** Sposta la maniglia `name` a `value`, entro i limiti dati dall'altra maniglia. */
   move(name, value) {
     const next =
       name === 'min'
@@ -112,26 +96,25 @@ class PriceRange extends HTMLElement {
     maxThumb.setAttribute('aria-valuemin', min);
     maxThumb.setAttribute('aria-valuetext', formatPrice(max, currency));
 
-    // Etichetta sopra la maniglia: segue subito il valore (niente cifre animate, resterebbero indietro rispetto al dito)
+    // Niente cifre animate: resterebbero indietro rispetto al dito
     minThumb.querySelector('[data-thumb-value]').textContent = minThumb.getAttribute('aria-valuetext');
     maxThumb.querySelector('[data-thumb-value]').textContent = maxThumb.getAttribute('aria-valuetext');
   }
 
-  /** Valore corrispondente alla coordinata orizzontale `clientX` sulla barra. */
   valueAt(clientX) {
     const rect = this.track.getBoundingClientRect();
     const ratio = rect.width ? clamp((clientX - rect.left) / rect.width, 0, 1) : 0;
     return ratio * this.limit;
   }
 
-  /** Maniglia più vicina a `value`; a parità (maniglie sovrapposte) quella nella direzione del movimento. */
+  /** Con le maniglie sovrapposte, quella nella direzione del movimento. */
   nearest(value) {
     const { min, max } = this.current;
     if (min === max) return value > max ? 'max' : 'min';
     return Math.abs(value - min) <= Math.abs(value - max) ? 'min' : 'max';
   }
 
-  /** La maniglia usata per ultima resta sopra: se si sovrappongono si può sempre riprenderla. */
+  /** L'ultima usata resta sopra: sovrapposte, si può sempre riprenderla. */
   bringToFront(name) {
     this.thumbs.min.toggleAttribute('data-front', name === 'min');
     this.thumbs.max.toggleAttribute('data-front', name === 'max');
@@ -150,9 +133,8 @@ class PriceRange extends HTMLElement {
     this.setPointerCapture(event.pointerId);
     this.toggleAttribute('data-dragging', true);
     this.bringToFront(name);
-    // focusVisible: false: niente anello né etichetta fissa dopo il rilascio per chi usa il puntatore
+    // Niente anello né etichetta fissa dopo il rilascio per chi usa il puntatore
     this.thumbs[name].focus({ preventScroll: true, focusVisible: false });
-    // Tocco sulla barra: la maniglia raggiunge subito il punto (con la transizione CSS)
     if (!thumb) this.drag.moved = this.move(name, value);
   };
 

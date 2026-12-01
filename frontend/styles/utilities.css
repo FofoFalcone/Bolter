@@ -1,9 +1,5 @@
-/*
- * Utility custom del tema (Tailwind v4 @utility: supportano le varianti, es. md:page-width).
- * Per nascondere visivamente un testo usa l'utility di Tailwind `sr-only` (e `focus:not-sr-only`).
- */
+/* Utility custom del tema (@utility: supportano le varianti) */
 
-/* Contenitore centrato con larghezza massima del tema e padding laterale */
 @utility page-width {
   width: 100%;
   max-width: var(--container-page);
@@ -11,25 +7,15 @@
   padding-inline: var(--page-gutter);
 }
 
-/*
- * Card con riquadro (product-card, search-result-card, testimonials): sfondo e testo dai colori "Card" dello schema
- * della section (vuoti = quelli della section). Dentro, bordi, testi attenuati, badge e titoli si ricalcolano su
- * questi colori (.card-colors in tokens.css). Lo sfondo e il colore del testo vanno messi sull'elemento con
- * bg-background e text-foreground: tra due utility dello stesso livello non c'è un ordine garantito.
- * I colori facoltativi dello schema (titoli, bordi, secondario, campi) arrivano da --card-scheme-*: uguali a quelli
- * della section se la card ha il suo stesso sfondo, altrimenti vuoti e ricalcolati sulla card
- * (snippets/color-scheme-vars.liquid).
- */
-/*
- * Contorno delle card con riquadro (product-card e search-result-card con stile "Riquadro", testimonials "Bordo"):
- * spessore da Impostazioni tema → Stile → Spessore dei bordi (--style-border-width, snippets/head-styles.liquid).
- * Con card-colors il colore si ricalcola sulla card (vedi sotto); con le ombre "Nette" bordo e ombra sono nel colore
- * del testo (--style-card-border-color, snippets/head-styles.liquid), come nello stile grafico che le usa.
- */
+/* Con le ombre "Nette" bordo nel colore del testo (--style-card-border-color) */
 @utility card-border {
   border: var(--style-border-width, 1px) solid var(--style-card-border-color, var(--color-border));
 }
 
+/*
+ * Sfondo e testo vanno sull'elemento con bg-background text-foreground: tra due utility non c'è un ordine garantito.
+ * --card-scheme-* vuoti (e ricalcolati) se la card ha uno sfondo diverso dalla section.
+ */
 @utility card-colors {
   --color-background: var(--color-card);
   --color-foreground: var(--color-card-foreground);

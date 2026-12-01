@@ -1,25 +1,10 @@
 {%- comment -%}
-  Dichiarazioni CSS di uno schema di colori (Impostazioni tema → Colori), da stampare dentro una regola: :root in
-  snippets/head-styles.liquid, il wrapper della section in snippets/section-colors.liquid.
-
-  - Obbligatori (background, foreground, primary, primary_foreground): diventano i token --color-*.
-  - Facoltativi: --scheme-<nome> col colore scelto, oppure `initial` se vuoto. `initial` serve anche a non ereditare
-    il valore dello schema della pagina: con var(--scheme-x, calcolo) in frontend/styles/tokens.css vale il calcolo.
-  Per aggiungere un colore facoltativo: definition in config/settings_schema.json, una riga qui sotto, token e calcolo
-  in tokens.css. Righe esplicite invece di un ciclo con colors[key]: l'accesso con chiave dinamica alle impostazioni
-  di uno schema non è documentato.
-
-  Parametri:
-  - scheme: oggetto color_scheme
-
+  Dichiarazioni CSS di uno schema di colori, da stampare dentro una regola (:root o wrapper della section).
+  Facoltativi vuoti = `initial`, anche per non ereditare quelli dello schema della pagina. Righe esplicite, non un
+  ciclo con colors[key]: la chiave dinamica sulle impostazioni di uno schema non è documentata.
+  --card-scheme-*: `initial` se la card ha un altro sfondo, così dentro la card si ricalcolano.
+  Parametri: scheme (color_scheme).
   Uso: {% render 'color-scheme-vars', scheme: scheme %}
-{%- endcomment -%}
-{%- comment -%}
-  --card-scheme-*: i colori facoltativi pensati per lo sfondo della section (titoli, bordi, pulsante secondario,
-  campi) valgono anche dentro le card (utility card-colors, frontend/styles/utilities.css) solo se la card ha lo
-  stesso sfondo della section. Con una card di un altro colore (es. card bianche in una section arancione) sono
-  `initial` e dentro la card si ricalcolano dai colori della card: altrimenti un bordo arancione scuro finirebbe
-  attorno a una card bianca, o titoli chiari pensati per uno sfondo scuro su una card bianca.
 {%- endcomment -%}
 {%- liquid
   assign colors = scheme.settings
@@ -31,10 +16,8 @@
     assign card_matches = false
   endif
 
-  # Testo attenuato e bordi forti: quota minima di testo (dal 65% / 60% del SDS a salire) che dà almeno 4.5:1 sul fondo
-  # surface (testo, caso peggiore) e 3:1 sullo sfondo (bordi dei controlli). Con bianco e nero restano i valori SDS; su
-  # fondi di tono medio o saturi (arancione, blu, terracotta) la percentuale fissa scendeva a 3-4:1. color_contrast
-  # arrotonda a un decimale: soglie 4.6 e 3.1 per restare sopra il minimo. Stesso calcolo sui colori delle card.
+  # Quota minima di testo per 4.5:1 su surface e 3:1 sullo sfondo. Soglie 4.6 e 3.1: color_contrast arrotonda
+  # a un decimale.
   assign foreground_hex = colors.foreground | append: ''
   assign card_foreground_hex = colors.card_foreground | append: '' | default: foreground_hex
   assign card_background_hex = card_hex | default: background_hex

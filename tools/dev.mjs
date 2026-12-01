@@ -1,32 +1,13 @@
 /**
- * Avvio dello sviluppo in sequenza: prima la build in watch (tools/watch.mjs), poi `shopify theme dev`.
+ * Watch (tools/watch.mjs) e poi `shopify theme dev`, solo dopo la prima build: all'avvio theme dev carica i file
+ * locali così come sono, e quelli che Vite sta ancora rigenerando andrebbero persi sul tema remoto.
  *
- * Problema (avvio in parallelo): all'avvio theme dev carica sul tema di sviluppo i file locali così come
- * sono in quel momento, mentre Vite sta ancora rigenerando assets/ e snippets/vite-tag.liquid. Le scritture
- * fatte durante il caricamento iniziale andavano perse: sul tema remoto restavano asset vecchi o mancanti
- * (tema senza CSS; carrello senza cart.js).
- *
- * Soluzione: si avvia il watch, si attende la prima build completa, poi si avvia theme dev.
- * Le build successive generano eventi che theme dev, ormai attivo, carica normalmente.
- *
- * Sincronizzazione con il theme editor (--sync): di base theme dev va in una sola direzione (locale → tema
- * di sviluppo) e all'avvio sostituisce il tema remoto con i file locali, quindi le modifiche fatte nel theme
- * editor restano solo sul tema remoto e vanno perse al riavvio. Con --sync si passa --theme-editor-sync:
- * la CLI riporta nei file locali i JSON modificati dall'editor (templates/*.json, sections/*-group.json,
- * config/settings_data.json). Se all'avvio un JSON locale e quello remoto sono diversi, la CLI chiede quale
- * tenere (o usa --reconciliation-strategy, passabile dopo `--`).
- *
- * Uso:
- *   node tools/dev.mjs            → watch + theme dev                                  (npm run start:watch)
- *   node tools/dev.mjs --events   → come sopra, con l'inspector degli standard events  (npm run start:events)
- *   node tools/dev.mjs --sync     → come start:watch, con le modifiche dell'editor
- *                                   salvate nei file locali                            (npm run start:sync)
- *   node tools/dev.mjs --measure  → come start:watch, ma con output da produzione (minificato, senza
- *                                   sourcemap) per una prima misura con Lighthouse     (npm run start:measure)
- *   Le opzioni si combinano (npm run start:sync -- --events). Gli argomenti dopo `--` vanno a theme dev,
- *   es. npm run start:sync -- -- --reconciliation-strategy keep-remote
- * Variabili opzionali (test): DEV_THEME_COMMAND (eseguibile al posto di `shopify theme dev`, a cui
- * vengono passati gli stessi flag), DEV_WATCH_ARGS (argomenti extra per tools/watch.mjs).
+ *   node tools/dev.mjs            watch + theme dev                              (npm run start:watch)
+ *   node tools/dev.mjs --events   con l'inspector degli standard events          (npm run start:events)
+ *   node tools/dev.mjs --sync     con --theme-editor-sync: l'editor scrive nei JSON locali  (npm run start:sync)
+ *   node tools/dev.mjs --measure  build minificata e senza sourcemap              (npm run start:measure)
+ * Le opzioni si combinano; gli argomenti dopo `--` vanno a theme dev (es. --reconciliation-strategy keep-remote).
+ * Per i test: DEV_THEME_COMMAND (sostituisce `shopify theme dev`), DEV_WATCH_ARGS (argomenti extra del watch).
  */
 
 import { spawn } from 'node:child_process';
@@ -35,7 +16,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-// Opzioni di questo script prima di `--`, argomenti per theme dev dopo
 const args = process.argv.slice(2);
 const separator = args.indexOf('--');
 const options = separator === -1 ? args : args.slice(0, separator);
@@ -60,7 +40,6 @@ if (options.includes('--measure')) {
   );
 }
 
-// Segnale di "pronto": fine della prima build
 const READY = /built in/;
 
 const children = [];

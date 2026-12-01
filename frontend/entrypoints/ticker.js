@@ -1,17 +1,8 @@
 /**
- * Ticker — custom element <ticker-section> (sections/ticker.liquid): striscia di loghi o testi che scorre all'infinito.
- * Codice originale del tema: dagli esempi "Ticker" di Motion+ si riprendono solo le idee, mai il codice.
- *
- * - Un'unica animazione WAAPI (motion/mini) del binario, lunga un gruppo di elementi, è la sorgente della posizione:
- *   gira sul compositor, il trascinamento e il focus ne impostano il tempo, lo scroll le dà la sua timeline.
- * - Copie del gruppo: quante bastano a coprire la striscia. Niente `inert`, che renderebbe non cliccabili i link
- *   proprio dove passano sotto il mouse: `aria-hidden` e tabindex -1 li tolgono solo a tastiera e lettori di schermo.
- * - La striscia a tutta larghezza si allinea alla pagina con il padding iniziale del binario: le copie prima del
- *   gruppo originale coprono quel tratto, così l'originale si può sempre portare in vista.
- * - Accessibilità: pulsante di pausa (WCAG 2.2.2), con il focus da tastiera la striscia si ferma e mostra l'elemento.
- *   Con prefers-reduced-motion: reduce nessuna animazione né copia: resta la lista che scorre a mano, come senza JS.
- * - Theme editor: selezionando un blocco la striscia si ferma e lo mostra.
- * - Trascinamento col tocco: niente inerzia nativa fantasma dopo uno swipe veloce (frontend/scripts/touch-fling.js).
+ * Ticker <ticker-section> (sections/ticker.liquid). Codice originale: da Motion+ solo le idee.
+ * Un'unica animazione WAAPI del binario è la sorgente della posizione (trascinamento, focus e scroll ne
+ * impostano il tempo). Copie con aria-hidden e tabindex -1, mai `inert`: renderebbe non cliccabili i link
+ * sotto il mouse. Pausa (WCAG 2.2.2); con movimento ridotto resta la lista che scorre a mano.
  */
 
 import { animate } from 'motion/mini';
@@ -21,7 +12,7 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const SCROLL_OFFSET = ['start end', 'end start']; // da section che entra dal basso a section uscita in alto
 const HOVER_RATES = { slow: 0.25, pause: 0, none: 1 };
-const RAMP_DURATION = 300; // ms per cambiare velocità al passaggio del mouse e dopo il trascinamento
+const RAMP_DURATION = 300; // ms per cambiare velocità
 const DRAG_THRESHOLD = 6; // px prima che un clic diventi trascinamento
 const INERTIA = { time: 0.3, stiffness: 180, damping: 27 };
 const CURSOR_SPRING = { stiffness: 600, damping: 45 };
@@ -152,7 +143,7 @@ class TickerSection extends HTMLElement {
     this.syncStaticFocus();
   }
 
-  /** Senza animazione la lista scorre a mano: da tastiera serve poterla raggiungere se non contiene link. */
+  /** Lista che scorre a mano: raggiungibile da tastiera se non contiene link. */
   syncStaticFocus() {
     const { viewport } = this;
     const scrollable = viewport.scrollWidth > viewport.clientWidth + 1 || viewport.scrollHeight > viewport.clientHeight + 1;
@@ -181,6 +172,7 @@ class TickerSection extends HTMLElement {
     this.rtl = this.axis === 'x' && getComputedStyle(this).direction === 'rtl';
     this.sign = this.rtl ? 1 : -1;
 
+    // Copie prima dell'originale a coprire il padding che allinea la striscia alla pagina
     const before = pad > 0 ? Math.ceil(pad / size) : 0;
     const after = Math.max(1, Math.ceil((extent - pad) / size));
     this.setClones(before, after);
@@ -212,7 +204,7 @@ class TickerSection extends HTMLElement {
     clone.setAttribute('aria-hidden', 'true');
     clone.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
     clone.querySelectorAll('[data-shopify-editor-block]').forEach((item) => item.removeAttribute('data-shopify-editor-block'));
-    // Stesso URL dell'originale: nessuna richiesta in più, e l'immagine è già pronta quando entra in vista
+    // Stesso URL dell'originale: nessuna richiesta in più
     clone.querySelectorAll('img').forEach((image) => (image.loading = 'eager'));
     return clone;
   }
@@ -224,7 +216,7 @@ class TickerSection extends HTMLElement {
     return this.axis === 'x' ? `translate3d(${value}px, 0, 0)` : `translate3d(0, ${value}px, 0)`;
   }
 
-  /** Animazione del binario lungo un gruppo. `repeat` a parte, è la stessa in tutte le modalità. */
+  /** `repeat` a parte, la stessa in tutte le modalità. */
   createClock(repeat, duration) {
     const from = this.translate(this.origin);
     const to = this.translate(this.origin + this.size);
@@ -257,10 +249,7 @@ class TickerSection extends HTMLElement {
     this.waapi = null;
   }
 
-  /**
-   * Guidato dallo scroll: con la ViewTimeline nativa l'animazione ripete il giro quante volte serve, fuori dal main
-   * thread. Dove manca, Motion aggiornerebbe un solo giro: la posizione si calcola dal progresso dello scroll.
-   */
+  /** Senza ViewTimeline nativa Motion aggiornerebbe un solo giro: la posizione si calcola dal progresso. */
   async attachScroll(fraction) {
     const token = (this.scrollToken = {});
     const range = window.innerHeight + this.offsetHeight;
@@ -284,7 +273,7 @@ class TickerSection extends HTMLElement {
     }
   }
 
-  /** Progresso nel giro corrente, da 0 a 1. Vale con qualsiasi timeline, a differenza del tempo. */
+  /** Da 0 a 1; a differenza del tempo vale con qualsiasi timeline. */
   getFraction() {
     return this.waapi?.effect?.getComputedTiming().progress ?? 0;
   }
@@ -306,7 +295,7 @@ class TickerSection extends HTMLElement {
 
   // ---------- Stato ----------
 
-  /** Con il focus da tastiera o un blocco selezionato la striscia resta ferma, anche se guidata dallo scroll. */
+  /** Focus da tastiera o blocco selezionato: ferma anche se guidata dallo scroll. */
   get isHeld() {
     return this.focused || this.selected;
   }
@@ -420,7 +409,6 @@ class TickerSection extends HTMLElement {
     const offset = this.sign * this.getPosition();
     for (const { element, center } of this.items) {
       const distance = center + offset - half;
-      // Fuori dalla striscia niente scritture inutili
       if (Math.abs(distance) > half + this.size) continue;
       const { transform, opacity } = this.effect(Math.max(-1, Math.min(1, distance / half)), this.axis);
       element.style.transform = transform;
@@ -498,7 +486,7 @@ class TickerSection extends HTMLElement {
     viewport.addEventListener('pointerup', release, { signal });
     viewport.addEventListener('pointercancel', release, { signal });
 
-    // Un trascinamento non deve aprire il link su cui finisce, né iniziare il drag nativo di link e immagini
+    // Un trascinamento non apre il link su cui finisce
     viewport.addEventListener('click', (event) => {
       if (!moved) return;
       moved = false;

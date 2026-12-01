@@ -1,11 +1,7 @@
 /**
- * API del carrello condivise (pagina prodotto, pagina carrello, carrello a cassetto).
- *
- * Tutte le modifiche passano dall'Ajax Cart API (cart/add.js, cart/change.js, cart/update.js)
- * chiedendo anche l'HTML aggiornato delle section interessate (bundled section rendering):
- * - header (contatore del carrello, link marcato [data-header-cart]);
- * - ogni <cart-items data-section-id="…"> presente in pagina (pagina carrello, cassetto).
- * Così il markup resta tutto in Liquid: qui si sostituisce solo l'HTML ricevuto.
+ * API del carrello condivise: ogni modifica passa da qui (Ajax Cart API con bundled section rendering di header e
+ * di ogni <cart-items data-section-id>), così il markup resta tutto in Liquid.
+ * API: postCart, refreshCartSections, renderCartSections, announceCartStatus, cartSectionIds, getHeaderSection.
  */
 
 const cartRoot = () => `${window.Shopify?.routes?.root ?? '/'}cart/`;
@@ -16,11 +12,7 @@ export function getHeaderSection() {
 
 const sectionIdOf = (element) => element?.closest('.shopify-section')?.id.replace('shopify-section-', '');
 
-/**
- * Annuncio nelle regioni live del carrello ([data-cart-status] in cassetto e pagina). Il testo è spesso lo stesso
- * ("Carrello aggiornato"): va svuotato e reimpostato dopo un attimo, altrimenti i lettori di schermo non rileggono
- * un testo identico al precedente.
- */
+/** Svuotato e reimpostato dopo un attimo: i lettori di schermo non rileggono un testo identico al precedente. */
 let announceTimer;
 export function announceCartStatus(message) {
   const regions = document.querySelectorAll('[data-cart-status]');
@@ -29,17 +21,13 @@ export function announceCartStatus(message) {
   announceTimer = setTimeout(() => regions.forEach((el) => (el.textContent = message)), 100);
 }
 
-/** Id delle section da far ri-renderizzare a Shopify insieme alla modifica del carrello. */
 export function cartSectionIds() {
   const ids = [sectionIdOf(getHeaderSection())];
   document.querySelectorAll('cart-items[data-section-id]').forEach((el) => ids.push(el.dataset.sectionId));
   return [...new Set(ids.filter(Boolean))];
 }
 
-/**
- * POST a cart/<endpoint>.js. `body` può essere FormData (form prodotto) o un oggetto (JSON).
- * Aggiunge sempre le section da aggiornare. In caso di errore lancia un Error con il messaggio di Shopify.
- */
+/** POST a cart/<endpoint>.js con FormData o oggetto; l'Error lanciato ha il messaggio di Shopify e `data`. */
 export async function postCart(endpoint, body = {}) {
   const sections = cartSectionIds();
   const isForm = body instanceof FormData;
@@ -68,7 +56,7 @@ export async function postCart(endpoint, body = {}) {
   return data;
 }
 
-/** Ricarica le section del carrello senza modifiche (es. per ripristinare dopo un errore). */
+/** Senza modifiche (es. dopo un errore). */
 export async function refreshCartSections() {
   const root = window.Shopify?.routes?.root ?? '/';
   const response = await fetch(`${root}?sections=${cartSectionIds().join(',')}`);
@@ -77,7 +65,6 @@ export async function refreshCartSections() {
 
 const parse = (html) => new DOMParser().parseFromString(html, 'text/html');
 
-/** Sostituisce nel DOM le parti aggiornate: contatore dell'header e contenuto di ogni <cart-items>. */
 export function renderCartSections(sections) {
   if (!sections) return;
 
@@ -86,7 +73,7 @@ export function renderCartSections(sections) {
   if (headerHtml) {
     const next = parse(headerHtml).querySelector('[data-header-cart]');
     const current = header.querySelector('[data-header-cart]');
-    // Solo il contenuto: il link resta lo stesso nodo, così il cassetto (aperto da lì) può riportarci il focus
+    // Solo il contenuto: il cassetto, aperto dal link, deve poterci riportare il focus
     if (next && current) current.innerHTML = next.innerHTML;
   }
 
@@ -95,9 +82,8 @@ export function renderCartSections(sections) {
     if (!html) return;
     const next = parse(html).querySelector('cart-items');
     if (!next) return;
-    // Si sostituisce il contenuto, non l'elemento: il custom element (e i suoi listener) resta lo stesso.
-    // Focus: torna sul controllo con lo stesso id (gli id delle righe sono per posizione, quindi dopo una
-    // rimozione va sulla riga successiva); se non esiste più, sul titolo del carrello ([data-cart-focus]).
+    // Il contenuto, non l'elemento (restano i listener). Il focus torna sullo stesso id (per posizione: dopo una
+    // rimozione è la riga successiva), altrimenti su [data-cart-focus].
     const active = document.activeElement;
     const hadFocus = cartItems.contains(active);
     const activeId = hadFocus ? active.id : '';
@@ -107,6 +93,6 @@ export function renderCartSections(sections) {
     target?.focus({ preventScroll: true });
   });
 
-  // Da qui passano tutte le modifiche al carrello (tema, app con Shopify.actions.updateCart, ritorno dal bfcache)
+  // Da qui passano tutte le modifiche: tema, Shopify.actions.updateCart, bfcache
   document.dispatchEvent(new CustomEvent('cart:sections-rendered'));
 }

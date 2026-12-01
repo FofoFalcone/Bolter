@@ -1,12 +1,1 @@
-/*
- * Impostazioni tema → Stile → Forma dei badge → "Pillola" (badge di snippets/product-card.liquid). Leve di stile:
- * vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
- */
-@layer theme, base, components, utilities;
-
-@layer utilities {
-  .card-badge[data-badge='pill'] {
-    border-radius: 9999px;
-    padding-inline: calc(var(--spacing) * 2.5);
-  }
-}
+@layer theme,base,components;@layer utilities{.card-badge[data-badge=pill]{padding-inline:calc(var(--spacing) * 2.5);border-radius:9999px}}

@@ -1,17 +1,9 @@
 /**
- * Standard storefront events and actions (Shopify, giugno 2026).
- * Doc: https://shopify.dev/docs/api/storefront-events-and-actions
- *
- * Il tema EMETTE eventi DOM standard (shopify:…) per le interazioni commerciali, così app e agenti
- * li ascoltano senza leggere il markup o intercettare fetch. Il tema CONFIGURA le azioni
- * (Shopify.actions.updateCart / openCart) che app e agenti chiamano.
- *
- * - Libreria ufficiale caricata dal CDN Shopify (import dinamico: niente import map né bundling).
- *   Se non si carica, il tema funziona comunque: gli eventi semplicemente non vengono emessi.
- * - <s-view-event>: custom element ufficiale per gli eventi di visualizzazione
- *   (shopify:product:view, shopify:cart:view, shopify:collection:view), payload dal filtro Liquid
- *   `standard_event_data`.
- * - In sviluppo: `npm run start:events` (watch + theme dev con --standard-events-inspector).
+ * Standard storefront events and actions: https://shopify.dev/docs/api/storefront-events-and-actions
+ * Il tema emette gli eventi shopify:* e configura Shopify.actions (updateCart, openCart). Libreria ufficiale dal CDN
+ * con import dinamico: se non si carica, il tema funziona senza eventi. Regole in CLAUDE.md.
+ * API: withCartEvent, withProductSelectEvent, withCollectionUpdateEvent, withSearchUpdateEvent,
+ * configureStorefrontActions, initStandardEvents.
  */
 
 import { announceCartStatus, refreshCartSections } from './cart-api.js';
@@ -20,7 +12,7 @@ const STANDARD_EVENTS_URL = 'https://cdn.shopify.com/storefront/standard-events.
 
 let libraryPromise;
 
-/** Carica (una sola volta) la libreria ufficiale degli eventi standard. Restituisce null se non disponibile. */
+/** Una sola volta; null se non disponibile. */
 export function loadStandardEvents() {
   libraryPromise ??= import(/* @vite-ignore */ STANDARD_EVENTS_URL).catch((error) => {
     console.warn('[standard-events] libreria non caricata: eventi standard disattivati', error);
@@ -29,7 +21,6 @@ export function loadStandardEvents() {
   return libraryPromise;
 }
 
-/** Registra <s-view-event> (eventi di visualizzazione dichiarati nel Liquid). */
 async function defineViewEventElement() {
   const SE = await loadStandardEvents();
   if (SE?.createViewEventElement && !customElements.get('s-view-event')) {
@@ -37,7 +28,6 @@ async function defineViewEventElement() {
   }
 }
 
-/** shopify:page:view — una volta per pagina, sul document, a documento pronto. */
 async function dispatchPageView() {
   const SE = await loadStandardEvents();
   if (!SE?.PageViewEvent) return;
@@ -57,20 +47,14 @@ async function dispatchPageView() {
 
 const errorCodeFor = (error) => (error?.data?.status === 422 ? 'INVALID' : 'SERVICE_UNAVAILABLE');
 
-/** Una risposta HTTP 4xx dell'Ajax Cart API è una modifica rifiutata (userErrors), non un guasto della richiesta. */
+/** Un 4xx dell'Ajax Cart API è una modifica rifiutata (userErrors), non un guasto. */
 const isDeclined = (error) => typeof error?.data?.status === 'number' && error.data.status < 500;
 
 /**
- * Esegue un'operazione sul carrello avvolta nell'evento standard corrispondente:
- * l'evento parte PRIMA della richiesta con una promise che si risolve con il carrello aggiornato,
- * oppure con userErrors (modifica rifiutata), oppure si rifiuta + shopify:cart:error (richiesta fallita).
- *
- * @param {object} options
- * @param {EventTarget} options.target    elemento da cui emettere (prodotto, carrello, cassetto)
+ * Operazione sul carrello avvolta nel suo evento, emesso PRIMA della richiesta: la promise si risolve con il carrello
+ * (o con userErrors), o si rifiuta con shopify:cart:error.
  * @param {'CartLinesUpdateEvent'|'CartNoteUpdateEvent'|'CartDiscountUpdateEvent'|'CartAttributesUpdateEvent'} options.eventClass
- * @param {object} options.payload        payload dell'evento senza `promise`
- * @param {() => Promise<object>} options.run  operazione (risposta dell'Ajax Cart API)
- * @param {() => Promise<object>} [options.getCart]  carrello Ajax aggiornato, se `run` non lo restituisce
+ * @param {() => Promise<object>} [options.getCart]  carrello Ajax, se `run` non lo restituisce
  */
 export async function withCartEvent({ target, eventClass, payload, run, getCart }) {
   const SE = await loadStandardEvents();
@@ -112,10 +96,7 @@ export async function fetchAjaxCart() {
   return response.json();
 }
 
-/**
- * shopify:product:select — al cambio delle opzioni prodotto. La promise si risolve con la variante
- * calcolata dal server (`resolveVariant`), oppure null se la combinazione non esiste.
- */
+/** shopify:product:select: la promise si risolve con la variante del server, o null se la combinazione non esiste. */
 export async function withProductSelectEvent({ target, product, selectedOptions, resolveVariant }) {
   const SE = await loadStandardEvents();
   const deferred = SE?.ProductSelectEvent?.createPromise();
@@ -131,14 +112,8 @@ export async function withProductSelectEvent({ target, product, selectedOptions,
 }
 
 /**
- * shopify:collection:update — al cambio di filtri o ordinamento di una collezione (dal form dei filtri).
- * La promise si risolve con il numero di prodotti trovati dopo la richiesta (`run` lo restituisce),
- * oppure si rifiuta se l'aggiornamento fallisce (anche se superato da una modifica successiva).
- *
- * @param {object} options
- * @param {EventTarget} options.target   form dei filtri
- * @param {object} options.payload       { collection, productFilters?, sortKey? } senza `promise`
- * @param {() => Promise<number>} options.run  aggiornamento; restituisce i prodotti trovati
+ * shopify:collection:update: `run` restituisce i prodotti trovati; si rifiuta anche se superato da una modifica.
+ * @param {object} options.payload  { collection, productFilters?, sortKey? }
  */
 export async function withCollectionUpdateEvent({ target, payload, run }) {
   const SE = await loadStandardEvents();
@@ -155,14 +130,8 @@ export async function withCollectionUpdateEvent({ target, payload, run }) {
 }
 
 /**
- * shopify:search:update — ricerca inviata o filtri/ordinamento cambiati sui risultati (dal form della ricerca o
- * dei filtri). La promise si risolve con il numero di risultati (`totalCount`, come da specifica) oppure si
- * rifiuta se la ricerca fallisce (anche se superata da una modifica successiva).
- *
- * @param {object} options
- * @param {EventTarget} options.target   form della ricerca o dei filtri
- * @param {object} options.payload       { search: { query, productFilters?, sortKey } } senza `promise`
- * @param {() => Promise<number>} options.run  ricerca; restituisce i risultati trovati
+ * shopify:search:update: `run` restituisce `totalCount`; si rifiuta anche se superata da una modifica.
+ * @param {object} options.payload  { search: { query, productFilters?, sortKey } }
  */
 export async function withSearchUpdateEvent({ target, payload, run }) {
   const SE = await loadStandardEvents();
@@ -179,15 +148,12 @@ export async function withSearchUpdateEvent({ target, payload, run }) {
 }
 
 /**
- * Riscontro di una modifica al carrello arrivata da fuori (Shopify.actions.updateCart):
- * - carrello in vista (cassetto aperto o pagina carrello): il contenuto è già cambiato sotto gli occhi del cliente,
- *   basta l'annuncio nella regione live del carrello;
- * - altrimenti cambia solo il contatore dell'header: toast "Carrello aggiornato" con il link al carrello.
+ * Modifica da Shopify.actions.updateCart: con il carrello in vista basta l'annuncio live, altrimenti un toast.
  * toast.js (e Motion) si caricano solo qui, fuori dal bundle globale.
  */
 function notifyExternalCartUpdate() {
   const element = document.querySelector('cart-drawer');
-  // Solo se il custom element è già definito (cart.js caricato): altrimenti il link porta alla pagina carrello
+  // Cassetto non ancora definito: il toast porta alla pagina carrello
   const drawer = typeof element?.open === 'function' ? element : null;
   const message = document.querySelector('[data-cart-status]')?.dataset.updated;
   if (element?.querySelector('dialog')?.open || document.documentElement.dataset.template === 'cart') {
@@ -200,17 +166,14 @@ function notifyExternalCartUpdate() {
 }
 
 /**
- * Configura le azioni standard. Chiamata dal listener DOMContentLoaded dichiarato nel layout PRIMA di
- * {{ content_for_header }} (come richiesto da Shopify), così la configurazione precede il codice delle app.
- * Solo la prima configure() di ogni azione ha effetto.
+ * Chiamata dal listener registrato nel layout prima di content_for_header, così precede le app: solo la prima
+ * configure() di ogni azione ha effetto.
  */
 export function configureStorefrontActions() {
   const actions = window.Shopify?.actions;
   if (!actions) return;
 
-  // updateCart (chiamata da app/agenti, mai dal tema): Shopify scrive il carrello ed emette da sé gli eventi cart:*;
-  // il tema aggiorna header, cassetto e pagina carrello senza ricaricare e senza emettere eventi doppi, poi dice al
-  // cliente cosa è cambiato (gli agenti WebMCP lavorano nella sua scheda).
+  // Shopify emette già gli eventi cart:*: qui solo il rendering, senza eventi doppi, e il riscontro al cliente
   actions.updateCart?.configure?.({
     eventTarget: () => document.querySelector('cart-items'),
     async handler(defaultHandler) {
@@ -221,7 +184,6 @@ export function configureStorefrontActions() {
     },
   });
 
-  // openCart: il cassetto se attivo, altrimenti la pagina carrello.
   actions.openCart?.configure?.({
     handler() {
       const drawer = document.querySelector('cart-drawer');
@@ -231,15 +193,14 @@ export function configureStorefrontActions() {
   });
 }
 
-/** Avvio: chiamato da theme.js su ogni pagina. */
+/** Chiamata da theme.js su ogni pagina. */
 export function initStandardEvents() {
   window.bolterTheme = { ...window.bolterTheme, configureStorefrontActions };
   loadStandardEvents();
   defineViewEventElement();
   dispatchPageView();
 
-  // Pagina ripristinata dalla back/forward cache (pulsante "indietro"): il carrello può essere cambiato
-  // nel frattempo (es. articoli rimossi nella pagina carrello) → riallinea header e carrelli.
+  // Dal bfcache il carrello può essere cambiato nel frattempo
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) refreshCartSections().catch(() => {});
   });

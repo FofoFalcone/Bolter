@@ -2,15 +2,11 @@
  * Impostazioni tema → Stile → Disposizione dell'header → "Logo al centro, menu sotto" (sections/header.liquid).
  *
  * Leve di stile (style-<leva>-<variante>.css): un file per variante, inlinato da snippets/head-styles.liquid solo se
- * quella variante è scelta. Né in theme.css (oltre la soglia del CSS globale) né un file per leva con tutte le
- * varianti (ogni pagina avrebbe ricevuto anche le regole che non usa: ~5,8 KB contro ~2,4 per Editorial). Nel layer
- * utilities, con selettori più specifici delle utility del markup che sostituiscono: nel layer components
- * perderebbero sempre. Ordine dei layer ripetuto: se questo CSS arrivasse prima di theme.css, `utilities` sarebbe
- * dichiarato per primo e diventerebbe il layer più debole.
+ * scelta, così nessuna pagina riceve le regole delle varianti che non usa. Layer utilities con selettori più specifici
+ * delle utility che sostituiscono (in components perderebbero). Ordine dei layer ripetuto: se questo CSS arrivasse
+ * prima di theme.css, `utilities` diventerebbe il layer più debole.
  *
- * Da 990px logo al centro e azioni a destra nella prima riga, menu centrato nella seconda, separato da un filetto
- * come la testata di una rivista. Sotto i 990px resta la disposizione di base (il menu è nel cassetto).
- * Altezza predefinita (--header-height, prima della misura di header.js): 5rem + 3rem del menu + 2 filetti.
+ * Da 990px: logo al centro e azioni a destra, menu nella seconda riga. --header-height = 5rem + 3rem + 2 filetti.
  */
 @layer theme, base, components, utilities;
 

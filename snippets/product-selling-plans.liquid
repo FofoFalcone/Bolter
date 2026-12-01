@@ -1,15 +1,7 @@
 {%- comment -%}
-  Opzioni di acquisto (abbonamenti, preordini, prova prima di comprare): radio dentro il form prodotto con
-  name="selling_plan" (valore vuoto = acquisto singolo), quindi funziona anche senza JS. Si mostrano solo i piani
-  disponibili per la variante corrente. Con JS (frontend/scripts/product-page.js) la scelta aggiorna il prezzo con la
-  Section Rendering API (parametro selling_plan) e resta nell'URL.
-
-  Se tutta la variante richiede un piano non c'è l'acquisto singolo e il primo piano è già scelto.
-
-  Parametri:
-  - product: prodotto (obbligatorio)
-  - variant: variante corrente (obbligatorio)
-  - section_id: id della section (obbligatorio)
+  Opzioni di acquisto (abbonamenti, preordini): radio name="selling_plan" nel form, funziona senza JS (vuoto =
+  acquisto singolo, assente se la variante richiede un piano).
+  Parametri: product, variant, section_id.
 
   Uso: {% render 'product-selling-plans', product: product, variant: variant, section_id: section_id %}
 {%- endcomment -%}

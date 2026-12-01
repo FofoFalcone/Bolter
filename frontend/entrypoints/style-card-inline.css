@@ -1,9 +1,8 @@
 /*
  * Impostazioni tema → Stile → Testi delle card prodotto → "Titolo e prezzo affiancati" (snippets/product-card.liquid).
- * Leve di stile: vedi frontend/entrypoints/style-header-centered.css (un file per variante, layer utilities).
+ * Leve di stile: vedi style-header-centered.css.
  *
- * Titolo a sinistra e prezzo a destra (moda, riviste). Nelle card strette (< 16rem, la stessa soglia @3xs del
- * markup, misurata su <product-card>) tornano in colonna: affiancati, il titolo resterebbe di poche lettere.
+ * Sotto 16rem (soglia @3xs del markup, su <product-card>) tornano in colonna: il titolo resterebbe di poche lettere.
  */
 @layer theme, base, components, utilities;
 

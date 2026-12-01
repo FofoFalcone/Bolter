@@ -1,7 +1,4 @@
-/**
- * Galleria animata, disposizione "Sfera": elementi distribuiti uniformemente su una sfera ruotabile in due direzioni.
- * Importata da frontend/entrypoints/gallery.js; base comune in frontend/scripts/gallery-arrangements.js.
- */
+/** Disposizione "Sfera" di gallery.js: elementi uniformi su una sfera ruotabile in due direzioni. */
 
 import { DEG, HORIZONTAL_KEYS, PROJECTION, TAU, autoOr, clamp } from '@/scripts/gallery-arrangements.js';
 
@@ -69,7 +66,7 @@ const sphere = {
   focusOf: frontmost,
   nearestElement: (index) => index,
 
-  /** Rotazione che porta l'elemento `index` davanti, scegliendo il giro più vicino allo stato attuale. */
+  /** Sceglie il giro più vicino allo stato attuale. */
   stateFor(index, state, ctx) {
     const p = ctx.layout.points[index];
     let u = Math.atan2(-p.x, p.z);

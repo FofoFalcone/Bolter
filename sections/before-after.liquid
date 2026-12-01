@@ -1,14 +1,8 @@
 {%- comment -%}
-  Prima/dopo: due immagini sovrapposte con un divisore. A sinistra "prima", a destra "dopo".
-
-  - Controllo: <input type="range"> visivamente nascosto (tastiera, lettori di schermo); il focus si vede sulla maniglia.
-  - Puntatore (frontend/entrypoints/before-after.js, <before-after>): un clic o un tocco sposta il divisore in quel
-    punto (WCAG 2.5.7, niente trascinamento obbligatorio), trascinando lo segue. touch-action: pan-y → sopra
-    l'immagine la pagina scorre ancora in verticale.
-  - Posizione in --position sul riquadro: "prima" ritagliata con clip-path (aggiornato a ogni movimento, mai nei
-    keyframe), divisore spostato con left. Con clic e tastiera il cambio è animato (data-easing), trascinando no.
-  - Senza JS: immagine ferma alla posizione iniziale, il cursore non si mostra.
-  - Le due immagini dovrebbero avere le stesse proporzioni: il riquadro usa quelle di "prima".
+  Prima/dopo. Il controllo è un <input type="range"> nascosto; un clic o tocco sposta il divisore (WCAG 2.5.7:
+  niente trascinamento obbligatorio). touch-action: pan-y, così la pagina scorre ancora in verticale.
+  clip-path aggiornato a ogni movimento, mai nei keyframe. Il riquadro usa le proporzioni di "prima".
+  JS: frontend/entrypoints/before-after.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -118,7 +112,7 @@
         class="pointer-events-none absolute inset-y-0 left-(--position) w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.15)] group-data-easing/ba:transition-[left] group-data-easing/ba:duration-200 group-data-easing/ba:ease-theme motion-reduce:transition-none!"
         aria-hidden="true"
       >
-        <span class="absolute top-1/2 left-1/2 hidden size-11 -translate-1/2 place-items-center rounded-full bg-white text-black shadow-400 outline-offset-2 transition-transform duration-150 ease-theme group-active/ba:scale-95 group-has-[input:focus-visible]/ba:outline-2 group-has-[input:focus-visible]/ba:outline-white group-has-[input:focus-visible]/ba:ring-4 group-has-[input:focus-visible]/ba:ring-black js:grid motion-reduce:transition-none">
+        <span class="absolute top-1/2 left-1/2 hidden size-11 -translate-1/2 place-items-center rounded-round bg-white text-black shadow-400 outline-offset-2 transition-transform duration-150 ease-theme group-active/ba:scale-95 group-has-[input:focus-visible]/ba:outline-2 group-has-[input:focus-visible]/ba:outline-white group-has-[input:focus-visible]/ba:ring-4 group-has-[input:focus-visible]/ba:ring-black js:grid motion-reduce:transition-none">
           {% render 'icon', name: 'arrows-right-left', size: 20 %}
         </span>
       </div>

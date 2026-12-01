@@ -1,9 +1,6 @@
 {%- comment -%}
-  Immagine con testo in parallax.
-  Basata sull'esempio Motion "Parallax" (https://motion.dev/examples/js-parallax):
-  l'immagine scorre dentro la cornice e il testo si muove in direzione opposta durante lo scroll.
-  Senza JS o con prefers-reduced-motion la section è statica.
-  Stile: utility Tailwind (nessun CSS dedicato). JS: frontend/entrypoints/image-with-text-parallax.js
+  Immagine con testo in parallax (esempio Motion "Parallax"); statica senza JS o con movimento ridotto.
+  JS: frontend/entrypoints/image-with-text-parallax.js
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -18,7 +15,6 @@
       assign offset = 80
   endcase
 
-  # A tutta larghezza, sotto i 990px (colonna unica) l'immagine arriva ai bordi dello schermo
   assign media_class = 'rounded-lg'
   assign image_max = 1600
   assign image_widths = '600, 800, 1000, 1200, 1600'
@@ -28,7 +24,7 @@
     assign image_widths = image_widths | append: ', 2000, 2600'
   endif
 
-  # Senza immagine il segnaposto SVG (~80 KB di HTML) si vede solo nel theme editor: nel negozio resta il solo testo
+  # Segnaposto SVG (molto pesante) solo nel theme editor
   assign show_media = false
   if section.settings.image != blank or request.design_mode
     assign show_media = true
@@ -36,8 +32,7 @@
 -%}
 
 {%- comment -%}
-  js-motion: con il movimento attivo l'immagine è più alta della cornice di 2 * offset
-  (top: -offset), così la traslazione -offset → +offset del JS non scopre mai i bordi.
+  Immagine più alta della cornice di 2 * offset: la traslazione del JS non scopre mai i bordi.
 {%- endcomment -%}
 {%- capture image_class -%}
   parallax__image block size-full object-cover js-motion:absolute js-motion:inset-x-0 js-motion:-top-(--parallax-offset) js-motion:h-[calc(100%+var(--parallax-offset)*2)] js-motion:will-change-[translate]
@@ -52,7 +47,6 @@
   <div class="relative aspect-4/5 overflow-hidden {{ media_class }} bg-surface{% if section.settings.image_position == 'right' %} lg:order-2{% endif %}">
     {%- if section.settings.image != blank -%}
       {%- liquid
-        # Prima section della pagina: probabile immagine LCP
         assign loading = 'lazy'
         assign fetchpriority = 'auto'
         if section.index == 1

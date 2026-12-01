@@ -1,13 +1,7 @@
 {%- comment -%}
-  Contenitore della disponibilità per il ritiro in negozio: <pickup-availability> (frontend/scripts/pickup-availability.js)
-  lo riempie con sections/pickup-availability.liquid, richiesta all'URL della variante come da documentazione Shopify.
-  Vuoto se la variante non è disponibile o se nessuna sede ha il ritiro attivo. Fa parte di quanto si aggiorna al
-  cambio variante (data-product-part): reinserito, il componente richiede i dati della nuova variante.
-
-  Parametri:
-  - product: prodotto (obbligatorio)
-  - variant: variante corrente (obbligatorio)
-  - attributes: attributi extra sul contenitore (es. block.shopify_attributes)
+  Ritiro in negozio: <pickup-availability> si riempie con sections/pickup-availability.liquid, richiesta all'URL
+  della variante; reinserito al cambio variante, richiede i dati della nuova.
+  Parametri: product, variant, attributes.
 
   Uso: {% render 'product-pickup', product: product, variant: current_variant %}
 {%- endcomment -%}

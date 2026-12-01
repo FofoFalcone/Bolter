@@ -1,8 +1,5 @@
 {%- comment -%}
-  Pagina generica (templates/page.json e template alternativi come page.contact.json): titolo e contenuto scritto
-  dal merchant in Negozio online → Pagine. Il titolo è l'h1 della pagina (resta per lettori di schermo e motori di
-  ricerca anche se nascosto); il contenuto richtext va in `prose prose-theme`.
-  Above the fold: niente data-animate. Le immagini inserite nel contenuto arrivano già dall'editor di Shopify.
+  Pagina generica (anche page.contact.json). L'h1 resta per lettori di schermo e motori di ricerca anche se nascosto.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -27,8 +24,7 @@
 <div class="page-width {% if s.show_breadcrumbs %}pt-6 pb-8 md:pt-8 md:pb-16{% else %}py-8 md:py-16{% endif %}">
   <div class="mx-auto flex {{ width_class }} flex-col gap-8 md:gap-12">
     {%- comment -%}
-      Percorso e titolo insieme (spazio più stretto di quello verso il contenuto); con il titolo nascosto (sr-only, fuori
-      dal flusso) resta solo il percorso; senza nessuno dei due `contents`, o il riquadro vuoto aggiungerebbe un gap
+      Senza percorso né titolo `contents`, o il riquadro vuoto aggiungerebbe un gap
     {%- endcomment -%}
     <div class="{% if s.show_breadcrumbs or s.show_title %}flex flex-col gap-6 md:gap-8{% else %}contents{% endif %}">
       {%- if s.show_breadcrumbs -%}
@@ -47,8 +43,7 @@
 
     {%- if page.content != blank -%}
       {%- comment -%}
-        Paragrafi, elenchi e titoli entro max-w-2xl anche con la colonna larga (righe leggibili); immagini, tabelle e
-        video del contenuto usano tutta la larghezza scelta
+        Testo entro max-w-2xl per la leggibilità; immagini, tabelle e video usano tutta la colonna
       {%- endcomment -%}
       <div class="prose prose-theme max-w-none text-pretty prose-p:max-w-2xl prose-ul:max-w-2xl prose-ol:max-w-2xl prose-headings:max-w-2xl {{ measure_class }}">
         {{ page.content }}

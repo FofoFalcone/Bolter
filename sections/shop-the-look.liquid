@@ -1,14 +1,7 @@
 {%- comment -%}
-  Punti sull'immagine ("shop the look"): prodotti segnati su una foto, con un elenco accanto.
-  - Ogni punto e ogni riga sono link alla pagina prodotto: senza JS funzionano così; con JS aprono l'anteprima rapida
-    (snippets/quick-view.liquid), con il volo dalla miniatura ([data-hotspot-media]).
-  - L'immagine non viene mai ritagliata (altezza dalle sue proporzioni): i punti restano sullo stesso dettaglio a ogni
-    larghezza. left/top fisici: una foto non si specchia con le lingue da destra a sinistra.
-  - I numeri collegano punti e righe anche al tocco, dove non c'è il passaggio del mouse. La scheda sul punto compare
-    da 750px, perché sugli schermi stretti uscirebbe dall'immagine.
-  - Sopra la foto i colori sono fissi (bianco e nero), con doppio contorno per il focus: si legge su qualsiasi immagine.
-  - Blocchi senza prodotto: nel negozio spariscono; nell'editor il punto resta visibile per poterlo posizionare.
-  JS: frontend/entrypoints/shop-the-look.js (elenco e punti collegati, anteprima rapida, impulso all'ingresso).
+  Shop the look: punti su una foto + elenco. Punti e righe sono link; con JS aprono l'anteprima rapida.
+  Immagine mai ritagliata, così i punti restano sul dettaglio; left/top fisici: una foto non si specchia in RTL.
+  JS: frontend/entrypoints/shop-the-look.js.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -40,8 +33,7 @@
     assign fetchpriority = 'high'
   endif
 
-  # Base dei sizes: non accetta var() (snippets/section-width.liquid). A tutta larghezza, sotto i 990px l'immagine
-  # arriva ai bordi dello schermo: il riquadro della foto si estende oltre il margine e perde gli angoli arrotondati.
+  # Base dei sizes: non accetta var() (snippets/section-width.liquid)
   assign page_max = settings.layout_page_width | append: 'px'
   assign stacked_size = 'calc(100vw - 3rem)'
   assign media_bleed_class = ''
@@ -63,7 +55,7 @@
     assign sizes = '(min-width: 990px) calc(min(100vw, ' | append: page_max | append: ') - 3rem), ' | append: stacked_size
   endif
 
-  # default: '' finale: con un valore nil image_tag non scrive l'attributo alt (immagine segnalata da axe/Lighthouse)
+  # default: '' finale: con nil image_tag non scrive l'attributo alt
   assign image_alt = s.image.alt | default: s.heading | default: ''
 -%}
 

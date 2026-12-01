@@ -1,15 +1,11 @@
 /**
- * Stati di caricamento globali (CSS in frontend/styles/loading.css).
- *
- * - Immagini: data-loaded su ogni <img> arrivata (anche con errore), per fermare il riflesso di `media-loading`.
- *   `load` ed `error` non risalgono il DOM ma si catturano: vale anche per le immagini inserite in seguito
- *   (Section Rendering, cambio variante, theme editor) senza osservare nulla.
- * - Navigazione: barra in alto se la pagina nuova tarda più di NAVIGATION_DELAY. Navigation API: dove manca (o se il
- *   merchant la spegne, Impostazioni tema → Transizioni tra pagine) non si mostra nulla e la navigazione è quella normale.
+ * Stati di caricamento globali (loading.css): data-loaded sulle <img> arrivate (ferma il riflesso di `media-loading`)
+ * e barra di navigazione con la Navigation API (dove manca, nulla). `load`/`error` non risalgono il DOM: catturati,
+ * valgono anche per le immagini inserite dopo, senza osservare nulla.
  */
 
-const NAVIGATION_DELAY = 200; // ms: sotto questa soglia una barra sarebbe solo uno sfarfallio
-const NAVIGATION_LIMIT = 15000; // ms: risposta senza cambio pagina (es. 204) o navigazione annullata con Esc
+const NAVIGATION_DELAY = 200; // ms: sotto sarebbe solo uno sfarfallio
+const NAVIGATION_LIMIT = 15000; // ms: risposta senza cambio pagina (es. 204) o navigazione annullata
 
 function markImage(event) {
   if (event.target instanceof HTMLImageElement) event.target.setAttribute('data-loaded', '');
@@ -18,7 +14,7 @@ function markImage(event) {
 function initImages() {
   document.addEventListener('load', markImage, true);
   document.addEventListener('error', markImage, true);
-  // Già arrivate prima di questo script (è un modulo: parte dopo il parsing)
+  // Già arrivate prima del modulo
   for (const image of document.images) {
     if (image.complete) image.setAttribute('data-loaded', '');
   }
@@ -49,13 +45,13 @@ function initNavigationProgress() {
   };
 
   window.navigation.addEventListener('navigate', ({ destination, downloadRequest }) => {
-    // Stessa pagina (ancore, replaceState di filtri e varianti), download, mailto: e tel: non caricano una pagina
+    // Stesso documento, download, mailto: e tel: non caricano una pagina
     if (destination.sameDocument || downloadRequest !== null || !destination.url.startsWith('http')) return;
     hide();
     showTimer = setTimeout(show, NAVIGATION_DELAY);
   });
 
-  // pageswap: prima dell'ultimo fotogramma della pagina, così la barra non finisce nella "foto" della transizione
+  // pageswap: la barra non deve finire nella "foto" della transizione
   window.addEventListener('pageswap', hide);
   window.addEventListener('pagehide', hide);
   window.navigation.addEventListener('navigateerror', hide);

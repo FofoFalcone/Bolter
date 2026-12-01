@@ -1,9 +1,6 @@
 /**
- * Pulsante di condivisione — custom element <share-button> (sections/main-article.liquid; riusabile).
- *
- * Con la Web Share API (mobile e alcuni desktop) apre il pannello di condivisione del dispositivo; altrimenti copia
- * il link negli appunti e lo conferma nella regione [data-share-status] (role="status"), che si svuota dopo 3 s.
- * Annullare la condivisione nativa non è un errore. Attributi: data-url, data-title, data-copied (testo di conferma).
+ * Pulsante di condivisione: custom element <share-button> (sections/main-article.liquid). Web Share API se c'è,
+ * altrimenti copia il link e lo conferma nella regione role="status".
  */
 
 const MESSAGE_MS = 3000;
@@ -28,14 +25,14 @@ class ShareButton extends HTMLElement {
         await navigator.share(data);
         return;
       } catch (error) {
-        if (error.name === 'AbortError') return; // condivisione annullata dall'utente
+        if (error.name === 'AbortError') return; // annullata dall'utente: non è un errore
       }
     }
     try {
       await navigator.clipboard.writeText(data.url);
       this.showStatus(this.dataset.copied);
     } catch {
-      // Appunti non disponibili (contesto non sicuro): si mostra il link, selezionabile a mano
+      // Appunti non disponibili (contesto non sicuro): si mostra il link da copiare a mano
       this.showStatus(data.url);
     }
   }

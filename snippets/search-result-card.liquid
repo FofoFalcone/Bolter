@@ -1,15 +1,7 @@
 {%- comment -%}
-  Risultato di ricerca che non è un prodotto: articolo del blog o pagina (sections/main-search.liquid). Stesso
-  aspetto di product-card (stile e proporzioni da Impostazioni tema → Card prodotto), così la griglia mista resta
-  allineata. Tutta la card è cliccabile (link del titolo esteso con ::after); i termini cercati nell'estratto sono
-  evidenziati con il filtro `highlight` (<strong class="highlight">).
-
-  Parametri:
-  - item: articolo o pagina (item.object_type 'article' | 'page')
-  - terms: termini di ricerca (search.terms)
-  - full_width: true se la card sta in una section a tutta larghezza: aggiunge formati più grandi all'immagine
-  - sizes: attributo sizes dell'immagine
-  - loading: 'lazy' (default) o 'eager'
+  Risultato di ricerca non prodotto (articolo o pagina), con l'aspetto di product-card: la griglia mista resta
+  allineata.
+  Parametri: item, terms, full_width, sizes, loading.
 
   Uso: {% render 'search-result-card', item: item, terms: search.terms, sizes: sizes %}
 {%- endcomment -%}
@@ -49,7 +41,6 @@
       assign info_class = 'p-4'
   endcase
 
-  # Ombra come le card prodotto (Impostazioni tema → Card prodotto)
   case settings.product_card_shadow
     when 'small'
       assign shadow_class = 'shadow-200'

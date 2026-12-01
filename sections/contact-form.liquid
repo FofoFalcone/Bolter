@@ -1,15 +1,8 @@
 {%- comment -%}
-  Modulo di contatto: {% form 'contact' %} di Shopify (invio a /contact, email al negozio, hCaptcha automatico da
-  content_for_header) con recapiti a lato. Funziona senza JS: validazione nativa, esito dopo il ricaricamento
-  (form.posted_successfully? / form.errors) con il messaggio che prende il focus (autofocus) e viene letto.
-  Con JS (frontend/entrypoints/contact-form.js) il pulsante mostra l'invio in corso ed evita i doppi invii.
-
-  - Campi inviati: contact[email] e contact[body] richiesti da Shopify; gli altri con il nome tradotto come chiave
-    (è il titolo che il merchant legge nell'email di notifica).
-  - Recapiti (blocchi): email, telefono e indirizzo presi dalle impostazioni del negozio (mai dati di esempio:
-    se il dato manca il blocco non si vede), più blocchi di testo liberi.
-  - Dopo `main-page` (template page.contact) il margine superiore si azzera: è la continuazione della pagina
-    (con !important: deve vincere anche su md:py-16, che Tailwind emette dopo la variante in-*).
+  Modulo di contatto nativo, funziona senza JS (esito dopo il ricaricamento, messaggio con autofocus).
+  JS frontend/entrypoints/contact-form.js: solo stato di invio. Campi extra con il nome tradotto come chiave:
+  è il titolo che il merchant legge nell'email. Dopo main-page il padding superiore si azzera con !important:
+  deve vincere su md:py-16, che Tailwind emette dopo la variante in-*.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {%- liquid
@@ -62,9 +55,7 @@
     assign two_columns = true
   endif
 
-  # Testi di privacy e termini: personalizzati dal merchant o predefiniti con il link alla policy di Shopify
-  # (Impostazioni → Policy). Senza policy il testo resta, senza link, e l'editor mostra un avviso.
-  # Link in una nuova scheda: nella stessa il cliente perderebbe quanto ha già scritto nel modulo.
+  # Policy in una nuova scheda: nella stessa il cliente perderebbe quanto ha già scritto
   assign new_window = 'accessibility.new_window' | t
   if shop.privacy_policy != blank
     capture privacy_link
@@ -110,10 +101,6 @@
 {%- capture optional_mark -%}
   <span class="font-normal text-foreground/80">({{ 'sections.contact_form.optional' | t }})</span>
 {%- endcapture -%}
-{%- comment -%}
-  Campi SDS "Input": bordo border-strong (contrasto 3:1), stato non valido solo dopo l'interazione (user-invalid) o
-  dopo un errore del server (aria-invalid), focus con contorno primary.
-{%- endcomment -%}
 {%- capture field_class -%}
   block w-full min-h-11 rounded-md border border-input-border bg-input px-4 py-2.5 text-body text-input-foreground transition-colors duration-150 placeholder:text-input-foreground/65 hover:border-input-foreground focus-visible:border-input-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary user-invalid:border-danger aria-invalid:border-danger motion-reduce:transition-none
 {%- endcapture -%}
@@ -296,8 +283,7 @@
           </div>
 
           {%- comment -%}
-            Consensi: caselle obbligatorie e separate (privacy e termini non vanno uniti in un'unica spunta, GDPR
-            art. 7.2). Il valore inviato finisce nell'email di notifica come traccia del consenso.
+            Privacy e termini in due caselle separate (GDPR art. 7.2); il valore resta nell'email come traccia del consenso.
           {%- endcomment -%}
           {%- if s.consent == 'checkbox' or s.require_terms -%}
             <div class="flex flex-col gap-3">
@@ -397,7 +383,7 @@
                 </span>
               {%- endif -%}
               <div class="flex min-w-0 flex-col gap-1 pt-0.5">
-                {%- comment -%} <dt> sempre presente (struttura della lista): senza titolo resta per i lettori di schermo {%- endcomment -%}
+                {%- comment -%} <dt> sempre presente: la lista lo richiede {%- endcomment -%}
                 {%- if block.settings.heading != blank -%}
                   <dt class="text-body font-semibold text-foreground">{{ block.settings.heading | escape }}</dt>
                 {%- else -%}

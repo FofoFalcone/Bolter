@@ -1,12 +1,8 @@
 /**
- * Conto alla rovescia — custom element <countdown-timer> (sections/countdown.liquid).
- *
- * - data-end: istante di fine in ISO 8601 con l'offset del negozio. Le cifre si aggiornano una volta al secondo,
- *   allineate al cambio di secondo, e solo quelle cambiate (aria-hidden: i lettori di schermo leggono la frase fissa).
- * - Pausa (WCAG 2.2.2): ferma l'aggiornamento finché il cliente non lo riprende; data-paused sceglie l'icona.
- * - Scheda nascosta: niente aggiornamenti, al ritorno si ricalcola da Date.now().
- * - Scadenza (anche su una pagina servita dalla cache): data-expired="hide" nasconde la section, "message" mostra
- *   il messaggio al posto di testi, cifre e pulsante. Nel theme editor la section resta, per poterla modificare.
+ * Conto alla rovescia: custom element <countdown-timer> (sections/countdown.liquid). Cifre aria-hidden: i lettori
+ * di schermo leggono la frase fissa. Pausa per WCAG 2.2.2.
+ * La scadenza si gestisce anche qui, non solo nel Liquid: la pagina può arrivare dalla cache. Nel theme editor la
+ * section resta, per poterla modificare.
  */
 
 const UNITS = [
@@ -49,7 +45,7 @@ class CountdownTimer extends HTMLElement {
   schedule() {
     clearTimeout(this.timer);
     if (this.paused || document.hidden) return;
-    // Al prossimo cambio di secondo, così le cifre non restano indietro
+    // Allineato al cambio di secondo, così le cifre non restano indietro
     this.timer = setTimeout(() => this.tick(), 1000 - (Date.now() % 1000) + 20);
   }
 

@@ -1,23 +1,9 @@
-/*
- * Componenti base del tema dal Simple Design System (Figma), come utility Tailwind (@utility):
- * si usano nel Liquid come le altre classi e supportano le varianti (hover:, md:, …).
- *
- *   <a class="button button-primary">…</a>
- *   <a class="button button-primary button-lg">…</a>                 azione principale (hero, carrello, checkout)
- *   <a class="button button-neutral button-sm">…</a>
- *   <button class="button button-subtle button-sm button-icon">…</button>   solo icona (quadrato o cerchio)
- *   <a class="button button-inverse focus-visible:outline-white">…</a>      sopra immagini scure
- */
+/* Componenti base del Simple Design System come @utility (supportano le varianti: hover:, md:, …) */
 
 /*
- * Button. Rispetto al SDS (padding 12 uniforme, radius 8, peso regolare): proporzioni orizzontali,
- * altezza minima di 44px (area di tocco), testo semibold, forma scelta dal merchant
- * (Impostazioni tema → Pulsanti → --radius-button), profondità leggera sul primario.
- *
- * Architettura: `button` legge tutto da variabili --button-*; taglie e varianti impostano solo variabili.
- * Regola: due utility combinabili non devono mai impostare la stessa variabile (Tailwind ordina le
- * @utility a modo suo, non in base all'ordine delle classi). Le utility Tailwind sul markup
- * (w-full, shadow-*, rounded-*) sovrascrivono sempre le proprietà.
+ * `button` legge tutto da variabili --button-*; taglie e varianti impostano solo variabili.
+ * Due utility combinabili non devono mai impostare la stessa variabile: Tailwind ordina le @utility a modo suo,
+ * non in base all'ordine delle classi.
  */
 @utility button {
   display: inline-flex;
@@ -25,10 +11,8 @@
   justify-content: center;
   gap: calc(var(--spacing) * 2);
   min-height: var(--button-size, calc(var(--spacing) * 11));
-  /* L'altezza la dà min-height (contenuto centrato): il padding verticale è solo un margine di sicurezza */
   padding-block: var(--spacing);
-  /* --button-text: 0 in button-icon. Variabile separata da --button-px (impostata dalle taglie), così
-     button-sm + button-icon non dipende dall'ordine in cui Tailwind emette le due utility. */
+  /* --button-text separata da --button-px: button-sm + button-icon non dipende dall'ordine delle utility */
   padding-inline: calc(var(--button-px, calc(var(--spacing) * 5)) * var(--button-text, 1));
   font-size: var(--button-font-size, var(--text-body));
   font-weight: 600;
@@ -38,7 +22,6 @@
   white-space: nowrap;
   color: var(--button-fg, inherit);
   background-color: var(--button-bg, transparent);
-  /* Spessore da Impostazioni tema → Stile → Spessore dei bordi (snippets/head-styles.liquid) */
   border: var(--style-border-width, 1px) solid var(--button-border, transparent);
   border-radius: var(--radius-button);
   box-shadow: var(--button-shadow, none);
@@ -50,7 +33,7 @@
     box-shadow var(--transition-base),
     scale 150ms var(--ease-theme);
 
-  /* Solo con un puntatore che supporta l'hover: sul touch lo stato non resta "appiccicato" */
+  /* Sul touch l'hover resterebbe "appiccicato" */
   @media (hover: hover) {
     &:hover {
       background-color: var(--button-bg-hover, var(--button-bg, transparent));
@@ -58,31 +41,25 @@
     }
   }
 
-  /* Riscontro tattile alla pressione */
   @media (prefers-reduced-motion: no-preference) {
     &:active {
       scale: 0.97;
     }
   }
 
-  /* Le icone Heroicons non hanno dimensioni intrinseche: senza questo il flex le comprimerebbe */
+  /* Senza dimensioni intrinseche il flex comprimerebbe le icone */
   & svg {
     flex-shrink: 0;
   }
 
-  /*
-   * In attesa (aggiungi al carrello, invio, codice sconto): tre puntini al posto dell'etichetta, che resta per i
-   * lettori di schermo e tiene la larghezza del pulsante. Ritmo dell'esempio Motion "Pulse dots" (1,2s, sfasamento
-   * 0,2s, scala 1 → 1,5): qui con background-size su un solo pseudo-elemento, così nessun markup in ogni pulsante.
-   */
+  /* Etichetta trasparente, non rimossa: resta per i lettori di schermo e tiene la larghezza del pulsante */
   &[aria-busy='true'] {
     position: relative;
     cursor: progress;
     color: transparent;
 
     &::after {
-      /* Bordo sfumato di 1px: un gradiente non viene smussato come una forma, e con un passaggio più stretto di un
-         pixel il pallino da 6px esce a scalini sugli schermi a densità 1 (peggio mentre la misura cambia) */
+      /* Sfumatura di 1px: un gradiente non viene smussato, a densità 1 il pallino uscirebbe a scalini */
       --button-dot: radial-gradient(
         circle closest-side,
         var(--button-fg, currentColor) calc(100% - 1px),
@@ -117,7 +94,7 @@
   }
 }
 
-/* Taglie: Small 36px (header, controlli), Large 52px (azione principale della pagina) */
+/* Small 36px, Large 52px */
 @utility button-sm {
   --button-size: calc(var(--spacing) * 9);
   --button-px: calc(var(--spacing) * 3.5);
@@ -129,14 +106,13 @@
   --button-px: calc(var(--spacing) * 7);
 }
 
-/* Solo icona: quadrato della taglia corrente (cerchio con la forma "pillola"). Testo per i lettori di schermo in sr-only o aria-label. */
+/* Nome accessibile con sr-only o aria-label */
 @utility button-icon {
   --button-text: 0;
   width: var(--button-size, calc(var(--spacing) * 11));
   flex-shrink: 0;
 }
 
-/* Variant=Primary: pieno, con riflesso interno e ombra minima */
 @utility button-primary {
   --button-fg: var(--color-primary-foreground);
   --button-bg: var(--color-primary);
@@ -146,11 +122,7 @@
   --button-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--color-white) 14%, transparent), var(--shadow-100);
 }
 
-/*
- * Variant=Neutral (secondario): contorno sottile su fondo pagina, si riempie all'hover. Colori "Pulsante secondario"
- * dello schema (vuoti = sfondo, testo e bordo della section); l'hover ripete i rapporti SDS (surface 4.5%,
- * neutral-subtle ≈ bordo all'80% + testo al 20%).
- */
+/* Secondario: l'hover ripete i rapporti SDS (surface 4.5%, neutral-subtle ≈ bordo 80% + testo 20%) */
 @utility button-neutral {
   --button-fg: var(--color-secondary-foreground);
   --button-bg: var(--color-secondary);
@@ -161,10 +133,8 @@
 }
 
 /*
- * Variant=Subtle: senza fondo né bordo (azioni secondarie, icone dell'header). Hover e disabilitato sono velature del
- * colore del testo, non --color-surface: surface è calcolato sullo sfondo della section, e dentro un campo, una card
- * o un pannello con un altro sfondo (es. il selettore quantità bianco in una section arancione) comparirebbe come
- * un disco del colore della section. Con lo stesso rapporto (4.5%) sullo sfondo della section il risultato è identico.
+ * Hover e disabilitato su currentColor, non --color-surface: surface è calcolato sullo sfondo della section e su un
+ * campo o una card con un altro sfondo comparirebbe come un disco di quel colore.
  */
 @utility button-subtle {
   --button-fg: var(--color-foreground);
@@ -174,11 +144,9 @@
 }
 
 /*
- * Varianti per pulsanti sopra immagini/video scuri (hero, banner): non sono nel SDS, che non prevede
- * sfondi fotografici. Da usare con focus-visible:outline-white, l'outline di base è scuro.
+ * Sopra foto e video (non nel SDS): colori fissi, non seguono lo schema. Sempre con focus-visible:outline-white,
+ * l'outline di base è scuro.
  */
-
-/* Primario invertito: bianco pieno, testo scuro. Colori fissi: sta su una foto, non deve seguire la palette */
 @utility button-inverse {
   --button-fg: var(--color-black);
   --button-bg: var(--color-white);
@@ -188,7 +156,6 @@
   --button-shadow: var(--shadow-200);
 }
 
-/* Secondario "vetro": trasparente con sfocatura dello sfondo, resta leggibile su qualsiasi immagine */
 @utility button-glass {
   --button-fg: var(--color-white);
   --button-bg: color-mix(in oklab, var(--color-white) 12%, transparent);
@@ -198,11 +165,7 @@
   backdrop-filter: blur(12px);
 }
 
-/*
- * Casella di spunta: stile nativo tolto, riscontro alla pressione. Sul contenitore (relative, size-5) va anche la
- * spunta, un'icona con check-tick che segue la casella: <input class="peer checkbox"> + icona `check`.
- * Stati legati al contesto (group-hover:, user-invalid:, disabled:) restano varianti nel markup.
- */
+/* <input class="peer checkbox"> + icona `check` con check-tick, in un contenitore relative size-5 */
 @utility checkbox {
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
@@ -237,7 +200,7 @@
   }
 }
 
-/* Spunta che si scopre da sinistra a destra. Il ritaglio resta anche con movimento ridotto: cambia solo senza transizione */
+/* Con movimento ridotto il ritaglio resta: cambia solo senza transizione */
 @utility check-tick {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 200ms var(--ease-theme);
@@ -252,11 +215,8 @@
 }
 
 /*
- * Tooltip solo CSS: <span class="tooltip" aria-hidden="true"> dentro un genitore `relative`, che ha già lo stesso testo
- * come nome accessibile. Compare con l'hover (solo con un puntatore che lo supporta) e col focus da tastiera. WCAG 1.4.13:
- * si può passare sopra al testo (::after copre lo spazio dal controllo) ed Esc lo nasconde (frontend/scripts/tooltips.js).
- * Non nei contenitori con overflow nascosto o scorrevoli: verrebbe tagliato (card prodotto: resta `title`).
- * --tooltip-x: spostamento orizzontale rispetto al centro del genitore.
+ * WCAG 1.4.13: ::after fa da ponte per passare sopra al testo, Esc lo nasconde (frontend/scripts/tooltips.js).
+ * Mai in contenitori che tagliano o scorrono.
  */
 @utility tooltip {
   position: absolute;
@@ -308,7 +268,7 @@
   }
 }
 
-/* Sotto il controllo, per ciò che sta in cima allo schermo (header, comandi del lightbox) */
+/* Per ciò che sta in cima allo schermo */
 @utility tooltip-below {
   --tooltip-top: calc(100% + var(--spacing) * 2);
   --tooltip-bottom: auto;
@@ -316,8 +276,7 @@
 }
 
 /*
- * Pulsanti di pagamento rapido (form | payment_button): sono in uno shadow DOM chiuso, si stilizzano solo
- * con le variabili ufficiali. Stessa forma e altezza di button-lg, scheletro di caricamento con i colori del tema.
+ * Pagamento rapido: shadow DOM chiuso, solo variabili ufficiali.
  * https://shopify.dev/docs/storefronts/themes/pricing-payments/accelerated-checkout
  */
 @layer components {
@@ -330,12 +289,9 @@
 }
 
 /*
- * "Compra ora" non brandizzato (quando non ci sono wallet: es. store di sviluppo, o wallet disattivati): a differenza
- * dei wallet è un <button> nel DOM della pagina, con il blu predefinito di Shopify (#1990c6) che ignora lo schema di
- * colori. Prende l'aspetto del pulsante secondario, sotto "Aggiungi al carrello" (primario). Fuori da ogni @layer:
- * gli stili che Shopify inserisce non sono in un layer e vincerebbero su qualsiasi regola in un layer. Il selettore
- * con `button` supera la specificità di quelli di Shopify (stesso approccio del tema Horizon). Proprietà scritte a
- * mano e non con @apply button…: @apply copierebbe tutto il pulsante (3 kB in più nel CSS globale).
+ * "Compra ora" non brandizzato (senza wallet): blu di Shopify che ignora lo schema → aspetto del secondario.
+ * Fuori da ogni @layer: gli stili di Shopify non sono in un layer e vincerebbero; `button` ne supera la specificità.
+ * Niente @apply button: copierebbe tutto il pulsante nel CSS globale.
  */
 button.shopify-payment-button__button--unbranded {
   min-height: calc(var(--spacing) * 13);
@@ -362,7 +318,7 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* Colori dei contenuti richtext del merchant per la utility `prose` (frontend/styles/prose.css) */
+/* Colori per `prose` (prose.css) */
 @utility prose-theme {
   --tw-prose-body: var(--color-foreground);
   --tw-prose-headings: var(--color-headings);

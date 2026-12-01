@@ -1,14 +1,6 @@
 {%- comment -%}
-  Intestazione standard delle section: titolo (SDS Heading → Title Page da md) e testo introduttivo (SDS Subheading).
-  Stile da Impostazioni tema → Stile → Titoli delle section (settings.style_section_heading): data-heading-style,
-  letto da frontend/entrypoints/style-heading-<stile>.css (inlinato da head-styles solo per lo stile scelto).
-  Gli stili "Editoriali numerati" e "Grandi con filetto" sono sempre allineati a sinistra.
-
-  Parametri:
-  - heading: testo del titolo (h2)
-  - intro: richtext introduttivo (opzionale)
-  - align: 'center' (default) o 'start'
-  - class: classi aggiuntive per il contenitore (es. margini)
+  Titolo (h2) e intro standard delle section; stile da data-heading-style (style-heading-<stile>.css).
+  Parametri: heading, intro, align ('center'|'start'), class.
 
   Uso: {% render 'section-header', heading: section.settings.heading, intro: section.settings.intro %}
 {%- endcomment -%}

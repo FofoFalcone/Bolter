@@ -1,13 +1,9 @@
 /**
- * Eseguito da "prelint" (npm run lint).
+ * Eseguito da "prelint" (npm run lint): controlli che Theme Check non fa.
  *
- * 1. Se snippets/vite-tag.liquid non esiste (es. clone appena fatto) esegue `npm run build`,
- *    così Theme Check trova lo snippet. Se esiste non tocca assets/: una build svuoterebbe la cartella
- *    e, con `shopify theme dev` attivo, cancellerebbe e ricaricherebbe gli asset sul tema remoto.
- * 2. Controlla che ogni file in frontend/entrypoints/ sia presente in vite-tag.liquid. Se ne manca uno,
- *    la section che lo richiama resta senza JS/CSS in silenzio (successo con cart.js: "Rimuovi" ricaricava
- *    la pagina). Causa tipica: watch avviato prima della creazione del file → riavviare il watch.
- * Poi altri controlli che Theme Check non fa (CSS inlinati, icone, visible_if, licenze): vedi i punti sotto.
+ * 1. Build solo se manca vite-tag.liquid: con theme dev attivo una build cancella e ricarica gli asset remoti.
+ * 2. Ogni entrypoint deve essere in vite-tag.liquid, altrimenti la section resta senza JS/CSS in silenzio
+ *    (watch avviato prima della creazione del file → riavviarlo).
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -28,10 +24,8 @@ const missing = readdirSync(join(root, 'frontend', 'entrypoints')).filter(
   (file) => !snippet.includes(`/frontend/entrypoints/${file}"`),
 );
 
-// 3. CSS inlinati con inline_asset_content (tutti gli entrypoint CSS tranne theme.css, vite.config.js):
-//    snippets/page-transitions.liquid e snippets/inline-css.liquid. Shopify li inlina solo sotto i 15 KB, e solo
-//    se il file senza hash esiste: un watch avviato prima di una modifica a vite.config.js produce ancora i nomi
-//    con hash e la section resta senza stili. Controllo sull'ultima build disponibile, con margine a 14 KB.
+// 3. CSS inlinati (inline_asset_content): servono il nome senza hash (un watch avviato prima di una modifica a
+//    vite.config.js produce ancora gli hash) e meno di 15 KB. Margine a 14 KB.
 const INLINE_LIMIT = 14 * 1024;
 const inlineCss = readdirSync(join(root, 'frontend', 'entrypoints')).filter(
   (file) => file.endsWith('.css') && file !== 'theme.css',
@@ -68,8 +62,7 @@ if (missing.length) {
   console.log('vite-tag.liquid: tutti gli entrypoint presenti.');
 }
 
-// 4. Icone (tools/build-icons.mjs): la misura va nel parametro size, che sceglie anche il disegno Heroicons nitido
-//    per quella misura. Una size-* di base nella classe ridimensiona il disegno da 20px e lo fa uscire sgranato.
+// 4. Icone: una size-* di base nella classe ridimensiona il disegno da 20px e lo sgrana (va nel parametro size).
 const iconIssues = [];
 for (const dir of ['sections', 'snippets', 'blocks', 'layout', 'templates']) {
   if (!existsSync(join(root, dir))) continue;
@@ -91,10 +84,8 @@ if (iconIssues.length) {
   );
 }
 
-// 5. Condizioni visible_if degli schemi: Shopify rifiuta il file oltre i 250 caratteri (graffe comprese) e senza
-//    parentesi. Limite non documentato né segnalato da Theme Check (risposta dello staff Shopify sul forum per
-//    sviluppatori, community.shopify.dev/t/37395): theme dev non carica la section e l'editor mostra la versione
-//    precedente (successo il 2026-11-11 con gallery.liquid).
+// 5. visible_if: Shopify rifiuta il file oltre i 250 caratteri (graffe comprese) o con parentesi, senza errori di
+//    Theme Check (limite non documentato, community.shopify.dev/t/37395).
 const VISIBLE_IF_LIMIT = 250;
 const visibleIfIssues = [];
 for (const dir of ['sections', 'blocks', 'config']) {
@@ -118,6 +109,51 @@ if (visibleIfIssues.length) {
   );
 }
 
-// 6. Licenze (tools/build-license.mjs): snippets/license.liquid porta LICENSE e THIRD_PARTY_NOTICES.md nel tema
-//    caricato su Shopify. Avvisa se uno dei due è cambiato senza rigenerare lo snippet.
+// 6. Licenze: snippets/license.liquid non rigenerato dopo una modifica a LICENSE o THIRD_PARTY_NOTICES.md.
 spawnSync(process.execPath, ['tools/build-license.mjs', '--check'], { cwd: root, stdio: 'inherit' });
+
+// 7. Commenti (CLAUDE.md → Commenti nel codice): date nei commenti (la cronaca va nel commit o in docs/) e commenti
+//    che arriverebbero al browser (<!-- --> e // o /* */ in <script>/<style> inline dei Liquid).
+const COMMENT = /\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|^[ \t]*#[^\n]*$|\/\*[\s\S]*?\*\/|(?<![:'"\w\\])\/\/[^\n]*/gm;
+const DATE = /\b20\d\d-\d\d-\d\d\b/;
+const GENERATED_SNIPPETS = /^(vite-tag|icon(-\d+)?|license)\.liquid$/;
+const datedComments = [];
+const servedComments = [];
+const sourceFiles = [
+  ...['layout', 'sections', 'snippets', 'blocks', 'templates'].flatMap((dir) =>
+    existsSync(join(root, dir))
+      ? readdirSync(join(root, dir)).filter((f) => f.endsWith('.liquid') && !GENERATED_SNIPPETS.test(f)).map((f) => `${dir}/${f}`)
+      : [],
+  ),
+  ...readdirSync(join(root, 'frontend'), { recursive: true })
+    .filter((f) => /\.(js|css)$/.test(f))
+    .map((f) => `frontend/${f.split('\\').join('/')}`),
+];
+const lineOf = (source, index) => source.slice(0, index).split('\n').length;
+for (const file of sourceFiles) {
+  const source = readFileSync(join(root, file), 'utf8');
+  for (const match of source.matchAll(COMMENT)) {
+    if (DATE.test(match[0])) datedComments.push(`${file}:${lineOf(source, match.index)}`);
+  }
+  if (!file.endsWith('.liquid')) continue;
+  for (const match of source.matchAll(/<!--(?!lcp-preload)[\s\S]*?-->/g)) {
+    servedComments.push(`${file}:${lineOf(source, match.index)} (<!-- -->)`);
+  }
+  for (const block of source.matchAll(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>|\{%-?\s*style\s*-?%\}([\s\S]*?)\{%-?\s*endstyle\s*-?%\}/g)) {
+    const body = (block[2] ?? block[3]).replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, (m) => ' '.repeat(m.length));
+    const offset = block.index + block[0].indexOf(block[2] ?? block[3]);
+    for (const match of body.matchAll(/\/\*[\s\S]*?\*\/|(?<![:'"\w\\])\/\/[^\n]*/g)) {
+      servedComments.push(`${file}:${lineOf(source, offset + match.index)}`);
+    }
+  }
+}
+if (datedComments.length) {
+  console.warn(
+    `\n⚠️  Commenti con date (la cronaca va nel commit o in docs/, nel codice solo la regola):\n   ${datedComments.join('\n   ')}\n`,
+  );
+}
+if (servedComments.length) {
+  console.warn(
+    `\n⚠️  Commenti che arrivano al browser (usa {% comment %} o #):\n   ${servedComments.join('\n   ')}\n`,
+  );
+}

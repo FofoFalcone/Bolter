@@ -1,8 +1,5 @@
 {%- comment -%}
-  Collezioni in tab: ogni blocco è una tab con i prodotti di una collezione.
-  Basata sull'esempio Motion "Tab select" (https://motion.dev/examples/js-tab-select),
-  con pattern ARIA tabs e indicatore animato con motion/mini.
-  Senza JS: tutte le collezioni visibili una sotto l'altra, ognuna con il proprio titolo.
+  Collezioni in tab (pattern ARIA tabs, dall'esempio Motion "Tab select"). Senza JS tutte in pagina con il titolo.
   JS: frontend/entrypoints/collection-tabs.js — CSS: frontend/entrypoints/collection-tabs.css
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
@@ -19,14 +16,11 @@
   endif
   assign products_to_show = section.settings.products_to_show
   assign columns = section.settings.columns_desktop
-  comment
-    Larghezza reale delle card: margini della pagina (2 × 1.5rem) e spazi della griglia (gap-x-4 su mobile, gap-x-6 da
-    750px) tolti. Prima 50vw / 33vw: a 412px 206 invece di 174px, che con DPR 3 scaricava 800 invece di 600.
-  endcomment
+  # Larghezza reale delle card: tolti margini della pagina e spazi della griglia (gap-x-4, gap-x-6 da 750px)
   assign desktop_gaps = columns | minus: 1 | times: 1.5
   assign sizes = '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 3rem - ' | append: desktop_gaps | append: 'rem) / ' | append: columns | append: '), (min-width: 750px) calc((100vw - 6rem) / 3), calc((100vw - 4rem) / 2)'
 
-  # Titoli senza salti: con il titolo della section (h2) le tab sono h3 e le card h4, altrimenti h2 e h3
+  # Gerarchia dei titoli senza salti
   if section.settings.heading != blank
     assign panel_heading_tag = 'h3'
     assign card_heading_tag = 'h4'
@@ -40,8 +34,7 @@
     assign tablist_label = section.settings.heading
   endif
 
-  # Nel negozio pubblicato solo le tab con una collezione che ha prodotti: niente prodotti segnaposto
-  # (link "#", prezzi di esempio) indicizzati da Google. Nel theme editor tutte, con le card segnaposto.
+  # Nel negozio solo tab con prodotti: card segnaposto (link "#", prezzi finti) solo nel theme editor
   assign visible_count = 0
   for block in section.blocks
     if request.design_mode or block.settings.collection.products_count > 0
@@ -57,10 +50,6 @@
   {%- if visible_count > 0 -%}
     <collection-tabs class="flex flex-col gap-12 js:gap-0">
       {%- if visible_count > 1 -%}
-        {%- comment -%}
-          SDS "Tabs": etichette Body, bordo inferiore neutral-subtle; la tab attiva ha testo e bordo neutral.
-          Il bordo della tab attiva è l'indicatore animato (Motion). Visibili solo con JS: senza JS tutte le collezioni sono in pagina.
-        {%- endcomment -%}
         <div
           class="collection-tabs__tablist relative mx-auto mb-8 hidden max-w-full overflow-x-auto border-b border-neutral-subtle [scrollbar-width:none] js:flex"
           role="tablist"
@@ -125,7 +114,6 @@
                 {%- liquid
                   # card_id: lo stesso prodotto può comparire in più tab
                   assign card_id = block.id | append: '-' | append: product.id
-                  # Prima section della pagina: le card della prima tab sono sopra la piega (prima = probabile LCP)
                   assign loading = 'lazy'
                   assign fetchpriority = 'auto'
                   if section.index == 1 and first_panel
@@ -149,7 +137,6 @@
                 </li>
               {%- endfor -%}
             {%- else -%}
-              {%- comment -%} Solo nel theme editor (le tab senza prodotti non si stampano nel negozio) {%- endcomment -%}
               {%- for i in (1..products_to_show) -%}
                 <li class="collection-tabs__item">
                   {% render 'product-card', product: blank, heading_tag: card_heading_tag, sizes: sizes %}

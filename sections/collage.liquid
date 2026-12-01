@@ -1,15 +1,8 @@
 {%- comment -%}
-  Collage: immagini sovrapposte e ruotate (fino a 4) con adesivi (fino a 2), accanto a titolo, testo e pulsante.
-  Tendenze "collage" e "massimalismo": composizioni predefinite (setting `arrangement`) invece di coordinate libere,
-  così il merchant sceglie solo le immagini e il risultato resta curato a ogni larghezza (posizioni in percentuale
-  su un palco quadrato, adesivi dimensionati in cqw sul palco).
-
-  Struttura di una tessera: <li> posizionato e ruotato (--r; ingresso data-animate-stagger, che scrive `translate`
-  inline) > contenitore della parallasse (collage__drift: `translate` guidato dallo scroll in CSS, su un elemento
-  diverso per non scontrarsi con l'ingresso) > immagine. All'hover la tessera si raddrizza e passa davanti.
-  Adesivo tondo: testo su un cerchio (SVG textPath) che ruota con lo scroll, non da solo: niente movimento continuo
-  da mettere in pausa (WCAG 2.2.2). Animazioni di scroll solo CSS (animation-timeline: view(), fuori dal main
-  thread) in frontend/entrypoints/collage.css: dove non sono supportate o con movimento ridotto, collage statico.
+  Collage: fino a 4 immagini ruotate e 2 adesivi, in composizioni predefinite (palco quadrato, posizioni in %).
+  La parallasse sta su collage__drift e non sul <li>: l'ingresso data-animate-stagger scrive `translate` inline.
+  Adesivo tondo: ruota solo con lo scroll, quindi niente pausa (WCAG 2.2.2).
+  Animazioni di scroll solo CSS (animation-timeline: view()) in frontend/entrypoints/collage.css.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -18,8 +11,7 @@
   assign image_blocks = section.blocks | where: 'type', 'image'
   assign sticker_blocks = section.blocks | where: 'type', 'sticker'
 
-  # Base dei sizes: non accetta var() (snippets/section-width.liquid). Una tessera è circa il 30% della pagina da
-  # 750px (palco = metà pagina, tessera fino al 56% del palco) e il 60% dello schermo sotto.
+  # Una tessera è circa il 30% della pagina da 750px e il 60% dello schermo sotto
   assign page_max = settings.layout_page_width | append: 'px'
   if s.section_width == 'full'
     assign page_max = '100vw'
@@ -66,9 +58,8 @@
     >
       {%- for block in image_blocks -%}
         {%- liquid
-          # Posizione (x, y), larghezza e rotazione di ogni tessera per composizione, nell'ordine dei blocchi. Variabili
-          # inline lette da 4 classi fisse: con classi arbitrarie per ogni combinazione (circa 30) il CSS globale,
-          # caricato su tutte le pagine, cresceva di 2,5 kB per una sola section.
+          # x, y, larghezza, rotazione per tessera. Variabili inline e non classi arbitrarie per combinazione,
+          # che gonfiavano il CSS globale.
           case s.arrangement
             when 'stack'
               assign layout = '22%,15%,56%,-9deg|22%,15%,56%,-3deg|22%,15%,56%,3deg|22%,15%,56%,9deg'
@@ -80,7 +71,6 @@
           assign tile_index = forloop.index0 | at_most: 3
           assign tile = layout | split: '|' | slice: tile_index | first | split: ','
 
-          # Parallasse: ogni tessera scorre di una quantità diversa (in collage.css)
           assign drift = '-24px|32px|-12px|20px' | split: '|' | slice: tile_index | first
 
           assign loading = 'lazy'

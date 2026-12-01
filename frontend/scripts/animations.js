@@ -1,46 +1,15 @@
 /**
- * Animazioni dichiarative con Motion (https://motion.dev).
- *
- * Caricato on-demand da frontend/entrypoints/theme.js solo se nella pagina
- * esistono elementi con [data-animate] o [data-animate-stagger].
- *
- * Uso nel Liquid:
- *
- *   <div data-animate="fade-up">…</div>
- *     → l'elemento si anima quando entra nel viewport (una sola volta).
- *
- *   <ul data-animate-stagger="fade-up">
- *     <li>…</li><li>…</li>
- *   </ul>
- *     → i figli diretti si animano in sequenza quando il contenitore entra nel viewport.
- *
- * Attributi opzionali (valori in secondi):
- *   data-animate-delay="0.2"      ritardo iniziale
- *   data-animate-duration="0.8"   durata di ogni animazione
- *   data-animate-interval="0.1"   intervallo tra i figli (solo stagger)
- *   data-animate-from="center"    origine dello stagger: first (default) | center | last.
- *                                 Su un contenitore display:grid l'onda parte dal centro
- *                                 (o dall'angolo) della griglia, calcolando colonne e righe.
- *
- *   <li data-animate-scroll="fade-up">…</li>
- *     → compare allo scroll, ma resta fermo e visibile se è già nello schermo all'avvio (vedi setupReveal):
- *       per gli elementi di una griglia lunga che inizia nella prima schermata.
- *
- * Preset disponibili: vedi PRESETS qui sotto.
- *
- * Lo stato iniziale nascosto è gestito in CSS (frontend/styles/animations.css),
- * così non c'è flash di contenuto prima del caricamento di questo modulo.
- * Non usare data-animate su elementi above-the-fold (es. hero, immagine LCP):
- * resterebbero invisibili finché il JS non è caricato, peggiorando LCP.
+ * Animazioni dichiarative con Motion, caricate da theme.js solo se servono. Attributi:
+ * data-animate="<preset>" (una volta, all'ingresso), data-animate-stagger (figli in sequenza; data-animate-from
+ * first|center|last, su una griglia CSS in 2D), data-animate-scroll (vedi setupReveal); facoltativi in secondi
+ * data-animate-delay|duration|interval. Stato nascosto in animations.css: mai sopra la piega (CLAUDE.md).
+ * API: initAnimations(root, { animateInView }), PRESETS.
  */
 
-// motion/mini: animate() basato su Web Animations API (~pochi KB) invece della versione ibrida completa.
-// stagger arriva dal pacchetto principale ma è tree-shakeable e leggero.
 import { animate } from 'motion/mini';
 import { stagger } from 'motion';
 
-// Si usano le proprietà CSS individuali `translate` e `scale` (non `transform`):
-// lo stile finale scritto inline non sovrascrive eventuali `transform` del tema (es. effetti hover).
+// `translate`/`scale` individuali, non `transform`: lo stile inline finale non copre i transform del tema (hover)
 export const PRESETS = {
   fade: { opacity: [0, 1] },
   'fade-up': { opacity: [0, 1], translate: ['0 24px', '0 0'] },
@@ -48,19 +17,12 @@ export const PRESETS = {
   'fade-left': { opacity: [0, 1], translate: ['24px 0', '0 0'] },
   'fade-right': { opacity: [0, 1], translate: ['-24px 0', '0 0'] },
   'zoom-in': { opacity: [0, 1], scale: [0.94, 1] },
-  // Dall'esempio "Stagger grid": comparsa con scala più marcata, ideale con data-animate-from="center".
   pop: { opacity: [0, 1], scale: [0.5, 1] },
 };
 
 /**
- * Carattere delle animazioni (Impostazioni tema → Stile → Carattere delle animazioni): data-motion su <html>, scritto
- * da snippets/head-styles.liquid (assente = "subtle"). Cambia durata, ritmo, curva e ampiezza di tutti i preset:
- * - subtle: ease-out del tema, spostamento breve (Essential);
- * - snappy: breve e deciso, spostamento più ampio (Graphic);
- * - gentle: lento, spostamento ridotto e lieve ingrandimento (Soft, Editorial);
- * - pop: rimbalzo leggero con ingrandimento (Retro). Il superamento della misura finale va bene per card e testi,
- *   non per pannelli e modali (CLAUDE.md → Movimento con uno scopo), che non passano da qui.
- * distance moltiplica gli spostamenti dei preset; scale aggiunge un ingrandimento a quelli che non ne hanno.
+ * Carattere delle animazioni (data-motion su <html>, da head-styles.liquid; assente = subtle). distance moltiplica
+ * gli spostamenti, scale aggiunge un ingrandimento. Il rimbalzo di pop va bene per card e testi, mai per i pannelli.
  */
 const CHARACTERS = {
   subtle: { duration: 0.6, interval: 0.08, ease: [0.22, 1, 0.36, 1], distance: 1 },
@@ -76,11 +38,10 @@ const DEFAULTS = {
   ease: CHARACTER.ease,
 };
 
-/** Spostamenti dei preset ('0 24px', '-24px 0') moltiplicati per il carattere. */
 const scaleTranslate = (value) =>
   value.replace(/-?\d+(?:\.\d+)?px/g, (px) => `${Math.round(parseFloat(px) * CHARACTER.distance)}px`);
 
-const adapted = new Map(); // nome del preset → fotogrammi adattati al carattere (calcolati una volta)
+const adapted = new Map();
 
 function adaptPreset(name, preset) {
   if (CHARACTER === CHARACTERS.subtle) return preset;
@@ -93,12 +54,11 @@ function adaptPreset(name, preset) {
 }
 
 const VIEW_OPTIONS = {
-  amount: 0.2, // parte quando il 20% dell'elemento è visibile
+  amount: 0.2,
   margin: '0px 0px -10% 0px',
 };
 
-// Copia locale, non import da reduced-motion.js: l'import aggiungeva un file al chunk delle animazioni (5 → 6),
-// cioè una richiesta in più su quasi ogni pagina per una riga (misurato il 2026-11-11).
+// Copia locale, non import da reduced-motion.js: aggiungerebbe un file (una richiesta) al chunk delle animazioni
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -117,14 +77,11 @@ function getPreset(name, el) {
 }
 
 /**
- * Un solo IntersectionObserver per tutti gli elementi animati (stesse opzioni di inView di Motion, che ne creava uno
- * per elemento): gli elementi che entrano insieme nello schermo arrivano nella stessa callback, che prima fa tutte
- * le letture (griglia degli stagger) e poi avvia tutte le animazioni. Con un observer per elemento, la lettura della
- * griglia di uno stagger arrivava dopo gli stili scritti dalle animazioni partite nelle callback precedenti dello
- * stesso task, e forzava il layout della pagina.
- * Ogni elemento si anima una sola volta: appena entra smette di essere osservato.
+ * Un solo IntersectionObserver (non inView di Motion, uno per elemento): nella stessa callback prima tutte le letture
+ * (griglia degli stagger), poi tutte le animazioni. Altrimenti le letture seguono gli stili già scritti e forzano il
+ * layout.
  */
-const starters = new WeakMap(); // elemento → prepara l'animazione (letture) e restituisce l'avvio (scritture)
+const starters = new WeakMap(); // elemento → prepare (letture) che restituisce l'avvio (scritture)
 let observer = null;
 
 function onIntersection(entries) {
@@ -148,7 +105,6 @@ function observe(el, prepare) {
   observer.observe(el);
 }
 
-// Theme editor: una section rimossa o ricaricata non resta nell'observer condiviso
 document.addEventListener('shopify:section:unload', (event) => {
   event.target.querySelectorAll?.('[data-animate-ready]').forEach((el) => {
     observer?.unobserve(el);
@@ -159,17 +115,9 @@ document.addEventListener('shopify:section:unload', (event) => {
 });
 
 /**
- * Comparsa allo scroll per elementi che possono stare anche nella prima schermata (card delle griglie):
- * <li data-animate-scroll="fade-up">.
- * A differenza di data-animate il CSS non nasconde nulla: alla prima notifica dell'observer gli elementi già nello
- * schermo restano fermi e visibili (foto LCP, prima riga, pagina riaperta più in basso), gli altri vengono nascosti
- * (fuori schermo, nessun salto visibile) e compaiono quando ci si arriva. Senza JS, prima che il modulo arrivi o con
- * movimento ridotto sono semplicemente visibili.
- * Con initAnimations(root, { animateInView: true }) (contenuti appena inseriti, es. prodotti consigliati) anche quelli
- * già nello schermo entrano con l'animazione invece di restare fermi.
- * Gli elementi che entrano nello stesso momento (una riga della griglia) partono in sequenza, da sinistra a destra.
- * Un componente che anima da sé un elemento (es. il cambio di tab di collection-tabs) toglie data-animate-scroll:
- * l'elemento smette di essere seguito qui, senza una seconda animazione.
+ * data-animate-scroll: il CSS non nasconde nulla. Alla prima notifica gli elementi già nello schermo restano fermi
+ * (foto LCP), gli altri si nascondono fuori schermo e compaiono allo scroll (regole in CLAUDE.md → Animazioni).
+ * Chi anima da sé un elemento gli toglie data-animate-scroll.
  */
 const REVEAL_MAX_DELAY = 0.32;
 let revealObserver = null;
@@ -192,7 +140,6 @@ function onReveal(entries) {
       continue;
     }
     if (state !== 'waiting') {
-      // Prima notifica: qualsiasi parte nello schermo → resta com'è (o entra subito con animateInView)
       const { top, bottom } = entry.boundingClientRect;
       if (top < window.innerHeight && bottom > 0) {
         stopReveal(el);
@@ -208,7 +155,7 @@ function onReveal(entries) {
     entering.push(entry);
   }
 
-  // Ordine di lettura (riga, poi colonna) dalle misure già fornite dall'observer: nessuna lettura del layout
+  // Misure dell'observer, non del layout
   entering.sort(
     (a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left,
   );
@@ -226,13 +173,13 @@ function setupReveal(el, animateInView) {
     rootMargin: VIEW_OPTIONS.margin,
     threshold: VIEW_OPTIONS.amount,
   });
-  // Contenuto appena inserito: nascosto subito, la prima notifica arriva al fotogramma successivo
+  // Nascosto subito: la prima notifica arriva al fotogramma successivo
   if (animateInView) el.style.opacity = '0';
   revealPending.set(el, animateInView ? 'enter' : 'first');
   revealObserver.observe(el);
 }
 
-/** Ritorno con avanti/indietro senza bfcache: la pagina è già stata vista, e la foto della pagina prodotto torna sulla card. */
+/** Avanti/indietro senza bfcache: niente comparsa (la foto della pagina prodotto torna sulla card). */
 const isRevisit = () => performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward';
 
 function setupSingle(el) {
@@ -253,12 +200,10 @@ function setupStagger(container) {
   if (children.length === 0) return;
 
   observe(container, () => {
-    // Letture: fatte per tutti gli elementi entrati prima di avviare qualsiasi animazione (onIntersection)
     const staggerOptions = { startDelay: readNumber(container, 'data-animate-delay', 0) };
     const from = container.dataset.animateFrom;
     if (from && STAGGER_ORIGINS.includes(from)) {
       staggerOptions.from = from;
-      // Su una griglia CSS l'origine è calcolata in 2D (es. dal centro della griglia, non della lista).
       const grid = readGrid(container, children.length);
       if (grid) staggerOptions.grid = grid;
     }
@@ -275,10 +220,7 @@ function setupStagger(container) {
 
 const STAGGER_ORIGINS = ['first', 'center', 'last'];
 
-/**
- * Colonne e righe di un contenitore con display: grid (letti al momento dell'animazione,
- * quindi corretti per il breakpoint attuale). Ispirato all'esempio Motion "Stagger grid".
- */
+/** Letta all'animazione, quindi giusta per il breakpoint attuale. */
 function readGrid(container, count) {
   const style = getComputedStyle(container);
   if (!style.display.includes('grid')) return null;
@@ -287,12 +229,8 @@ function readGrid(container, count) {
   return [columns, Math.ceil(count / columns)];
 }
 
-/**
- * Inizializza le animazioni dentro `root` (document o una section ricaricata
- * dal theme editor). Gli elementi già inizializzati vengono saltati.
- */
+/** Inizializza `root` saltando gli elementi già pronti; animateInView anima anche ciò che è già nello schermo. */
 export function initAnimations(root = document, { animateInView = false } = {}) {
-  // Con movimento ridotto non animiamo: il CSS lascia già gli elementi visibili.
   if (prefersReducedMotion()) return;
 
   root.querySelectorAll('[data-animate]').forEach((el) => {
