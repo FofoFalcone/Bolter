@@ -48,56 +48,48 @@
     "gallery_DU63QJ": {
       "type": "gallery",
       "blocks": {
-        "product_VCzYpf": {
+        "product_hYzqUM": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "giacca-coach-blu",
             "quick_view": true
           }
         },
-        "product_KfREk6": {
+        "product_nt7TtG": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "felpa-club-rosa",
             "quick_view": true
           }
         },
-        "product_C4NeEq": {
+        "product_YDMhXB": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "cappellino-5-panel",
             "quick_view": true
           }
         },
-        "product_C36EYK": {
+        "product_d3rxPU": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "canotta-heatwave",
             "quick_view": true
           }
         },
-        "product_NGLmei": {
+        "product_7EKypT": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
-            "quick_view": true
-          }
-        },
-        "product_RHLHGE": {
-          "type": "product",
-          "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "calzini-costine",
             "quick_view": true
           }
         }
       },
       "block_order": [
-        "product_VCzYpf",
-        "product_KfREk6",
-        "product_C4NeEq",
-        "product_C36EYK",
-        "product_NGLmei",
-        "product_RHLHGE"
+        "product_hYzqUM",
+        "product_nt7TtG",
+        "product_YDMhXB",
+        "product_d3rxPU",
+        "product_7EKypT"
       ],
       "name": "t:sections.gallery.presets.preset_1.name",
       "settings": {
@@ -371,7 +363,6 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/f958ce84-c90e-4053-bde1-a833ea58c50c.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
