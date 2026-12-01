@@ -7,3 +7,7 @@
 config/settings_data.json merge=bolter-style
 templates/**/*.json merge=bolter-style
 sections/*.json merge=bolter-style
+
+# Output della build, tracciato per l'integrazione GitHub: sugli stili vince sempre main
+assets/** merge=bolter-style
+snippets/vite-tag.liquid merge=bolter-style

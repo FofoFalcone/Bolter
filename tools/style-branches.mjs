@@ -37,10 +37,27 @@ const isClean = (cwd = root) => git(['status', '--porcelain'], { cwd }) === '';
  * Percorso assoluto: git lancia il driver nella cartella del merge, dove lo script può non esserci. Barre normali:
  * git lo esegue con sh anche su Windows. Se il progetto cambia cartella, rilanciare `npm run styles:setup`.
  */
+// Regole di merge anche in .git/info/attributes: git legge .gitattributes dal branch che riceve il merge, e uno stile
+// con un .gitattributes vecchio non applicherebbe proprio le regole nuove.
+const INFO_ATTRIBUTES = `# bolter-style (npm run styles:setup): non modificare a mano
+* text=auto eol=lf
+config/settings_data.json merge=bolter-style
+templates/**/*.json merge=bolter-style
+sections/*.json merge=bolter-style
+assets/** merge=bolter-style
+snippets/vite-tag.liquid merge=bolter-style
+# /bolter-style
+`;
+
 function setup() {
   const driver = path.join(root, 'tools', 'style-merge.mjs').split(path.sep).join('/');
   git(['config', 'merge.bolter-style.name', 'Contenuti degli stili Bolter (tools/style-merge.mjs)']);
   git(['config', 'merge.bolter-style.driver', `node "${driver}" %O %A %B %P`]);
+  const file = path.resolve(root, git(['rev-parse', '--git-common-dir']), 'info', 'attributes');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const kept = current.replace(/# bolter-style \(npm run styles:setup\)[\s\S]*?# \/bolter-style\n?/, '');
+  fs.writeFileSync(file, kept + INFO_ATTRIBUTES);
 }
 
 function inWorktree(branch, { from } = {}, fn) {
@@ -84,14 +101,26 @@ function create() {
   console.log('\nBranch solo locali: per condividerli, git push origin <branch>.');
 }
 
+/**
+ * Merge di main senza commit, poi nello stesso commit: output della build identico a main (via anche gli asset di
+ * build vecchie che Shopify registra sul branch) e a capo rinormalizzati (i commit di Shopify possono portare CRLF).
+ */
 function mergeMain(dir, branch) {
-  const merged = git(['merge', '--no-edit', '-m', `Merge ${MAIN} in ${branch}`, MAIN], { cwd: dir, allowFail: true });
-  if (merged !== null) return true;
-  const conflicts = git(['diff', '--name-only', '--diff-filter=U'], { cwd: dir, allowFail: true }) || '(vedi git status)';
-  git(['merge', '--abort'], { cwd: dir, allowFail: true });
-  console.log(`✖ ${branch}: conflitti, merge annullato. File:\n    ${conflicts.split('\n').join('\n    ')}`);
-  console.log(`  Risolvi a mano: git checkout ${branch} && git merge ${MAIN}`);
-  return false;
+  const merged = git(['merge', '--no-commit', '--no-ff', MAIN], { cwd: dir, allowFail: true });
+  if (merged === null) {
+    const conflicts = git(['diff', '--name-only', '--diff-filter=U'], { cwd: dir, allowFail: true }) || '(vedi git status)';
+    git(['merge', '--abort'], { cwd: dir, allowFail: true });
+    console.log(`✖ ${branch}: conflitti, merge annullato. File:\n    ${conflicts.split('\n').join('\n    ')}`);
+    console.log(`  Risolvi a mano: git checkout ${branch} && git merge ${MAIN}`);
+    return false;
+  }
+  const mainAssets = new Set((git(['ls-tree', '-r', '--name-only', MAIN, 'assets'], { cwd: dir }) || '').split('\n'));
+  const stale = (git(['ls-files', 'assets'], { cwd: dir }) || '').split('\n').filter((f) => f && !mainAssets.has(f));
+  if (stale.length) git(['rm', '-q', '--', ...stale], { cwd: dir });
+  git(['checkout', MAIN, '--', 'assets', 'snippets/vite-tag.liquid'], { cwd: dir, allowFail: true });
+  git(['add', '--renormalize', '.'], { cwd: dir });
+  git(['commit', '-q', '--no-edit', '-m', `Merge ${MAIN} in ${branch}`], { cwd: dir });
+  return true;
 }
 
 function update() {

@@ -1,7 +1,8 @@
 /**
- * Merge driver "bolter-style" (.gitattributes, registrato da `npm run styles:setup`) per i file di contenuto.
- * Sugli stili: settings_data.json da main tranne `current`; template e gruppi restano del branch (le novità di main
- * su un file modificato dallo stile vanno riportate a mano). Altrove: normale git merge-file.
+ * Merge driver "bolter-style" (.gitattributes, registrato da `npm run styles:setup`) per i file di contenuto e per
+ * l'output della build. Sugli stili: settings_data.json da main tranne `current`; template e gruppi restano del branch
+ * (le novità di main su un file modificato dallo stile vanno riportate a mano); assets/ e vite-tag.liquid da main
+ * (sono il codice compilato: le copie che Shopify registra sul branch vanno sempre in conflitto). Altrove: git merge-file.
  *
  * Argomenti (da git): %O base, %A versione corrente (qui va scritto il risultato), %B versione in arrivo, %P percorso.
  */
@@ -17,6 +18,11 @@ if (!branch.startsWith('style/')) {
     stdio: 'inherit',
   });
   process.exit(result.status === 0 ? 0 : 1);
+}
+
+if (file.startsWith('assets/') || file === 'snippets/vite-tag.liquid') {
+  fs.copyFileSync(theirs, ours);
+  process.exit(0);
 }
 
 if (file === 'config/settings_data.json') {
