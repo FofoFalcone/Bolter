@@ -13,6 +13,9 @@ dist/
 # Clone del repository di consegna (npm run deploy:branch): ha un proprio git
 .deploy/
 
+# Immagini generate dei contenuti demo (~1,5 MB l'una): restano nel file Figma e in demo-content/images.json
+demo-content/images/
+
 # File locali di Shopify CLI
 .shopify-cli.json
 

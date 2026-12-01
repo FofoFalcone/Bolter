@@ -1,0 +1,1439 @@
+{
+  "essential": {
+    "hero-desktop": {
+      "nodeId": "1:2",
+      "url": "https://www.figma.com/api/mcp/asset/ae856224-fb8a-4f24-898d-e77645ab7ad7.png",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 314212750,
+      "attempt": 0,
+      "size": "1088x1920",
+      "generated": "2026-12-01"
+    },
+    "carousel-collection": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3048631140,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-lumen": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1406041289,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-atlas": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 203768359,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2837822781,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2837823742,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2837824703,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2127261163,
+      "attempt": 0,
+      "size": "1600x1200",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3404547758,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1594934109,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2446885738,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1236922014,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1668052771,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    }
+  },
+  "graphic": {
+    "t-shirt-static-1": {
+      "nodeId": "2:40",
+      "url": "https://www.figma.com/api/mcp/asset/fcc3474c-dd14-4dce-8128-0dec4b5576c4.png",
+      "generated": "2026-12-01"
+    },
+    "t-shirt-static-2": {
+      "nodeId": "2:41",
+      "url": "https://www.figma.com/api/mcp/asset/a376206b-17e4-432c-859c-cf315a5a1d9a.png",
+      "generated": "2026-12-01"
+    },
+    "t-shirt-loud-1": {
+      "nodeId": "2:42",
+      "url": "https://www.figma.com/api/mcp/asset/709f646f-21e6-4a22-a643-985c86f3193b.png",
+      "generated": "2026-12-01"
+    },
+    "t-shirt-loud-2": {
+      "nodeId": "2:43",
+      "url": "https://www.figma.com/api/mcp/asset/0f10d418-1675-4bbe-bd44-6af353b276a2.png",
+      "generated": "2026-12-01"
+    },
+    "t-shirt-grid-manica-lunga-1": {
+      "nodeId": "2:44",
+      "url": "https://www.figma.com/api/mcp/asset/ebf542de-3a23-4b21-bf20-18a0fd30ca57.png",
+      "generated": "2026-12-01"
+    },
+    "t-shirt-grid-manica-lunga-2": {
+      "nodeId": "2:45",
+      "url": "https://www.figma.com/api/mcp/asset/e4a19eac-304f-4fdc-96d7-cc56f8634e97.png",
+      "generated": "2026-12-01"
+    },
+    "canotta-heatwave-1": {
+      "nodeId": "2:46",
+      "url": "https://www.figma.com/api/mcp/asset/6f5bfb46-12b0-4bf2-8b28-47405734f563.png",
+      "generated": "2026-12-01"
+    },
+    "canotta-heatwave-2": {
+      "nodeId": "2:47",
+      "url": "https://www.figma.com/api/mcp/asset/ce55e03a-c0d2-43cf-ab1c-b17e50b1f7b7.png",
+      "generated": "2026-12-01"
+    },
+    "hoodie-volt-1": {
+      "nodeId": "3:48",
+      "url": "https://www.figma.com/api/mcp/asset/f513f0fc-ad16-49eb-8da8-1e7f8c91098d.png",
+      "generated": "2026-12-01"
+    },
+    "felpa-club-rosa-1": {
+      "nodeId": "3:50",
+      "url": "https://www.figma.com/api/mcp/asset/a74e9624-9daf-4c2c-8d9d-0ef76ea3f88c.png",
+      "generated": "2026-12-01"
+    },
+    "felpa-club-rosa-2": {
+      "nodeId": "3:51",
+      "url": "https://www.figma.com/api/mcp/asset/3552a40b-de8e-4465-aad4-5dfd709d3cc7.png",
+      "generated": "2026-12-01"
+    },
+    "giacca-coach-blu-1": {
+      "nodeId": "3:52",
+      "url": "https://www.figma.com/api/mcp/asset/0e52575a-08a9-4b17-a455-4d3517101dc1.png",
+      "generated": "2026-12-01"
+    },
+    "giacca-coach-blu-2": {
+      "nodeId": "3:53",
+      "url": "https://www.figma.com/api/mcp/asset/f958ce84-c90e-4053-bde1-a833ea58c50c.png",
+      "generated": "2026-12-01"
+    },
+    "pantaloni-cargo-1": {
+      "nodeId": "3:54",
+      "url": "https://www.figma.com/api/mcp/asset/ee8e0b1e-50d0-4abf-8cfc-f8757e3e5856.png",
+      "generated": "2026-12-01"
+    },
+    "pantaloni-cargo-2": {
+      "nodeId": "3:55",
+      "url": "https://www.figma.com/api/mcp/asset/7c69b5af-3f0b-431e-94d7-9a2f63c18a84.png",
+      "generated": "2026-12-01"
+    },
+    "hoodie-volt-2": {
+      "nodeId": "3:56",
+      "url": "https://www.figma.com/api/mcp/asset/c125e0c7-7815-4016-ad4f-e26360124463.png",
+      "generated": "2026-12-01"
+    },
+    "cappellino-5-panel-1": {
+      "nodeId": "3:57",
+      "url": "https://www.figma.com/api/mcp/asset/7a8aec16-7d48-4def-8f78-5f4518a23404.png",
+      "generated": "2026-12-01"
+    },
+    "cappellino-5-panel-2": {
+      "nodeId": "3:58",
+      "url": "https://www.figma.com/api/mcp/asset/1c746a1d-1905-4c57-bf35-6e39c97befc3.png",
+      "generated": "2026-12-01"
+    },
+    "tote-canvas-1": {
+      "nodeId": "3:59",
+      "url": "https://www.figma.com/api/mcp/asset/a8ef45aa-1274-44ec-b1c4-3ffc38296920.png",
+      "generated": "2026-12-01"
+    },
+    "tote-canvas-2": {
+      "nodeId": "3:60",
+      "url": "https://www.figma.com/api/mcp/asset/6ce6710b-5d0d-4d66-89a7-4a46319a4d99.png",
+      "generated": "2026-12-01"
+    },
+    "set-adesivi-1": {
+      "nodeId": "3:61",
+      "url": "https://www.figma.com/api/mcp/asset/c95b6cdf-7989-4539-8470-134b7527ee58.png",
+      "generated": "2026-12-01"
+    },
+    "set-adesivi-2": {
+      "nodeId": "3:62",
+      "url": "https://www.figma.com/api/mcp/asset/1b4926da-cf88-4e2b-9e80-d8213f1c749d.png",
+      "generated": "2026-12-01"
+    },
+    "calzini-costine-1": {
+      "nodeId": "3:63",
+      "url": "https://www.figma.com/api/mcp/asset/2f6918f3-ce85-4e30-800b-9aa940688dc8.png",
+      "generated": "2026-12-01"
+    },
+    "calzini-costine-2": {
+      "nodeId": "3:64",
+      "url": "https://www.figma.com/api/mcp/asset/2384cdb9-85c6-4165-9b8f-1f954133b17b.png",
+      "generated": "2026-12-01"
+    },
+    "hero-desktop": {
+      "nodeId": "3:65",
+      "url": "https://www.figma.com/api/mcp/asset/8c2cb0c2-3b42-4c47-949a-7dc8789ec7dc.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-t-shirt": {
+      "nodeId": "3:67",
+      "url": "https://www.figma.com/api/mcp/asset/531bbea7-1020-4f12-8080-86a9ee075718.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-felpe": {
+      "nodeId": "3:68",
+      "url": "https://www.figma.com/api/mcp/asset/4ee0661a-16d4-40c3-90e7-805a226de0f6.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-accessori": {
+      "nodeId": "3:69",
+      "url": "https://www.figma.com/api/mcp/asset/95df83e7-ff21-46a4-9a67-2a42d617eb93.png",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "nodeId": "3:70",
+      "url": "https://www.figma.com/api/mcp/asset/f5a39365-da34-4dd5-aca0-332345652e15.png",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "nodeId": "3:71",
+      "url": "https://www.figma.com/api/mcp/asset/36e0467d-a5e8-4834-a69b-8173f35ad151.png",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1677696489,
+      "attempt": 1,
+      "size": "1088x1920",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 707112089,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2470108101,
+      "attempt": 0,
+      "size": "1600x1200",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1273835144,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 742256069,
+      "attempt": 2,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1210311365,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1557822085,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1988952842,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    }
+  },
+  "riserva-casa-cucina": {
+    "padella-ferro-1": {
+      "nodeId": "2:2",
+      "url": "https://www.figma.com/api/mcp/asset/43dc24c1-4563-4797-8b45-8885855f48c6.png",
+      "generated": "2026-12-01"
+    },
+    "padella-ferro-2": {
+      "nodeId": "2:3",
+      "url": "https://www.figma.com/api/mcp/asset/4b15a398-51ed-42ce-9516-14517f364ea5.png",
+      "generated": "2026-12-01"
+    },
+    "set-coltelli-noce-1": {
+      "nodeId": "2:4",
+      "url": "https://www.figma.com/api/mcp/asset/d98dbd8d-b587-4316-8d68-16129a9904dd.png",
+      "generated": "2026-12-01"
+    },
+    "set-coltelli-noce-2": {
+      "nodeId": "2:5",
+      "url": "https://www.figma.com/api/mcp/asset/a0c80c1a-45f7-4944-bcbf-3a88727585ba.png",
+      "generated": "2026-12-01"
+    },
+    "tagliere-ulivo-1": {
+      "nodeId": "2:6",
+      "url": "https://www.figma.com/api/mcp/asset/63ef3083-0d71-48db-8e81-c5233c8bef7d.png",
+      "generated": "2026-12-01"
+    },
+    "tagliere-ulivo-2": {
+      "nodeId": "2:7",
+      "url": "https://www.figma.com/api/mcp/asset/53beab0b-89d9-482a-88f9-014cacfe96ab.png",
+      "generated": "2026-12-01"
+    },
+    "barattoli-vetro-sughero-1": {
+      "nodeId": "2:8",
+      "url": "https://www.figma.com/api/mcp/asset/65f5c635-6fab-4eed-9642-9bbb816578ba.png",
+      "generated": "2026-12-01"
+    },
+    "barattoli-vetro-sughero-2": {
+      "nodeId": "2:9",
+      "url": "https://www.figma.com/api/mcp/asset/fbc2606b-6256-45be-8f5b-58473dadb6fa.png",
+      "generated": "2026-12-01"
+    },
+    "piatti-gres-1": {
+      "nodeId": "2:10",
+      "url": "https://www.figma.com/api/mcp/asset/86a8bd2d-8037-453e-9513-ad4652fdf93a.png",
+      "generated": "2026-12-01"
+    },
+    "piatti-gres-2": {
+      "nodeId": "2:11",
+      "url": "https://www.figma.com/api/mcp/asset/a56c14c5-b46b-4df3-8ee3-e5e7a6dee98e.png",
+      "generated": "2026-12-01"
+    },
+    "bicchieri-vetro-soffiato-1": {
+      "nodeId": "2:12",
+      "url": "https://www.figma.com/api/mcp/asset/9bc51138-7674-4fc0-a1c2-2da253af1e0b.png",
+      "generated": "2026-12-01"
+    },
+    "bicchieri-vetro-soffiato-2": {
+      "nodeId": "2:13",
+      "url": "https://www.figma.com/api/mcp/asset/a5957de6-4911-495b-99a8-c5e7c01ebbb6.png",
+      "generated": "2026-12-01"
+    },
+    "caraffa-vetro-1": {
+      "nodeId": "2:14",
+      "url": "https://www.figma.com/api/mcp/asset/36fdc734-7cbf-4cca-a072-4e581e13e196.png",
+      "generated": "2026-12-01"
+    },
+    "caraffa-vetro-2": {
+      "nodeId": "2:15",
+      "url": "https://www.figma.com/api/mcp/asset/35546315-3343-415e-ab39-b8dcdf6b9ee9.png",
+      "generated": "2026-12-01"
+    },
+    "tovaglioli-lino-1": {
+      "nodeId": "2:16",
+      "url": "https://www.figma.com/api/mcp/asset/1de35375-2213-475f-91d0-84e495da6146.png",
+      "generated": "2026-12-01"
+    },
+    "tovaglioli-lino-2": {
+      "nodeId": "2:17",
+      "url": "https://www.figma.com/api/mcp/asset/f7f1568a-ae8c-4a2d-85d0-7e4d5ee0552c.png",
+      "generated": "2026-12-01"
+    },
+    "plaid-merino-1": {
+      "nodeId": "2:18",
+      "url": "https://www.figma.com/api/mcp/asset/b62041a5-2cef-4010-8d75-2b88f16cd941.png",
+      "generated": "2026-12-01"
+    },
+    "plaid-merino-2": {
+      "nodeId": "2:19",
+      "url": "https://www.figma.com/api/mcp/asset/93108c02-58d7-4be9-b45b-2635cb18567e.png",
+      "generated": "2026-12-01"
+    },
+    "candela-fico-cedro-1": {
+      "nodeId": "2:20",
+      "url": "https://www.figma.com/api/mcp/asset/3826f68b-f8cc-4f51-b53a-206e499cf495.png",
+      "generated": "2026-12-01"
+    },
+    "candela-fico-cedro-2": {
+      "nodeId": "2:21",
+      "url": "https://www.figma.com/api/mcp/asset/2c3c8c62-2305-4bad-9de4-aa44bb32915e.png",
+      "generated": "2026-12-01"
+    },
+    "vaso-ceramica-arancio-1": {
+      "nodeId": "2:22",
+      "url": "https://www.figma.com/api/mcp/asset/6475a0c1-4102-4358-b885-abaea7b239d8.png",
+      "generated": "2026-12-01"
+    },
+    "vaso-ceramica-arancio-2": {
+      "nodeId": "2:23",
+      "url": "https://www.figma.com/api/mcp/asset/cb44485e-ebe9-4b31-b841-957080f97c56.png",
+      "generated": "2026-12-01"
+    },
+    "cesto-juta-1": {
+      "nodeId": "2:24",
+      "url": "https://www.figma.com/api/mcp/asset/a6834987-353c-4615-b935-7994364048a8.png",
+      "generated": "2026-12-01"
+    },
+    "cesto-juta-2": {
+      "nodeId": "2:25",
+      "url": "https://www.figma.com/api/mcp/asset/7afc9a6f-b1bb-48f7-b004-f7ddff4e5bc5.png",
+      "generated": "2026-12-01"
+    },
+    "hero-desktop": {
+      "nodeId": "2:26",
+      "url": "https://www.figma.com/api/mcp/asset/74c1535a-6a3b-4f7e-82c2-9e5b0fe14baa.png",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "nodeId": "2:27",
+      "url": "https://www.figma.com/api/mcp/asset/4156cc7e-4edf-49eb-a7c1-c892a40525e4.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-cucina": {
+      "nodeId": "2:28",
+      "url": "https://www.figma.com/api/mcp/asset/60ff5edb-66a8-4bf9-bbaf-8a5b11a45d18.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-tavola": {
+      "nodeId": "2:29",
+      "url": "https://www.figma.com/api/mcp/asset/6aff7187-0212-4cde-8a49-490df92246b1.png",
+      "generated": "2026-12-01"
+    },
+    "carousel-casa": {
+      "nodeId": "2:30",
+      "url": "https://www.figma.com/api/mcp/asset/d35fb163-41f6-4357-b8d3-99890b4fc0be.png",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "nodeId": "2:31",
+      "url": "https://www.figma.com/api/mcp/asset/7d439e19-9c39-4663-867a-87dd2939908e.png",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "nodeId": "2:32",
+      "url": "https://www.figma.com/api/mcp/asset/2ad782ed-a845-4c4d-8f8e-c3bb6f73e88f.png",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "nodeId": "2:33",
+      "url": "https://www.figma.com/api/mcp/asset/d76a822d-b7e1-4fc3-846b-5b4e3fe09ed8.png",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "nodeId": "2:34",
+      "url": "https://www.figma.com/api/mcp/asset/3363a144-74bf-40b8-a42d-4618c2a55738.png",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "nodeId": "2:35",
+      "url": "https://www.figma.com/api/mcp/asset/a9899fc3-89ca-4362-94df-3335be98dec3.png",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "nodeId": "2:36",
+      "url": "https://www.figma.com/api/mcp/asset/b370c6f0-5ad1-4353-843e-f19f697d95bd.png",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "nodeId": "2:37",
+      "url": "https://www.figma.com/api/mcp/asset/b5377c38-e016-4b1c-b31a-e54a589bba0f.png",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "nodeId": "2:38",
+      "url": "https://www.figma.com/api/mcp/asset/c96f14bc-0ded-41ae-b63b-54811803f379.png",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "nodeId": "2:39",
+      "url": "https://www.figma.com/api/mcp/asset/f8a492d5-474e-4de2-b433-2415bc980916.png",
+      "generated": "2026-12-01"
+    }
+  },
+  "soft": {
+    "siero-ialuronico-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1763752521,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "siero-ialuronico-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1763753482,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "crema-viso-rosa-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1972353293,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "crema-viso-rosa-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1972354254,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "olio-struccante-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1376978835,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "olio-struccante-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1376979796,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "maschera-argilla-rosa-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3332619150,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "maschera-argilla-rosa-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3332620111,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "olio-corpo-salvia-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3716583593,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "olio-corpo-salvia-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3716584554,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "scrub-zucchero-lavanda-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3587535380,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "scrub-zucchero-lavanda-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3587536341,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "crema-mani-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1919247093,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "crema-mani-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1919248054,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "burro-corpo-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1416986907,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "burro-corpo-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1416987868,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "candela-calma-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1990409730,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "candela-calma-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1990410691,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "spazzola-massaggio-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4196364361,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "spazzola-massaggio-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4196365322,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "rullo-quarzo-rosa-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3637706900,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "rullo-quarzo-rosa-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3637707861,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tisana-serale-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1558131352,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tisana-serale-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1558132313,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "hero-desktop": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4251767305,
+      "attempt": 1,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 101455256,
+      "attempt": 0,
+      "size": "1088x1920",
+      "generated": "2026-12-01"
+    },
+    "carousel-viso": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4097440287,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-corpo": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2954839255,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-rituali": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3620265464,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2383519943,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2383520904,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2383521865,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3825739637,
+      "attempt": 0,
+      "size": "1600x1200",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2950244920,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2069655572,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2597126773,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1599426773,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2030557530,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    }
+  },
+  "editorial": {
+    "cappotto-cammello-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2740107693,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "cappotto-cammello-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2740108654,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "camicia-popeline-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1627847688,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "camicia-popeline-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1627848649,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "pantaloni-lino-oliva-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3424703105,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "pantaloni-lino-oliva-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3424704066,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "maglia-cashmere-terracotta-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 420016364,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "maglia-cashmere-terracotta-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 420017325,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "borsa-secchiello-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 110733547,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "borsa-secchiello-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 110734508,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "mocassini-pelle-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3692606941,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "mocassini-pelle-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3692607902,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "foulard-seta-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1054071597,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "foulard-seta-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1054072558,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "occhiali-acetato-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 38332608,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "occhiali-acetato-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 38333569,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "vaso-scultoreo-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3397362952,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "vaso-scultoreo-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3397363913,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lampada-travertino-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2038448081,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lampada-travertino-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2038449042,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "libro-stanze-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2462738360,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "libro-stanze-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2462739321,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "portacandele-ottone-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2122552464,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "portacandele-ottone-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2122553425,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "hero-desktop": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4121826618,
+      "attempt": 1,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2314020935,
+      "attempt": 0,
+      "size": "1088x1920",
+      "generated": "2026-12-01"
+    },
+    "carousel-abbigliamento": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1714191119,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-accessori": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1059904645,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-oggetti": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 602165046,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 170271414,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 170272375,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 170273336,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4092545636,
+      "attempt": 0,
+      "size": "1600x1200",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 736996391,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3765488261,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1299654052,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 32478086,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 463608843,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    }
+  },
+  "retro": {
+    "cuffie-wireless-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2341816874,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "cuffie-wireless-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2341817835,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "speaker-led-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3850545194,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "speaker-led-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3850546155,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "auricolari-trasparenti-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2210118946,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "auricolari-trasparenti-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2210119907,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "microfono-usb-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3610523442,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "microfono-usb-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3610524403,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tastiera-meccanica-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 127506923,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tastiera-meccanica-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 127507884,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "mouse-ultraleggero-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 297490371,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "mouse-ultraleggero-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 297491331,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "controller-trasparente-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1088947895,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "controller-trasparente-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1088948856,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tappetino-xxl-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 280468954,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "tappetino-xxl-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 280469915,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lampada-neon-onda-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2024067673,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lampada-neon-onda-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2024068634,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "barre-luminose-rgb-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 693655996,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "barre-luminose-rgb-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 693656957,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "proiettore-cielo-stellato-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2989067556,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "proiettore-cielo-stellato-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2989068517,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "striscia-led-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2689367579,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "striscia-led-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2689368540,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "hero-desktop": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 501565186,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "hero-mobile": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4136900959,
+      "attempt": 1,
+      "size": "1088x1920",
+      "generated": "2026-12-01"
+    },
+    "carousel-audio": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 871794914,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-gaming": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2810247941,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "carousel-luci": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3529599941,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "new-1": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1992388877,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-2": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1992389838,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "new-3": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1992390799,
+      "attempt": 0,
+      "size": "1920x1088",
+      "generated": "2026-12-01"
+    },
+    "shop-the-look": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 3533590971,
+      "attempt": 0,
+      "size": "1600x1200",
+      "generated": "2026-12-01"
+    },
+    "story": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 2559113854,
+      "attempt": 0,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-primavera": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1568915854,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-estate": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 1015132988,
+      "attempt": 2,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-autunno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 4097226959,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    },
+    "lookbook-inverno": {
+      "source": "comfyui",
+      "model": "z-image-turbo",
+      "seed": 233390420,
+      "attempt": 1,
+      "size": "1024x1280",
+      "generated": "2026-12-01"
+    }
+  }
+}
