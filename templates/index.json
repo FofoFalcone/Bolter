@@ -53,7 +53,7 @@
           "settings": {
             "image": "shopify://shop_images/carousel-lumen.png",
             "caption": "I nostri migliori prodotti",
-            "link": "shopify://collections/hydrogen",
+            "link": "shopify://collections/kit",
             "link_label": "Discover"
           }
         },
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "hydrogen",
+            "collection": "kit",
             "limit": 8,
             "show_view_all": true
           }
@@ -191,7 +191,7 @@
             "heading": "Lumen",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/hydrogen",
+            "link": "shopify://collections/kit",
             "content_position": "bottom_start",
             "wide": true
           }
