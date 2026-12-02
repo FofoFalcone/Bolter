@@ -132,6 +132,27 @@
           "input_foreground": "#ffffff",
           "input_border": "#6e747c"
         }
+      },
+      "scheme-f24762ef-d34a-4790-8512-5740bb82b66a": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "foreground": "#1A1D21",
+          "headings": "#1A1D21",
+          "border": "#e3e4e6",
+          "primary": "#a84300",
+          "primary_foreground": "#ffffff",
+          "secondary": "#ffffff",
+          "secondary_foreground": "#1a1d21",
+          "secondary_border": "#7d828a",
+          "card": "#ffffff",
+          "card_foreground": "#1a1d21",
+          "badge_sale": "#f66200",
+          "badge_sale_foreground": "#0e1013",
+          "input": "#ffffff",
+          "input_foreground": "#1a1d21",
+          "input_border": "#7d828a"
+        }
       }
     }
   },
