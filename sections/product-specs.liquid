@@ -1,7 +1,7 @@
 {%- comment -%}
   Specifiche a gruppi (blocchi "Gruppo" e "Specifica"): nel template prodotto i valori si collegano ai metafield con
   le fonti dinamiche, e le righe senza valore non si stampano (nell'editor restano, con un trattino, per poterle
-  selezionare). Oltre "Righe visibili" il resto compare con "Mostra tutte" (product-specs.js); senza JS si vede tutto.
+  selezionare). Righe in snippets/product-spec-row.liquid. Oltre "Righe visibili" il resto compare con "Mostra tutte" (product-specs.js); senza JS si vede tutto.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 
@@ -19,59 +19,49 @@
 -%}
 
 {%- comment -%} Un gruppo si stampa quando inizia il successivo (o alla fine), solo se ha righe {%- endcomment -%}
-{%- for block in section.blocks -%}
-  {%- if block.type == 'group' -%}
-    {%- if group_rows != blank -%}
-      {%- capture group_html -%}
-        {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
-      {%- endcapture -%}
-      {%- assign groups_html = groups_html | append: group_html -%}
-    {%- endif -%}
-    {%- liquid
-      assign group_heading = block.settings.heading
-      assign group_attributes = block.shopify_attributes
-      assign group_rows = ''
-    -%}
-  {%- else -%}
-    {%- liquid
-      assign value = block.settings.value
-      assign show_row = false
-      if block.settings.label != blank and value != blank
-        assign show_row = true
-      elsif editor
-        assign show_row = true
-      endif
-    -%}
-    {%- if show_row -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'group' -%}
+      {%- if group_rows != blank -%}
+        {%- capture group_html -%}
+          {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
+        {%- endcapture -%}
+        {%- assign groups_html = groups_html | append: group_html -%}
+      {%- endif -%}
       {%- liquid
-        assign row_count = row_count | plus: 1
-        assign extra = false
-        if visible_rows > 0 and row_count > visible_rows
-          assign extra = true
+        assign group_heading = block.settings.heading
+        assign group_attributes = block.shopify_attributes
+        assign group_rows = ''
+      -%}
+    {%- else -%}
+      {%- liquid
+        assign value = block.settings.value
+        assign show_row = false
+        if block.settings.label != blank and value != blank
+          assign show_row = true
+        elsif editor
+          assign show_row = true
         endif
       -%}
-      {%- capture row_html -%}
-        <div
-          class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-border py-3{% if extra %} js:hidden group-data-expanded/specs:grid{% endif %}"
-          {% if extra %}
-            data-spec-extra
-          {% endif %}
-          {{ block.shopify_attributes }}
-        >
-          <dt class="text-body-sm text-muted">{{ block.settings.label | escape }}</dt>
-          <dd class="text-body-sm font-semibold text-pretty text-foreground">
-            {%- if value != blank -%}
-              {{ value }}
-            {%- else -%}
-              <span class="font-normal text-muted">{{ 'sections.product_specs.empty_value' | t }}</span>
-            {%- endif -%}
-          </dd>
-        </div>
-      {%- endcapture -%}
-      {%- assign group_rows = group_rows | append: row_html -%}
+      {%- if show_row -%}
+        {%- liquid
+          assign row_count = row_count | plus: 1
+          assign extra = false
+          if visible_rows > 0 and row_count > visible_rows
+            assign extra = true
+          endif
+        -%}
+        {%- capture row_html -%}
+          {% render 'product-spec-row',
+            label: block.settings.label,
+            value: value,
+            extra: extra,
+            attributes: block.shopify_attributes
+          %}
+        {%- endcapture -%}
+        {%- assign group_rows = group_rows | append: row_html -%}
+      {%- endif -%}
     {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
+  {%- endfor -%}
 {%- if group_rows != blank -%}
   {%- capture group_html -%}
     {% render 'product-specs-group', heading: group_heading, rows: group_rows, attributes: group_attributes %}
