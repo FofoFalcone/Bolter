@@ -82,7 +82,7 @@
             {%- if compact -%}
               <p class="text-body font-semibold text-balance">{{ s.heading | escape }}</p>
             {%- else -%}
-              <h2 class="text-heading text-balance md:text-title-page">{{ s.heading | escape }}</h2>
+              <h2 class="text-heading text-balance md:text-title-page{% if s.style == 'primary' %} text-primary-foreground{% endif %}">{{ s.heading | escape }}</h2>
             {%- endif -%}
           {%- endif -%}
           {%- if s.text != blank -%}
