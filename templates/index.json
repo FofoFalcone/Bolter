@@ -325,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "filamento",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "resine",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "kit",
             "label": ""
           }
         }
