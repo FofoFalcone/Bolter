@@ -14,6 +14,8 @@
 {% elsif path == "/frontend/entrypoints/before-after.js" or path == "before-after.js" %}
   <script src="{{ 'before-after.BboWc3N3.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'touch-fling.IMewTlWL.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+{% elsif path == "/frontend/entrypoints/bento-grid.js" or path == "bento-grid.js" %}
+  <script src="{{ 'bento-grid.DbRb_NvP.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/carousel-effects.js" or path == "carousel-effects.js" %}
   <script src="{{ 'carousel-effects.DEJKmIh5.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'animate-style.BKJI-AkA.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
@@ -93,6 +95,8 @@
   <link rel="modulepreload" href="{{ 'es.VTyj0mUe.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
 {% elsif path == "/frontend/entrypoints/media-accordion.js" or path == "media-accordion.js" %}
   <script src="{{ 'media-accordion.h5GyyGgy.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/media-tabs.js" or path == "media-tabs.js" %}
+  <script src="{{ 'media-tabs.DipeSeop.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/page-index.js" or path == "page-index.js" %}
   <script src="{{ 'page-index.BOPkrE7V.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'reduced-motion.D-yGS_MW.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
@@ -165,7 +169,7 @@
 {% elsif path == "/frontend/entrypoints/style-shadow-hard.css" or path == "style-shadow-hard.css" %}
   {{ 'style-shadow-hard.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/entrypoints/theme.css" or path == "theme.css" %}
-  {{ 'theme.D3IiDGCZ.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
+  {{ 'theme.Bi3oOCxM.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/entrypoints/theme.js" or path == "theme.js" %}
   <script src="{{ 'theme.BIkI2RId.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'deferred-scripts.Dec3Z5pE.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">

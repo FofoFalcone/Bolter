@@ -46,6 +46,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "heroicons": "^2.2.0",
+    "lightningcss": "^1.32.0",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.5",
     "vite-plugin-shopify": "^5.0.0"
