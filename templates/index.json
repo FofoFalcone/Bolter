@@ -53,7 +53,7 @@
           "settings": {
             "image": "shopify://shop_images/carousel-lumen.png",
             "caption": "I nostri migliori prodotti",
-            "link": "shopify://collections/hydrogen",
+            "link": "shopify://collections/kit",
             "link_label": "Discover"
           }
         },
@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "list",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "hydrogen",
+            "collection": "kit",
             "limit": 8,
             "show_view_all": true
           }
@@ -191,7 +191,7 @@
             "heading": "Lumen",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/hydrogen",
+            "link": "shopify://collections/kit",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -251,12 +251,13 @@
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_349a8a08-35b1-4781-977e-6773a3108985.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Stampanti 3D a resina",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/stampanti-3d-a-resina",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Stampanti 3D FDM",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/stampanti-3d-fdm",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/be8f5bf8-5f69-4a32-ade0-7dccf9417525.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Kit STEM",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/kit-stem",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -313,7 +316,7 @@
         "effect": "none",
         "autoplay": false,
         "autoplay_interval": 5,
-        "color_scheme": ""
+        "color_scheme": "scheme-3"
       }
     },
     "collections": {
@@ -322,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "filamento",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "resine",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "kit",
             "label": ""
           }
         }
@@ -540,6 +543,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-primavera_c1395c40-c7f9-4f2c-bc26-d47e5b60679e.png",
             "label": "01",
             "title": "Primavera",
             "link": ""
@@ -548,6 +552,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-estate_5db69710-e6fe-4eb6-96c4-13c6073714c4.png",
             "label": "02",
             "title": "Estate",
             "link": ""
@@ -556,6 +561,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-autunno_dbb1c486-11e3-41bc-a20b-8d5906019efe.png",
             "label": "03",
             "title": "Autunno",
             "link": ""
@@ -564,6 +570,7 @@
         "slide_4": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-inverno_41a2f4b1-f92e-4c10-ac08-258e6fe2bc3a.png",
             "label": "04",
             "title": "Inverno",
             "link": ""
@@ -580,7 +587,7 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
