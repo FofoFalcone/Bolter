@@ -251,12 +251,13 @@
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_349a8a08-35b1-4781-977e-6773a3108985.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Stampanti 3D a resina",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/stampanti-3d-a-resina",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Stampanti 3D FDM",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/stampanti-3d-fdm",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/be8f5bf8-5f69-4a32-ade0-7dccf9417525.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Kit STEM",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/kit-stem",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -313,7 +316,7 @@
         "effect": "none",
         "autoplay": false,
         "autoplay_interval": 5,
-        "color_scheme": ""
+        "color_scheme": "scheme-3"
       }
     },
     "collections": {
