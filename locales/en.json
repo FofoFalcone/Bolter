@@ -382,8 +382,14 @@
       "show_less": "Show less",
       "empty_value": "No value for this product"
     },
+    "media_tabs": {
+      "label": "Featured content",
+      "pause": "Pause automatic rotation",
+      "play": "Resume automatic rotation"
+    },
     "whats_in_box": {
-      "quantity": "Quantity:"
+      "quantity": "Quantity:",
+      "empty_editor": "No items: pick entries (box_item metaobjects) or connect a product metafield. The section is hidden in the store."
     },
     "product_recommendations": {
       "related_heading": "You may also like",
@@ -452,6 +458,8 @@
       "editor_empty": "Choose a video uploaded to Shopify or paste a YouTube or Vimeo link: without a video the section doesn't appear in the store."
     },
     "testimonials": {
+      "read_article": "Read the article",
+      "empty_editor": "No testimonials: pick entries (testimonial metaobjects) or connect a product metafield. The section is hidden in the store.",
       "list_label": "Testimonials",
       "rating": "Rating: {{ rating }} out of {{ max }}",
       "purchased": "Purchased"

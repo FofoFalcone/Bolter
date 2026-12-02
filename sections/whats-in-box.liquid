@@ -1,7 +1,9 @@
 {%- comment -%}
   Nella confezione: griglia dei pezzi inclusi (blocchi con immagine, nome, quantità), con una foto d'insieme
   facoltativa a lato da 990px. Immagini contenute (object-contain) su fondo tenue: i pezzi sono foto scontornate.
-  Nel template prodotto nome, quantità e immagine si possono collegare ai metafield.
+  Pezzi da blocchi o da metaobject "box_item" (impostazione entries: nel template prodotto si collega a un metafield
+  elenco di metaobject, così ogni prodotto mostra i suoi; senza pezzi la section non compare). Tessera in
+  snippets/box-item.liquid.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 
@@ -25,15 +27,28 @@
     assign item_sizes = '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 4rem) / ' | append: columns | append: '), (min-width: 750px) calc((100vw - 4rem) / ' | append: columns_md | append: '), 50vw'
   endif
 
+  assign use_entries = false
   assign item_count = 0
-  for block in section.blocks
-    if block.settings.title != blank or block.settings.image != blank or request.design_mode
-      assign item_count = item_count | plus: 1
-    endif
-  endfor
+  if s.source == 'metaobjects'
+    assign use_entries = true
+    assign item_count = s.entries | size
+  else
+    for block in section.blocks
+      if block.settings.title != blank or block.settings.image != blank or request.design_mode
+        assign item_count = item_count | plus: 1
+      endif
+    endfor
+  endif
 -%}
 
-{%- if item_count > 0 -%}
+{%- comment -%} Avviso vuoto solo con i metaobject, nell'editor {%- endcomment -%}
+{%- if item_count == 0 and use_entries and request.design_mode -%}
+  <div class="page-width py-8 md:py-16">
+    <p class="rounded-lg border border-dashed border-border-strong px-6 py-8 text-center text-body text-foreground/80">
+      {{- 'sections.whats_in_box.empty_editor' | t -}}
+    </p>
+  </div>
+{%- elsif item_count > 0 -%}
   <div class="page-width py-8 md:py-16">
     {% render 'section-header',
       heading: s.heading,
@@ -64,43 +79,26 @@
           data-animate-stagger="fade-up"
         {% endunless %}
       >
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign b = block.settings
-            assign show_item = false
-            if b.title != blank or b.image != blank or request.design_mode
-              assign show_item = true
-            endif
-          -%}
-          {%- if show_item -%}
-            <li class="flex flex-col gap-3" {{ block.shopify_attributes }}>
-              <div class="{% if b.image != blank %}media-loading {% endif %}relative aspect-square overflow-hidden rounded-lg bg-surface">
-                {%- if b.image != blank -%}
-                  {{
-                    b.image
-                    | image_url: width: 800
-                    | image_tag:
-                      loading: 'lazy',
-                      widths: '200, 300, 400, 600, 800',
-                      sizes: item_sizes,
-                      class: 'size-full object-contain p-4 md:p-6'
-                  }}
-                {%- elsif request.design_mode -%}
-                  {{ 'product-1' | placeholder_svg_tag: 'size-full fill-subtle' }}
-                {%- endif -%}
-                {%- if b.quantity != blank -%}
-                  <span class="absolute end-2 top-2 rounded-button bg-background px-2 py-0.5 text-body-sm font-semibold text-foreground tabular-nums shadow-100">
-                    <span class="sr-only">{{ 'sections.whats_in_box.quantity' | t }}</span>
-                    {{- b.quantity | escape -}}
-                  </span>
-                {%- endif -%}
-              </div>
-              {%- if b.title != blank -%}
-                <p class="text-body-sm font-semibold text-pretty text-foreground">{{ b.title | escape }}</p>
-              {%- endif -%}
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- if use_entries -%}
+          {%- comment -%} Campi con .value; immagine da un campo file: media_image → preview_image {%- endcomment -%}
+          {%- for entry in s.entries -%}
+            {%- assign entry_image = entry.image.value.preview_image | default: entry.image.value -%}
+            {% render 'box-item', title: entry.title.value, image: entry_image, quantity: entry.quantity.value, sizes: item_sizes %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- if b.title != blank or b.image != blank or request.design_mode -%}
+              {% render 'box-item',
+                title: b.title,
+                image: b.image,
+                quantity: b.quantity,
+                sizes: item_sizes,
+                attributes: block.shopify_attributes
+              %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
       </ul>
     </div>
   </div>
@@ -134,6 +132,30 @@
       "id": "image",
       "label": "t:sections.whats_in_box.settings.image.label",
       "info": "t:sections.whats_in_box.settings.image.info"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:sections.whats_in_box.settings.source.label",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "t:sections.whats_in_box.settings.source.options.blocks"
+        },
+        {
+          "value": "metaobjects",
+          "label": "t:sections.whats_in_box.settings.source.options.metaobjects"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "entries",
+      "label": "t:sections.whats_in_box.settings.entries.label",
+      "info": "t:sections.whats_in_box.settings.entries.info",
+      "metaobject_type": "box_item",
+      "limit": 30
     },
     {
       "type": "range",
