@@ -5,7 +5,19 @@
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'inline-css', entry: 'scroll-gallery.css' %}
-{%- assign scroll_region_label = 'accessibility.scroll_region' | t -%}
+{%- liquid
+  assign scroll_region_label = 'accessibility.scroll_region' | t
+  # Colori fissi sopra la foto salvo scelta del merchant: con i colori delle card il contrasto dipende dallo schema.
+  if section.settings.overlay_colors == 'card'
+    assign card_tone = 'card-colors text-foreground'
+    assign veil_class = 'from-background/75'
+    assign title_class = 'text-headings'
+  else
+    assign card_tone = 'text-white'
+    assign veil_class = 'from-black/75'
+    assign title_class = 'text-white'
+  endif
+-%}
 
 {%- comment -%}
   md:js-motion: = modalità fissa: stessa condizione di PINNED_QUERY nel JS, tenerle allineate.
@@ -31,7 +43,7 @@
           {%- for block in section.blocks -%}
             <li class="scroll-gallery__item shrink-0 basis-(--card-width) snap-center" {{ block.shopify_attributes }}>
               {%- capture card_class -%}
-                group relative block h-(--card-height) overflow-hidden rounded-lg bg-surface text-white focus-visible:outline-3 focus-visible:outline-offset-3
+                group relative block h-(--card-height) overflow-hidden rounded-lg bg-surface {{ card_tone }} focus-visible:outline-3 focus-visible:outline-offset-3
               {%- endcapture -%}
               {%- if block.settings.link != blank -%}
                 <a class="{{ card_class }}" href="{{ block.settings.link }}">
@@ -66,12 +78,12 @@
               {%- endif -%}
 
               {%- if block.settings.label != blank or block.settings.title != blank -%}
-                <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-linear-to-t from-black/75 from-50% to-transparent px-6 pt-12 pb-6">
+                <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-linear-to-t {{ veil_class }} from-50% to-transparent px-6 pt-12 pb-6">
                   {%- if block.settings.label != blank -%}
                     <span class="text-body-sm font-semibold">{{ block.settings.label | escape }}</span>
                   {%- endif -%}
                   {%- if block.settings.title != blank -%}
-                    <h3 class="text-heading">{{ block.settings.title | escape }}</h3>
+                    <h3 class="text-heading {{ title_class }}">{{ block.settings.title | escape }}</h3>
                   {%- endif -%}
                 </div>
               {%- endif -%}
@@ -140,6 +152,23 @@
       "label": "t:sections.scroll_gallery.settings.color_scheme.label",
       "info": "t:sections.scroll_gallery.settings.color_scheme.info",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "overlay_colors",
+      "label": "t:sections.scroll_gallery.settings.overlay_colors.label",
+      "info": "t:sections.scroll_gallery.settings.overlay_colors.info",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:sections.scroll_gallery.settings.overlay_colors.options.fixed"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.scroll_gallery.settings.overlay_colors.options.card"
+        }
+      ],
+      "default": "fixed"
     }
   ],
   "blocks": [
