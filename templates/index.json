@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "list",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
