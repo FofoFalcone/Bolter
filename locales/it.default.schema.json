@@ -412,6 +412,14 @@
         "color_scheme": {
           "label": "Schema di colori",
           "info": "Gli schemi si modificano in Impostazioni tema → Colori."
+        },
+        "overlay_colors": {
+          "label": "Colori del testo sulle foto",
+          "info": "Con i colori delle card la sfumatura e il testo usano Card e Testo della card dello schema: scegli colori con un buon contrasto (almeno 4,5:1).",
+          "options": {
+            "fixed": "Bianco su sfumatura scura",
+            "card": "Colori delle card dello schema"
+          }
         }
       },
       "blocks": {
@@ -2619,8 +2627,10 @@
               "label": "Colore del testo sull'immagine",
               "options": {
                 "light": "Bianco",
-                "dark": "Nero"
-              }
+                "dark": "Nero",
+                "card": "Colori delle card dello schema"
+              },
+              "info": "Con i colori delle card velo e testo usano Card e Testo della card dello schema della section: scegli colori con un buon contrasto (almeno 4,5:1) e un velo sufficiente."
             },
             "heading": {
               "label": "Titolo",
@@ -3590,6 +3600,14 @@
         },
         "color_scheme": {
           "label": "Schema di colori"
+        },
+        "media_colors": {
+          "label": "Colori del testo su foto e video",
+          "info": "Con i colori delle card la sfumatura e il testo usano Card e Testo della card dello schema: scegli colori con un buon contrasto (almeno 4,5:1).",
+          "options": {
+            "fixed": "Bianco su sfumatura scura",
+            "card": "Colori delle card dello schema"
+          }
         }
       },
       "blocks": {

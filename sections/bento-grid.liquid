@@ -48,6 +48,19 @@
     assign content_class = 'justify-end items-start text-start'
     assign veil_class = 'bg-linear-to-t'
   endif
+
+  # Tessere con media: colori fissi, o quelli delle card se il merchant li sceglie (contrasto a carico dello schema)
+  if s.media_colors == 'card'
+    assign media_tile_class = 'card-colors bg-surface text-foreground'
+    assign veil_class = veil_class | append: ' from-background/60'
+    assign media_heading_class = 'text-headings'
+    assign media_outline_class = 'focus-visible:after:outline-primary'
+  else
+    assign media_tile_class = 'bg-surface text-white'
+    assign veil_class = veil_class | append: ' from-black/60'
+    assign media_heading_class = 'text-white'
+    assign media_outline_class = 'focus-visible:after:outline-white'
+  endif
 -%}
 
 <bento-grid class="block page-width py-8 md:py-16">
@@ -88,7 +101,7 @@
           endif
         -%}
         <li
-          class="group/tile relative isolate col-span-(--span-sm) row-span-1 flex min-h-48 overflow-hidden rounded-lg lg:col-span-(--span) lg:row-span-(--rows){% if has_media %} bg-surface text-white{% else %} card-colors card-border bg-background text-foreground{% endif %}"
+          class="group/tile relative isolate col-span-(--span-sm) row-span-1 flex min-h-48 overflow-hidden rounded-lg lg:col-span-(--span) lg:row-span-(--rows){% if has_media %} {{ media_tile_class }}{% else %} card-colors card-border bg-background text-foreground{% endif %}"
           style="--span: {{ span }}; --rows: {{ row_span }}; --span-sm: {{ span_sm }};"
           data-bento-tile
           {{ block.shopify_attributes }}
@@ -129,14 +142,14 @@
             {{ 'lifestyle-2' | placeholder_svg_tag: 'absolute inset-0 -z-10 size-full fill-subtle' }}
           {%- endif -%}
           {%- if has_media and b.title != blank or has_media and b.text != blank -%}
-            <span class="absolute inset-0 -z-10 {{ veil_class }} from-black/60 to-transparent to-60%" aria-hidden="true"></span>
+            <span class="absolute inset-0 -z-10 {{ veil_class }} to-transparent to-60%" aria-hidden="true"></span>
           {%- endif -%}
 
           <div class="@container/tile flex w-full flex-col gap-2 p-5 md:p-6 {{ content_class }}">
             {%- if b.title != blank -%}
-              <h3 class="max-w-xl text-subheading font-semibold text-balance @md/tile:text-heading{% if has_media %} text-white{% else %} text-headings{% endif %}">
+              <h3 class="max-w-xl text-subheading font-semibold text-balance @md/tile:text-heading{% if has_media %} {{ media_heading_class }}{% else %} text-headings{% endif %}">
                 {%- if has_link -%}
-                  <a href="{{ b.link }}" class="after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 {% if has_media %}focus-visible:after:outline-white{% else %}focus-visible:after:outline-primary{% endif %}">
+                  <a href="{{ b.link }}" class="after:absolute after:inset-0 after:z-10 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 {% if has_media %}{{ media_outline_class }}{% else %}focus-visible:after:outline-primary{% endif %}">
                     {{- b.title | escape -}}
                   </a>
                 {%- else -%}
@@ -258,6 +271,23 @@
       "id": "color_scheme",
       "label": "t:sections.bento_grid.settings.color_scheme.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "media_colors",
+      "label": "t:sections.bento_grid.settings.media_colors.label",
+      "info": "t:sections.bento_grid.settings.media_colors.info",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:sections.bento_grid.settings.media_colors.options.fixed"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.bento_grid.settings.media_colors.options.card"
+        }
+      ],
+      "default": "fixed"
     }
   ],
   "blocks": [
