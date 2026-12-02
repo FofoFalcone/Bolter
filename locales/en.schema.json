@@ -602,6 +602,14 @@
           "label": "Show progress bar",
           "info": "Visible on desktop while the gallery scrolls."
         },
+        "overlay_colors": {
+          "label": "Text colors on photos",
+          "info": "With card colors, the gradient and text use the scheme's Card and Card text colors: pick colors with good contrast (at least 4.5:1).",
+          "options": {
+            "fixed": "White on dark gradient",
+            "card": "Scheme card colors"
+          }
+        },
         "header_1": {
           "content": "Colors"
         },
@@ -2628,8 +2636,10 @@
               "label": "Text color on the image",
               "options": {
                 "light": "White",
-                "dark": "Black"
-              }
+                "dark": "Black",
+                "card": "Scheme card colors"
+              },
+              "info": "With card colors, the overlay and text use the section scheme's Card and Card text colors: pick colors with good contrast (at least 4.5:1) and a strong enough overlay."
             },
             "heading": {
               "label": "Heading",
@@ -3599,6 +3609,14 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "media_colors": {
+          "label": "Text colors on photos and videos",
+          "info": "With card colors, the gradient and text use the scheme's Card and Card text colors: pick colors with good contrast (at least 4.5:1).",
+          "options": {
+            "fixed": "White on dark gradient",
+            "card": "Scheme card colors"
+          }
         }
       },
       "blocks": {

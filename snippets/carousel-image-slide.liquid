@@ -20,11 +20,21 @@
   if b.image != blank
     assign has_image = true
   endif
+  assign card_class = ''
+  assign heading_class = ''
   if has_image and b.text_tone == 'dark'
     assign tone_class = 'text-black'
     assign veil_class = 'bg-white'
     assign button_class = 'button-primary'
     assign outline_class = 'focus-visible:outline-black'
+  elsif has_image and b.text_tone == 'card'
+    # Velo nel colore della card: il contrasto con la foto dipende dallo schema scelto dal merchant
+    assign card_class = 'card-colors'
+    assign tone_class = 'text-foreground'
+    assign heading_class = 'text-headings'
+    assign veil_class = 'bg-background'
+    assign button_class = 'button-primary'
+    assign outline_class = 'focus-visible:outline-primary'
   elsif has_image
     assign tone_class = 'text-white'
     assign veil_class = 'bg-black'
@@ -35,6 +45,10 @@
     assign veil_class = ''
     assign button_class = 'button-primary'
     assign outline_class = 'focus-visible:outline-primary'
+  endif
+  # La regola base dei titoli vince sul colore ereditato: sopra la foto va ripetuto sull'h3
+  if has_image and heading_class == blank
+    assign heading_class = tone_class
   endif
 
   case b.content_position
@@ -82,7 +96,7 @@
   class="{{ slide_class }}{% if is_wide %} md:w-[calc(2_*_var(--carousel-slide)_+_var(--carousel-gap))]{% endif %}"
   {{ block.shopify_attributes }}
 >
-  <div class="group/slide{% if has_image %} media-loading{% endif %} relative grid h-full grid-cols-1 overflow-hidden rounded-lg bg-surface" data-carousel-image>
+  <div class="group/slide{% if has_image %} media-loading{% endif %} {{ card_class }} relative grid h-full grid-cols-1 overflow-hidden rounded-lg bg-surface" data-carousel-image>
     <span class="col-start-1 row-start-1 block w-(--carousel-slide) {{ ratio_class }}" aria-hidden="true"></span>
     {%- if has_image -%}
       {%- capture slide_image -%}
@@ -116,7 +130,7 @@
       <div class="@container/slide z-10 col-start-1 row-start-1 grid">
         <div class="flex min-w-0 flex-col gap-3 p-6 @md/slide:p-8 {{ position_class }} {{ tone_class }}">
           {%- if b.heading != blank -%}
-            <h3 class="max-w-2xl text-heading text-balance @md/slide:text-title-page">{{ b.heading | escape }}</h3>
+            <h3 class="max-w-2xl text-heading text-balance @md/slide:text-title-page {{ heading_class }}">{{ b.heading | escape }}</h3>
           {%- endif -%}
           {%- if b.text != blank -%}
             <p class="max-w-2xl text-body text-pretty">{{ b.text }}</p>
