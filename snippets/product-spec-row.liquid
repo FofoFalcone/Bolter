@@ -1,0 +1,23 @@
+{%- comment -%}
+  Riga di specifica (sections/product-specs.liquid), uguale per blocchi e metaobject "spec". Valore già in HTML
+  (inline_richtext del blocco o testo del metaobject); vuoto = trattino con avviso, solo nell'editor.
+  Parametri: label, value, extra (oltre le righe visibili: nascosta fino a "Mostra tutte"), attributes.
+
+  Uso: {% render 'product-spec-row', label: block.settings.label, value: block.settings.value, extra: extra %}
+{%- endcomment -%}
+<div
+  class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-border py-3{% if extra %} js:hidden group-data-expanded/specs:grid{% endif %}"
+  {% if extra %}
+    data-spec-extra
+  {% endif %}
+  {{ attributes }}
+>
+  <dt class="text-body-sm text-muted">{{ label | escape }}</dt>
+  <dd class="text-body-sm font-semibold text-pretty text-foreground">
+    {%- if value != blank -%}
+      {{ value }}
+    {%- else -%}
+      <span class="font-normal text-muted">{{ 'sections.product_specs.empty_value' | t }}</span>
+    {%- endif -%}
+  </dd>
+</div>

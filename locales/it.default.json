@@ -382,8 +382,14 @@
       "show_less": "Mostra meno",
       "empty_value": "Nessun valore per questo prodotto"
     },
+    "media_tabs": {
+      "label": "Contenuti in evidenza",
+      "pause": "Metti in pausa lo scorrimento automatico",
+      "play": "Riprendi lo scorrimento automatico"
+    },
     "whats_in_box": {
-      "quantity": "Quantità:"
+      "quantity": "Quantità:",
+      "empty_editor": "Nessun pezzo: scegli le voci (metaobject box_item) o collega un metafield del prodotto. Nel negozio la section non compare."
     },
     "product_recommendations": {
       "related_heading": "Ti potrebbe piacere",
@@ -452,6 +458,8 @@
       "editor_empty": "Scegli un video caricato su Shopify o incolla un link YouTube o Vimeo: senza video la section non compare nel negozio."
     },
     "testimonials": {
+      "read_article": "Leggi l'articolo",
+      "empty_editor": "Nessuna testimonianza: scegli le voci (metaobject testimonial) o collega un metafield del prodotto. Nel negozio la section non compare.",
       "list_label": "Testimonianze",
       "rating": "Valutazione: {{ rating }} su {{ max }}",
       "purchased": "Ha acquistato"

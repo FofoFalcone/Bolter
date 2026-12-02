@@ -120,16 +120,33 @@
             </span>
           {%- endif -%}
 
-          {%- if b.title != blank -%}
-            <{{ title_tag }} class="text-subheading font-semibold text-balance text-headings">
-              {{- b.title | escape -}}
-            </{{ title_tag }}>
-          {%- endif -%}
+          {%- if s.text_display == 'expandable' and b.title != blank and b.text != blank -%}
+            {%- comment -%} Testo da aprire con "+": <details> nativo, funziona senza JS e con la ricerca nella pagina {%- endcomment -%}
+            <details class="group/more w-full text-start">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <{{ title_tag }} class="text-subheading font-semibold text-balance text-headings">
+                  {{- b.title | escape -}}
+                </{{ title_tag }}>
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-round border border-border-strong text-foreground transition-[rotate,background-color] duration-200 ease-theme group-hover/more:bg-foreground/5 group-open/more:rotate-45 motion-reduce:transition-none" aria-hidden="true">
+                  {% render 'icon', name: 'plus', size: 20 %}
+                </span>
+              </summary>
+              <div class="prose prose-theme max-w-none pt-3 text-body text-pretty text-foreground/80">
+                {{ b.text }}
+              </div>
+            </details>
+          {%- else -%}
+            {%- if b.title != blank -%}
+              <{{ title_tag }} class="text-subheading font-semibold text-balance text-headings">
+                {{- b.title | escape -}}
+              </{{ title_tag }}>
+            {%- endif -%}
 
-          {%- if b.text != blank -%}
-            <div class="prose prose-theme max-w-none text-body text-pretty text-foreground/80">
-              {{ b.text }}
-            </div>
+            {%- if b.text != blank -%}
+              <div class="prose prose-theme max-w-none text-body text-pretty text-foreground/80">
+                {{ b.text }}
+              </div>
+            {%- endif -%}
           {%- endif -%}
 
           {%- if b.link_label != blank and b.link != blank -%}
@@ -259,6 +276,23 @@
         }
       ],
       "default": "plain"
+    },
+    {
+      "type": "select",
+      "id": "text_display",
+      "label": "t:sections.columns.settings.text_display.label",
+      "info": "t:sections.columns.settings.text_display.info",
+      "options": [
+        {
+          "value": "visible",
+          "label": "t:sections.columns.settings.text_display.options.visible"
+        },
+        {
+          "value": "expandable",
+          "label": "t:sections.columns.settings.text_display.options.expandable"
+        }
+      ],
+      "default": "visible"
     },
     {
       "type": "select",
