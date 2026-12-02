@@ -1,0 +1,41 @@
+{%- comment -%}
+  Pezzo incluso (sections/whats-in-box.liquid), uguale per blocchi e metaobject "box_item". Una quantità solo
+  numerica diventa "×N". Senza immagine fuori dall'editor resta la tessera vuota, senza riflesso di caricamento.
+  Parametri: title, image, quantity, sizes, attributes.
+
+  Uso: {% render 'box-item', title: b.title, image: b.image, quantity: b.quantity, sizes: item_sizes %}
+{%- endcomment -%}
+{%- liquid
+  assign quantity_text = quantity | append: ''
+  assign quantity_number = quantity_text | plus: 0
+  assign quantity_check = quantity_number | append: ''
+  if quantity_number > 0 and quantity_check == quantity_text
+    assign quantity_text = '×' | append: quantity_text
+  endif
+-%}
+<li class="flex flex-col gap-3" {{ attributes }}>
+  <div class="{% if image != blank %}media-loading {% endif %}relative aspect-square overflow-hidden rounded-lg bg-surface">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 800
+        | image_tag:
+          loading: 'lazy',
+          widths: '200, 300, 400, 600, 800',
+          sizes: sizes,
+          class: 'size-full object-contain p-4 md:p-6'
+      }}
+    {%- elsif request.design_mode -%}
+      {{ 'product-1' | placeholder_svg_tag: 'size-full fill-subtle' }}
+    {%- endif -%}
+    {%- if quantity_text != blank -%}
+      <span class="absolute end-2 top-2 rounded-button bg-background px-2 py-0.5 text-body-sm font-semibold text-foreground tabular-nums shadow-100">
+        <span class="sr-only">{{ 'sections.whats_in_box.quantity' | t }}</span>
+        {{- quantity_text | escape -}}
+      </span>
+    {%- endif -%}
+  </div>
+  {%- if title != blank -%}
+    <p class="text-body-sm font-semibold text-pretty text-foreground">{{ title | escape }}</p>
+  {%- endif -%}
+</li>

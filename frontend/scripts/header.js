@@ -18,7 +18,7 @@ const HEADER_HEIGHT_WIDE_QUERY = '(width >= 46.875rem)';
 const SCROLL_THRESHOLD = 8; // px di scroll minimi per cambiare stato (evita tremolii)
 const HOVER_OPEN_DELAY = 120; // ms: evita aperture attraversando la barra con il mouse
 const HOVER_CLOSE_DELAY = 250; // ms: tempo per passare dalla voce al pannello
-const COMPACT_WIDTH = 256; // px = md:w-64 del pannello compatto
+const COMPACT_WIDTH = 256; // px = lg:w-64 del pannello compatto (snippets/header-panel.liquid)
 const VIEWPORT_MARGIN = 16;
 
 class SiteHeader extends HTMLElement {

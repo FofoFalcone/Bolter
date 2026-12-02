@@ -5,6 +5,7 @@ import shopify from 'vite-plugin-shopify';
 import tailwindcss from '@tailwindcss/vite';
 import pruneStaleAssets from './tools/prune-stale-assets.mjs';
 import licenseBanner from './tools/license-banner.mjs';
+import dropLegacyCss from './tools/drop-legacy-css.mjs';
 
 // Cartella del progetto con la lettera del disco nella forma reale ("C:\"), non come l'ha scritta il terminale.
 // Aperta come "c:\" (VS Code, Git Bash), lo stesso file arrivava al bundler con due id (radice e alias "@/" di
@@ -18,6 +19,8 @@ const PUBLIC_DIR = 'frontend/public';
 // entrypoint tranne theme.css (page-transitions.css nel <head>, quelli delle section con snippets/inline-css.liquid).
 const GLOBAL_CSS = 'theme.css';
 const isInlineCss = (name) => name.endsWith('.css') && name !== GLOBAL_CSS;
+// Browser minimi di Tailwind CSS v4: vedi build.cssTarget più sotto
+const CSS_TARGET = ['chrome111', 'edge111', 'firefox128', 'safari16.4'];
 
 export default defineConfig(({ mode }) => {
   // Modalità:
@@ -54,6 +57,8 @@ export default defineConfig(({ mode }) => {
       }),
       // Watch: dopo ogni build elimina da assets/ i file con hash non più prodotti (tools/prune-stale-assets.mjs)
       isWatch && pruneStaleAssets({ publicDir: PUBLIC_DIR }),
+      // CSS minificati senza le parti per browser più vecchi dei minimi del tema (tools/drop-legacy-css.mjs)
+      dropLegacyCss({ cssTarget: CSS_TARGET }),
       // Avvisi di copyright (tema e librerie MIT) in testa a theme.js, theme.css e ai chunk con codice di terzi
       licenseBanner(),
     ],
@@ -69,7 +74,7 @@ export default defineConfig(({ mode }) => {
       // browser non lo può più smistare per classe e lo prova su ogni elemento. Misurato il 2026-11-11 in una traccia
       // della home: 41 regole :is(:root, .shopify-section:has(…), .card-colors) provate su tutti gli elementi a ogni
       // ricalcolo degli stili.
-      cssTarget: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
+      cssTarget: CSS_TARGET,
       assetsInlineLimit: 0,
 
       // Watch: non osservare i file che la build stessa produce, altrimenti ogni build
