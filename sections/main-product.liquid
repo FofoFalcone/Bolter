@@ -42,13 +42,39 @@
   {%- comment -%} Regione live fuori dalle parti sostituite {%- endcomment -%}
   <p class="sr-only" aria-live="polite" data-product-status></p>
 
-  {% render 'product-gallery',
-    product: product,
-    featured_media: featured_media,
-    layout: section.settings.media_layout,
-    main: true,
-    eager: true
-  %}
+  {%- comment -%}
+    Riconoscimenti (premi, recensioni della stampa) sopra la galleria: due immagini collegabili ai metafield del
+    prodotto, quindi compaiono solo dove il metafield ha un file. Non intercettano i clic sulle foto.
+  {%- endcomment -%}
+  <div class="relative min-w-0">
+    {% render 'product-gallery',
+      product: product,
+      featured_media: featured_media,
+      layout: section.settings.media_layout,
+      main: true,
+      eager: true
+    %}
+    {%- if section.settings.award_1 != blank or section.settings.award_2 != blank -%}
+      <div class="pointer-events-none absolute end-3 top-3 z-10 flex flex-col items-end gap-2 lg:end-4 lg:top-4">
+        {%- for award in (1..2) -%}
+          {%- liquid
+            assign award_key = 'award_' | append: award
+            assign award_image = section.settings[award_key]
+          -%}
+          {%- if award_image != blank -%}
+            {{
+              award_image
+              | image_url: height: 160
+              | image_tag:
+                widths: '80, 120, 160',
+                sizes: '(min-width: 990px) 80px, 56px',
+                class: 'h-14 w-auto max-w-24 object-contain lg:h-20 lg:max-w-32'
+              }}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
 
   <accordion-group
     allow-multiple
@@ -292,6 +318,21 @@
       "label": "t:sections.main_product.settings.sticky_info.label",
       "info": "t:sections.main_product.settings.sticky_info.info",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.settings.header_2.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "award_1",
+      "label": "t:sections.main_product.settings.award_1.label",
+      "info": "t:sections.main_product.settings.award_1.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "award_2",
+      "label": "t:sections.main_product.settings.award_2.label"
     },
     {
       "type": "checkbox",

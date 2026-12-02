@@ -461,6 +461,16 @@
         "show_buy_bar": {
           "label": "Sticky buy bar",
           "info": "Appears at the bottom when the \"Add to cart\" button scrolls out of view."
+        },
+        "header_2": {
+          "content": "Awards"
+        },
+        "award_1": {
+          "label": "Badge 1",
+          "info": "Award or recognition at the top right of the gallery. Connect it to a product metafield (file) to show it only on award-winning products; the image alt text is the award name."
+        },
+        "award_2": {
+          "label": "Badge 2"
         }
       },
       "blocks": {
@@ -1915,6 +1925,14 @@
         "color_scheme": {
           "label": "Color scheme",
           "info": "Edit the schemes in Theme settings → Colors."
+        },
+        "text_display": {
+          "label": "Column text",
+          "info": "Expandable: the title shows with a + button, the text appears on click.",
+          "options": {
+            "visible": "Always visible",
+            "expandable": "Expandable with +"
+          }
         }
       },
       "blocks": {
@@ -3053,6 +3071,17 @@
         "color_scheme": {
           "label": "Color scheme",
           "info": "Edit the schemes in Theme settings → Colors."
+        },
+        "source": {
+          "label": "Testimonials",
+          "options": {
+            "blocks": "Section blocks",
+            "metaobjects": "Metaobjects"
+          }
+        },
+        "entries": {
+          "label": "Entries (Metaobjects only)",
+          "info": "testimonial metaobjects, fields: quote, author, detail, rating, avatar, logo, link, product. In the product template, connect this setting to a list metafield of testimonials: each product shows its own, and without entries the section is hidden."
         }
       },
       "blocks": {
@@ -3083,6 +3112,16 @@
             "product": {
               "label": "Purchased product",
               "info": "Optional: shows a link to the product."
+            },
+            "header_1": {
+              "content": "Press quote"
+            },
+            "logo": {
+              "label": "Publication logo",
+              "info": "Above the quote, instead of the stars. A logo on a transparent background works best."
+            },
+            "source_link": {
+              "label": "Article link"
             }
           }
         }
@@ -3478,6 +3517,17 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "source": {
+          "label": "Items",
+          "options": {
+            "blocks": "Section blocks",
+            "metaobjects": "Metaobjects"
+          }
+        },
+        "entries": {
+          "label": "Entries (Metaobjects only)",
+          "info": "box_item metaobjects, fields: title, image, quantity. In the product template, connect this setting to a list metafield of box_item: each product shows its own items, and without items the section is hidden."
         }
       },
       "blocks": {
@@ -3502,6 +3552,153 @@
       "presets": {
         "preset_1": {
           "name": "What's in the box"
+        }
+      }
+    },
+    "bento_grid": {
+      "name": "Bento grid",
+      "settings": {
+        "section_width": {
+          "label": "Width",
+          "info": "Only changes screens wider than the maximum page width.",
+          "options": {
+            "page": "Page",
+            "full": "Full screen"
+          }
+        },
+        "heading": {
+          "label": "Heading",
+          "default": "Everything at a glance"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "arrangement": {
+          "label": "Arrangement",
+          "info": "From 990px; the pattern repeats with more tiles. Below 990px wide tiles take the full row.",
+          "options": {
+            "two_three": "Two large, then three",
+            "staggered": "Three, then two large",
+            "feature": "One tall featured tile",
+            "even": "Three per row"
+          }
+        },
+        "row_height": {
+          "label": "Row height",
+          "unit": "px"
+        },
+        "text_position": {
+          "label": "Text",
+          "options": {
+            "top": "Top center",
+            "bottom": "Bottom left"
+          }
+        },
+        "header_1": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Tile",
+          "settings": {
+            "title": {
+              "label": "Title",
+              "default": "A feature"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Instead of the image: looping, muted."
+            },
+            "link": {
+              "label": "Link",
+              "info": "The whole tile links there."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Bento grid"
+        }
+      }
+    },
+    "media_tabs": {
+      "name": "Media tabs",
+      "settings": {
+        "section_width": {
+          "label": "Width",
+          "info": "Only changes screens wider than the maximum page width.",
+          "options": {
+            "page": "Page",
+            "full": "Full screen"
+          }
+        },
+        "heading": {
+          "label": "Heading",
+          "default": "See it in action"
+        },
+        "intro": {
+          "label": "Introduction"
+        },
+        "media_ratio": {
+          "label": "Media format",
+          "info": "Slightly taller below 750px.",
+          "options": {
+            "wide": "Widescreen (16:9)",
+            "landscape": "Landscape (3:2)",
+            "square": "Nearly square (4:3)"
+          }
+        },
+        "autoplay": {
+          "label": "Automatic rotation",
+          "info": "Stops on hover, with the keyboard and with the pause button. Never with \"reduce motion\"."
+        },
+        "interval": {
+          "label": "Duration of each tab",
+          "unit": "s"
+        },
+        "header_1": {
+          "content": "Colors"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "title": {
+              "label": "Title",
+              "default": "A result"
+            },
+            "caption": {
+              "label": "Caption",
+              "info": "E.g. the author's name."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Instead of the image: plays muted and looping while the tab is active."
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Media tabs"
         }
       }
     }
