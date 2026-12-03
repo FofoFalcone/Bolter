@@ -48,12 +48,32 @@
     "bento_grid_EURUj6": {
       "type": "bento-grid",
       "blocks": {
+        "tile_ehpyCy": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "shopify://collections/abbigliamento",
+            "width": "auto",
+            "height": "auto"
+          }
+        },
+        "tile_wdYfet": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "shopify://collections/borse-e-accessori",
+            "width": "auto",
+            "height": "auto"
+          }
+        },
         "tile_AKqe9G": {
           "type": "tile",
           "settings": {
             "title": "A feature",
             "text": "",
-            "link": "",
+            "link": "shopify://collections/tavola",
             "width": "auto",
             "height": "auto"
           }
@@ -64,11 +84,21 @@
             "title": "A feature",
             "text": "",
             "link": "",
-            "width": "auto",
+            "width": "full",
             "height": "auto"
           }
         },
         "tile_Be9trq": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "two_thirds",
+            "height": "auto"
+          }
+        },
+        "tile_RgC33X": {
           "type": "tile",
           "settings": {
             "title": "A feature",
@@ -80,9 +110,12 @@
         }
       },
       "block_order": [
+        "tile_ehpyCy",
+        "tile_wdYfet",
         "tile_AKqe9G",
         "tile_Ccgpmr",
-        "tile_Be9trq"
+        "tile_Be9trq",
+        "tile_RgC33X"
       ],
       "name": "t:sections.bento_grid.presets.preset_1.name",
       "settings": {
@@ -207,10 +240,10 @@
             "image": "shopify://shop_images/story_24372f2e-2ce8-4e0b-940d-21468b4b6fda.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Automated Collection",
+            "heading": "I nostri prodotti creati a mano",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/automated-collection",
+            "link": "shopify://collections/abbigliamento",
             "content_position": "bottom_start",
             "wide": true
           }
