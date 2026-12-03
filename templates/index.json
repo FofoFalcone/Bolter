@@ -12,8 +12,8 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop_15e04701-5267-4ad8-ad23-2b182265b50c.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_7e3626e6-7cc5-4373-ac2d-c1b75deb12ad.png",
         "layout": "overlay",
         "sticker": "",
         "width": "full",
@@ -40,7 +40,7 @@
       "settings": {
         "kicker": "Il nostro manifesto",
         "statement": "Crediamo in prodotti fatti bene, che durano nel tempo e raccontano una storia ogni volta che li usi.",
-        "text_size": "large",
+        "text_size": "medium",
         "show_progress": true,
         "color_scheme": "scheme-5"
       }
@@ -51,51 +51,51 @@
         "image_K3FkiB": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/carousel-lumen.png",
+            "image": "shopify://shop_images/tappetino-xxl-2.png",
             "caption": "I nostri migliori prodotti",
-            "link": "shopify://collections/kit",
+            "link": "shopify://collections/gaming",
             "link_label": "Discover"
           }
         },
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "auricolari-trasparenti",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "barre-luminose-rgb",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "controller-trasparente",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "cuffie-wireless",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "microfono-usb",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "speaker-led",
             "quick_view": true
           }
         }
@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "grid",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -163,9 +163,9 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/controller-trasparente-2_fca7fa3c-7410-4cdf-9cfe-984be5b24258.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Automated Collection",
             "text": "",
             "button_label": "Discover",
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "kit",
+            "collection": "luci",
             "limit": 8,
             "show_view_all": true
           }
@@ -185,13 +185,13 @@
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/mouse-ultraleggero-2_7d87277a-877d-481b-992a-b49303417b36.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Lumen",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/kit",
+            "link": "shopify://products/mouse-ultraleggero",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -199,13 +199,13 @@
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/tastiera-meccanica-2_ac32dd56-83c3-442e-853d-30c650478532.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Atlas",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/tastiera-meccanica",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -245,18 +245,19 @@
         "product_F3RM4D": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra"
+            "product": "cuffie-wireless"
           }
         },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/auricolari-trasparenti-1_00328ec8-5115-498b-99a1-c95e198b3cb4.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Audio",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/audio",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/controller-trasparente-2.png",
             "overlay": 30,
-            "text_tone": "light",
-            "heading": "The new collection",
+            "text_tone": "card",
+            "heading": "Gaming",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/gaming",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/lampada-neon-onda-1_ae020ddf-3d62-49c4-9057-77ea46a37bb2.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Luci",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/luci",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -322,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "audio",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "gaming",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "luci",
             "label": ""
           }
         }
@@ -361,7 +364,7 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "cuffie-wireless",
             "x": 30,
             "y": 60
           }
@@ -369,7 +372,7 @@
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
+            "product": "tastiera-meccanica",
             "x": 78,
             "y": 50
           }
@@ -382,7 +385,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/shop-the-look_c81aa83e-caf9-47e0-9f8e-295bb21e0df1.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
@@ -540,6 +543,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-primavera_f4a4bddc-9bb5-4a53-a79a-d07fc58f4e00.png",
             "label": "01",
             "title": "Primavera",
             "link": ""
@@ -548,6 +552,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-estate_b964b436-29c6-4a55-8107-f31ee669745b.png",
             "label": "02",
             "title": "Estate",
             "link": ""
@@ -556,6 +561,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-autunno_47562dec-b00f-4be8-82f1-945e49f27efb.png",
             "label": "03",
             "title": "Autunno",
             "link": ""
@@ -564,6 +570,7 @@
         "slide_4": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-inverno_229b1e8f-ecc6-4a41-a2a5-9a946b6affae.png",
             "label": "04",
             "title": "Inverno",
             "link": ""
@@ -580,7 +587,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {
