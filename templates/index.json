@@ -354,17 +354,17 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
-            "x": 30,
-            "y": 60
+            "product": "cappotto-cammello",
+            "x": 61,
+            "y": 26
           }
         },
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
-            "x": 78,
-            "y": 50
+            "product": "borsa-secchiello",
+            "x": 49,
+            "y": 81
           }
         }
       },
@@ -375,7 +375,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/shop-the-look_719f415f-82d2-4e8f-a44b-d39d17b22f0e.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
