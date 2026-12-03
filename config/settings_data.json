@@ -34,7 +34,7 @@
     "style_footer_wordmark_style": "filled",
     "layout_page_width": 1440,
     "cart_type": "drawer",
-    "product_card_style": "plain",
+    "product_card_style": "box_borderless",
     "product_card_shadow": "none",
     "product_card_image_ratio": "portrait",
     "product_card_option": "auto",
