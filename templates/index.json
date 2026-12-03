@@ -12,8 +12,8 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_f2c352d6-124e-4039-8499-d77a1f1c0755.png",
         "layout": "overlay",
         "sticker": "",
         "width": "full",
@@ -364,17 +364,17 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
-            "x": 30,
-            "y": 60
+            "product": "felpa-club-rosa",
+            "x": 64,
+            "y": 28
           }
         },
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
-            "x": 78,
-            "y": 50
+            "product": "pantaloni-cargo",
+            "x": 25,
+            "y": 63
           }
         }
       },
@@ -385,7 +385,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/felpa-club-rosa-2_149be6fe-1c00-4230-bae5-8386fad10741.jpg",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
