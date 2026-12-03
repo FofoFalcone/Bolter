@@ -543,6 +543,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-primavera_587d00f9-efcd-47e9-a9f7-440c1c4fb56d.png",
             "label": "01",
             "title": "Primavera",
             "link": ""
@@ -551,6 +552,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-estate_3a6b9b8c-ed37-47c2-9992-226c10af69f8.png",
             "label": "02",
             "title": "Estate",
             "link": ""
@@ -559,6 +561,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-autunno_81fa3969-6e56-4d08-973c-25c17e34220b.png",
             "label": "03",
             "title": "Autunno",
             "link": ""
@@ -567,6 +570,7 @@
         "slide_4": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-inverno_15e282a0-aed8-4fd0-b104-8e27420ba6f5.png",
             "label": "04",
             "title": "Inverno",
             "link": ""
