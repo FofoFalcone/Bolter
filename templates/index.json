@@ -232,12 +232,6 @@
     "carousel_YDVCCp": {
       "type": "carousel",
       "blocks": {
-        "product_F3RM4D": {
-          "type": "product",
-          "settings": {
-            "product": "occhiali-acetato"
-          }
-        },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
@@ -250,6 +244,12 @@
             "link": "shopify://products/cappotto-cammello",
             "content_position": "bottom_start",
             "wide": false
+          }
+        },
+        "product_F3RM4D": {
+          "type": "product",
+          "settings": {
+            "product": "occhiali-acetato"
           }
         },
         "image_KEAXkR": {
@@ -282,8 +282,8 @@
         }
       },
       "block_order": [
-        "product_F3RM4D",
         "image_R4xjDC",
+        "product_F3RM4D",
         "image_KEAXkR",
         "image_CNmdFL"
       ],
