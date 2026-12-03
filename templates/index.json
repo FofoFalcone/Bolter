@@ -251,12 +251,13 @@
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/giacca-coach-blu-2_b659ed21-2468-434d-9706-8890a2b897c8.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Felpe e giacche",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/felpe-e-giacche",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/t-shirt-static-2_4bdb87c6-1b01-4a9d-913d-109904e16af5.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "T-shirts",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/t-shirt",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/tote-canvas-2_e1935fd0-8962-41ea-8834-10b44b8b9bb8.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Bags",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/borse-e-accessori",
             "content_position": "bottom_start",
             "wide": false
           }
