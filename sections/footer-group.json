@@ -16,7 +16,15 @@
       "blocks": {
         "newsletter": {
           "type": "newsletter",
-          "settings": {}
+          "settings": {
+            "heading": "Subscribe to our newsletter",
+            "text": "<p>News, offers and tips straight to your inbox.</p>",
+            "layout": "band",
+            "button_label": "Subscribe",
+            "success_message": "Thank you, you're subscribed.",
+            "consent": "checkbox",
+            "tags": "newsletter, footer"
+          }
         },
         "menu_shop": {
           "type": "link_list",
@@ -39,9 +47,18 @@
         "menu_info"
       ],
       "settings": {
+        "section_width": "page",
+        "logo_width": 120,
         "brand_text": "<p>Racconta in poche righe chi sei e cosa vendi.</p>",
         "show_social": true,
-        "show_payment_icons": true
+        "enable_follow_on_shop": false,
+        "show_copyright": true,
+        "company_info": "",
+        "show_policies": true,
+        "show_payment_icons": true,
+        "show_country": true,
+        "show_language": true,
+        "color_scheme": ""
       }
     }
   },
