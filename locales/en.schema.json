@@ -3585,7 +3585,7 @@
         },
         "arrangement": {
           "label": "Arrangement",
-          "info": "From 990px; the pattern repeats with more tiles. Below 990px wide tiles take the full row.",
+          "info": "Applies to tiles with Automatic size; the pattern repeats with more tiles. Empty spaces are filled by widening the neighbouring tiles.",
           "options": {
             "two_three": "Two large, then three",
             "staggered": "Three, then two large",
@@ -3640,6 +3640,29 @@
             "link": {
               "label": "Link",
               "info": "The whole tile links there."
+            },
+            "header_1": {
+              "content": "Size"
+            },
+            "width": {
+              "label": "Width",
+              "info": "From 990px. Below, one-third tiles take half a row and the others the full row.",
+              "options": {
+                "auto": "Automatic (from the arrangement)",
+                "third": "One third",
+                "half": "Half",
+                "two_thirds": "Two thirds",
+                "full": "Full row"
+              }
+            },
+            "height": {
+              "label": "Height",
+              "info": "From 990px. A tall tile holds two rows of tiles beside it.",
+              "options": {
+                "auto": "Automatic (from the arrangement)",
+                "single": "One row",
+                "double": "Two rows"
+              }
             }
           }
         }
