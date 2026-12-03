@@ -51,7 +51,7 @@
         "image_K3FkiB": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/carousel-lumen.png",
+            "image": "shopify://shop_images/set-adesivi-2_753c03f9-8886-4638-84b4-7c6f5186413e.png",
             "caption": "I nostri migliori prodotti",
             "link": "shopify://collections/kit",
             "link_label": "Discover"
@@ -60,42 +60,42 @@
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "calzini-costine",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "canotta-heatwave",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "cappellino-5-panel",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "felpa-club-rosa",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "giacca-coach-blu",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "hoodie-volt",
             "quick_view": true
           }
         }
@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "list",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -163,10 +163,10 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/story_36390a92-0071-49aa-9a10-e4ac9ae5df01.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Automated Collection",
+            "heading": "Hand-crafted products",
             "text": "",
             "button_label": "Discover",
             "link": "shopify://collections/automated-collection",
@@ -174,18 +174,10 @@
             "wide": true
           }
         },
-        "collection_nWmna4": {
-          "type": "collection",
-          "settings": {
-            "collection": "kit",
-            "limit": 8,
-            "show_view_all": true
-          }
-        },
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/hero-desktop_4040ad50-a856-4804-ba4d-45114f7d9210.png",
             "overlay": 30,
             "text_tone": "dark",
             "heading": "Lumen",
@@ -196,10 +188,18 @@
             "wide": true
           }
         },
+        "collection_nWmna4": {
+          "type": "collection",
+          "settings": {
+            "collection": "felpe-e-giacche",
+            "limit": 8,
+            "show_view_all": true
+          }
+        },
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/new-3_3350fc9d-be39-4970-8931-35af3cf70c2e.png",
             "overlay": 30,
             "text_tone": "dark",
             "heading": "Atlas",
@@ -213,8 +213,8 @@
       },
       "block_order": [
         "image_eLPyn6",
-        "collection_nWmna4",
         "image_rBQED6",
+        "collection_nWmna4",
         "image_JazGHF"
       ],
       "name": "t:sections.carousel.presets.preset_3.name",
@@ -580,7 +580,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {
