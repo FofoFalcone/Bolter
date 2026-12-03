@@ -98,6 +98,26 @@
             "height": "single"
           }
         },
+        "tile_YwXtwg": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "auto",
+            "height": "single"
+          }
+        },
+        "tile_EyzwzV": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "auto",
+            "height": "single"
+          }
+        },
         "tile_RgC33X": {
           "type": "tile",
           "settings": {
@@ -105,6 +125,16 @@
             "text": "",
             "link": "",
             "width": "third",
+            "height": "double"
+          }
+        },
+        "tile_arhhPW": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "auto",
             "height": "single"
           }
         }
@@ -115,7 +145,10 @@
         "tile_AKqe9G",
         "tile_Ccgpmr",
         "tile_Be9trq",
-        "tile_RgC33X"
+        "tile_YwXtwg",
+        "tile_EyzwzV",
+        "tile_RgC33X",
+        "tile_arhhPW"
       ],
       "name": "t:sections.bento_grid.presets.preset_1.name",
       "settings": {
