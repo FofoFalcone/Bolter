@@ -1,9 +1,9 @@
 {%- comment -%}
-  Mosaico (bento): tessere di misure diverse con titolo, testo e link sopra una foto o un video. La disposizione
-  scelta dà a ogni tessera colonne e righe da 990px (--span, --rows su una griglia da 6 colonne, letti da classi
-  fisse); sotto, due colonne con le tessere larghe a tutta riga. Tessere senza media: card con i colori della card.
-  Video in loop senza audio avviati da <bento-grid> (frontend/entrypoints/bento-grid.js) solo in vista, con un pulsante di pausa
-  per tessera (WCAG 2.2.2); con "riduci movimento" e senza JS resta l'anteprima.
+  Mosaico (bento): tessere con titolo, testo e link sopra una foto o un video. Misura dal blocco o dalla disposizione;
+  da 990px le posizioni su 6 colonne le calcola il Liquid (--col, --row), riempiendo i buchi: niente `dense`, l'ordine
+  visivo resta quello del DOM. Sotto, due colonne con le tessere da metà riga in su a tutta riga.
+  Video in loop senza audio avviati da <bento-grid> (frontend/entrypoints/bento-grid.js) solo in vista, con un pulsante
+  di pausa per tessera (WCAG 2.2.2); con "riduci movimento" e senza JS resta l'anteprima.
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
 {% render 'section-width', section_id: section.id, width: section.settings.section_width %}
@@ -13,8 +13,8 @@
   # Colonne (su 6) e righe per posizione, ripetute oltre la fine dello schema
   case s.arrangement
     when 'feature'
-      assign spans = '3,3,3,3,2,2,2'
-      assign rows = '2,1,1,1,1,1,1'
+      assign spans = '3,3,3,2,2,2'
+      assign rows = '2,1,1,1,1,1'
     when 'staggered'
       assign spans = '2,2,2,3,3'
       assign rows = '1,1,1,1,1'
@@ -27,6 +27,333 @@
   endcase
   assign spans = spans | split: ','
   assign rows = rows | split: ','
+
+  # 1. Misure richieste e posizionamento in ordine (cursore che va solo avanti, come la griglia senza dense).
+  #    La mappa `grid` ha un carattere per cella, 6 per riga: 1 = occupata.
+  assign t_col = ''
+  assign t_row = ''
+  assign t_w = ''
+  assign t_h = ''
+  assign m_w = ''
+  assign grid = ''
+  assign cursor = 0
+  assign last_i = section.blocks.size | minus: 1
+  for block in section.blocks
+    assign position = forloop.index0 | modulo: spans.size
+    case block.settings.width
+      when 'third'
+        assign w = 2
+      when 'half'
+        assign w = 3
+      when 'two_thirds'
+        assign w = 4
+      when 'full'
+        assign w = 6
+      else
+        assign w = spans[position] | plus: 0
+    endcase
+    case block.settings.height
+      when 'single'
+        assign h = 1
+      when 'double'
+        assign h = 2
+      else
+        assign h = rows[position] | plus: 0
+    endcase
+    if w >= 3
+      assign m_w = m_w | append: '2,'
+    else
+      assign m_w = m_w | append: '1,'
+    endif
+
+    assign cursor_row = cursor | divided_by: 6
+    assign needed = cursor_row | plus: 4 | times: 6
+    for pad in (1..8)
+      if grid.size < needed
+        assign grid = grid | append: '000000'
+      endif
+    endfor
+    # Due righe dopo quella del cursore sono sempre libere: la tessera ci entra di sicuro
+    assign limit = cursor_row | plus: 3 | times: 6 | minus: 1
+    assign found = -1
+    for p in (cursor..limit)
+      assign c = p | modulo: 6
+      assign c_end = c | plus: w
+      if c_end > 6
+        continue
+      endif
+      assign cells = grid | slice: p, w
+      if cells contains '1'
+        continue
+      endif
+      if h == 2
+        assign below = p | plus: 6
+        assign cells = grid | slice: below, w
+        if cells contains '1'
+          continue
+        endif
+      endif
+      assign found = p
+      break
+    endfor
+
+    assign ones = '111111' | slice: 0, w
+    for line in (1..h)
+      assign start = line | minus: 1 | times: 6 | plus: found
+      assign rest = start | plus: w
+      assign tail = grid | slice: rest, grid.size
+      assign grid = grid | slice: 0, start | append: ones | append: tail
+    endfor
+    assign cursor = found | plus: w
+    assign found_col = found | modulo: 6
+    assign found_row = found | divided_by: 6
+    assign t_col = t_col | append: found_col | append: ','
+    assign t_row = t_row | append: found_row | append: ','
+    assign t_w = t_w | append: w | append: ','
+    assign t_h = t_h | append: h | append: ','
+  endfor
+  assign t_col = t_col | split: ','
+  assign t_row = t_row | split: ','
+  assign t_w = t_w | split: ','
+  assign t_h = t_h | split: ','
+  assign m_w = m_w | split: ','
+
+  # 2. Una tessera alta nell'ultima riga allunga anche le vicine, invece di lasciare vuota la riga sotto;
+  #    se è sola e alta solo per lo schema, torna a una riga
+  assign last_row = t_row.last | plus: 0
+  assign tall_last = false
+  assign last_count = 0
+  for i in (0..last_i)
+    assign ri = t_row[i] | plus: 0
+    assign hi = t_h[i] | plus: 0
+    if ri == last_row
+      assign last_count = last_count | plus: 1
+      if hi == 2
+        assign tall_last = true
+      endif
+    endif
+  endfor
+  assign shrink_last = false
+  if last_count == 1 and tall_last and section.blocks.last.settings.height != 'double'
+    assign shrink_last = true
+    assign tall_last = false
+  endif
+
+  # 3. Righe "pulite" (stessa altezza, nessuna tessera alta dalla riga sopra) incomplete: le colonne libere vanno
+  #    una alla volta alla tessera più stretta, così 2+2 diventa 3+3 e non 2+4
+  assign f_col = ''
+  assign f_w = ''
+  assign f_h = ''
+  assign prev_tall = false
+  for r in (0..last_row)
+    assign row_idx = ''
+    assign row_w = ''
+    assign row_hs = ''
+    assign total = 0
+    assign band_h = 0
+    assign mixed = false
+    assign row_tall = false
+    for i in (0..last_i)
+      assign ri = t_row[i] | plus: 0
+      if ri != r
+        continue
+      endif
+      assign wi = t_w[i] | plus: 0
+      assign hi = t_h[i] | plus: 0
+      if ri == last_row and tall_last
+        assign hi = 2
+      elsif i == last_i and shrink_last
+        assign hi = 1
+      endif
+      if band_h == 0
+        assign band_h = hi
+      elsif band_h != hi
+        assign mixed = true
+      endif
+      if hi == 2
+        assign row_tall = true
+      endif
+      assign total = total | plus: wi
+      assign row_idx = row_idx | append: i | append: ','
+      assign row_w = row_w | append: wi | append: ','
+      assign row_hs = row_hs | append: hi | append: ','
+    endfor
+    if band_h == 0
+      assign prev_tall = false
+      continue
+    endif
+    assign row_idx = row_idx | split: ','
+    assign row_w = row_w | split: ','
+    if prev_tall == false and mixed == false and total < 6
+      assign gap = 6 | minus: total
+      for g in (1..gap)
+        assign min_w = 7
+        assign min_k = 0
+        for x in row_w
+          assign xv = x | plus: 0
+          if xv < min_w
+            assign min_w = xv
+            assign min_k = forloop.index0
+          endif
+        endfor
+        assign widened = ''
+        for x in row_w
+          assign xv = x | plus: 0
+          if forloop.index0 == min_k
+            assign xv = xv | plus: 1
+          endif
+          assign widened = widened | append: xv | append: ','
+        endfor
+        assign row_w = widened | split: ','
+      endfor
+      assign c = 0
+      for x in row_w
+        assign f_col = f_col | append: c | append: ','
+        assign f_w = f_w | append: x | append: ','
+        assign c = c | plus: x
+      endfor
+    else
+      for idx in row_idx
+        assign k = idx | plus: 0
+        assign f_col = f_col | append: t_col[k] | append: ','
+        assign f_w = f_w | append: t_w[k] | append: ','
+      endfor
+    endif
+    assign f_h = f_h | append: row_hs
+    assign prev_tall = row_tall
+  endfor
+  assign f_col = f_col | split: ','
+  assign f_w = f_w | split: ','
+  assign f_h = f_h | split: ','
+
+  # 4. Buchi rimasti accanto alle tessere alte: ogni tessera si allarga a destra, poi a sinistra, sulle celle libere
+  assign grid = ''
+  assign grid_rows = last_row | plus: 2
+  for pad in (1..grid_rows)
+    assign grid = grid | append: '000000'
+  endfor
+  for i in (0..last_i)
+    assign ci = f_col[i] | plus: 0
+    assign ri = t_row[i] | plus: 0
+    assign wi = f_w[i] | plus: 0
+    assign hi = f_h[i] | plus: 0
+    assign ones = '111111' | slice: 0, wi
+    for line in (1..hi)
+      assign start = ri | plus: line | minus: 1 | times: 6 | plus: ci
+      assign rest = start | plus: wi
+      assign tail = grid | slice: rest, grid.size
+      assign grid = grid | slice: 0, start | append: ones | append: tail
+    endfor
+  endfor
+  assign g_col = ''
+  assign g_w = ''
+  for i in (0..last_i)
+    assign ci = f_col[i] | plus: 0
+    assign ri = t_row[i] | plus: 0
+    assign wi = f_w[i] | plus: 0
+    assign hi = f_h[i] | plus: 0
+    for step in (1..10)
+      assign next_col = ci | plus: wi
+      if next_col >= 6
+        assign next_col = ci | minus: 1
+      endif
+      if next_col < 0
+        break
+      endif
+      assign free = true
+      for line in (1..hi)
+        assign cell = ri | plus: line | minus: 1 | times: 6 | plus: next_col
+        assign value = grid | slice: cell, 1
+        if value == '1'
+          assign free = false
+        endif
+      endfor
+      if free == false and next_col > ci
+        # A destra è occupato: si prova a sinistra
+        assign next_col = ci | minus: 1
+        if next_col < 0
+          break
+        endif
+        assign free = true
+        for line in (1..hi)
+          assign cell = ri | plus: line | minus: 1 | times: 6 | plus: next_col
+          assign value = grid | slice: cell, 1
+          if value == '1'
+            assign free = false
+          endif
+        endfor
+      endif
+      if free == false
+        break
+      endif
+      for line in (1..hi)
+        assign cell = ri | plus: line | minus: 1 | times: 6 | plus: next_col
+        assign rest = cell | plus: 1
+        assign tail = grid | slice: rest, grid.size
+        assign grid = grid | slice: 0, cell | append: '1' | append: tail
+      endfor
+      if next_col < ci
+        assign ci = next_col
+      endif
+      assign wi = wi | plus: 1
+    endfor
+    assign g_col = g_col | append: ci | append: ','
+    assign g_w = g_w | append: wi | append: ','
+  endfor
+  assign g_col = g_col | split: ','
+  assign g_w = g_w | split: ','
+
+  # 5. Buchi sopra o sotto una tessera (accanto a una alta): si allunga in verticale, senza superare il fondo
+  assign bottom = 0
+  for i in (0..last_i)
+    assign end_row = t_row[i] | plus: f_h[i]
+    if end_row > bottom
+      assign bottom = end_row
+    endif
+  endfor
+  assign g_row = ''
+  assign g_h = ''
+  for i in (0..last_i)
+    assign ci = g_col[i] | plus: 0
+    assign ri = t_row[i] | plus: 0
+    assign wi = g_w[i] | plus: 0
+    assign hi = f_h[i] | plus: 0
+    for step in (1..10)
+      assign target = ri | plus: hi
+      if target >= bottom
+        assign target = ri | minus: 1
+      endif
+      if target < 0
+        break
+      endif
+      assign start = target | times: 6 | plus: ci
+      assign cells = grid | slice: start, wi
+      if cells contains '1' and target > ri
+        assign target = ri | minus: 1
+        if target < 0
+          break
+        endif
+        assign start = target | times: 6 | plus: ci
+        assign cells = grid | slice: start, wi
+      endif
+      if cells contains '1'
+        break
+      endif
+      assign ones = '111111' | slice: 0, wi
+      assign rest = start | plus: wi
+      assign tail = grid | slice: rest, grid.size
+      assign grid = grid | slice: 0, start | append: ones | append: tail
+      if target < ri
+        assign ri = target
+      endif
+      assign hi = hi | plus: 1
+    endfor
+    assign g_row = g_row | append: ri | append: ','
+    assign g_h = g_h | append: hi | append: ','
+  endfor
+  assign g_row = g_row | split: ','
+  assign g_h = g_h | split: ','
+  assign m_col = 0
 
   assign page_max = settings.layout_page_width | append: 'px'
   if s.section_width == 'full'
@@ -72,7 +399,7 @@
 
   {%- if section.blocks.size > 0 -%}
     <ul
-      class="grid grid-cols-2 gap-3 [grid-auto-flow:dense] [grid-auto-rows:minmax(calc(var(--bento-row)*0.75),auto)] md:gap-4 lg:grid-cols-6 lg:[grid-auto-rows:var(--bento-row)]"
+      class="grid grid-cols-2 gap-3 [grid-auto-rows:minmax(calc(var(--bento-row)*0.75),auto)] md:gap-4 lg:grid-cols-6 lg:[grid-auto-rows:var(--bento-row)]"
       style="--bento-row: {{ s.row_height }}px;"
       role="list"
       {% unless section.index == 1 or request.visual_preview_mode %}
@@ -82,14 +409,21 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
-          assign position = forloop.index0 | modulo: spans.size
-          assign span = spans[position] | plus: 0
-          assign row_span = rows[position] | plus: 0
-          # Sotto i 990px: tessere larghe (metà riga o più) a tutta riga, le altre a metà
-          assign span_sm = 1
-          if span >= 3
-            assign span_sm = 2
+          assign i = forloop.index0
+          assign col = g_col[i] | plus: 1
+          assign span = g_w[i] | plus: 0
+          assign row = g_row[i] | plus: 1
+          assign row_span = g_h[i] | plus: 0
+          # Sotto i 990px una tessera da metà resta sola se la segue una a tutta riga, o se è l'ultima: va a tutta riga
+          assign span_sm = m_w[i] | plus: 0
+          if span_sm == 1 and m_col == 0
+            assign next_i = i | plus: 1
+            assign next_sm = m_w[next_i] | plus: 0
+            if next_i > last_i or next_sm == 2
+              assign span_sm = 2
+            endif
           endif
+          assign m_col = m_col | plus: span_sm | modulo: 2
           assign tile_sizes = '(min-width: 990px) calc((min(100vw, ' | append: page_max | append: ') - 4rem) * ' | append: span | append: ' / 6), ' | append: span_sm | append: ' * 50vw'
           assign has_media = false
           if b.image != blank or b.video != blank
@@ -101,8 +435,8 @@
           endif
         -%}
         <li
-          class="group/tile relative isolate col-span-(--span-sm) row-span-1 flex min-h-48 overflow-hidden rounded-lg lg:col-span-(--span) lg:row-span-(--rows){% if has_media %} {{ media_tile_class }}{% else %} card-colors card-border bg-background text-foreground{% endif %}"
-          style="--span: {{ span }}; --rows: {{ row_span }}; --span-sm: {{ span_sm }};"
+          class="group/tile relative isolate col-span-(--span-sm) flex min-h-48 overflow-hidden rounded-lg lg:col-(--col) lg:row-(--row){% if has_media %} {{ media_tile_class }}{% else %} card-colors card-border bg-background text-foreground{% endif %}"
+          style="--col: {{ col }} / span {{ span }}; --row: {{ row }} / span {{ row_span }}; --span-sm: {{ span_sm }};"
           data-bento-tile
           {{ block.shopify_attributes }}
         >
@@ -290,6 +624,7 @@
       "default": "fixed"
     }
   ],
+  "max_blocks": 12,
   "blocks": [
     {
       "type": "tile",
@@ -322,6 +657,60 @@
           "id": "link",
           "label": "t:sections.bento_grid.blocks.tile.settings.link.label",
           "info": "t:sections.bento_grid.blocks.tile.settings.link.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.bento_grid.blocks.tile.settings.header_1.content"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:sections.bento_grid.blocks.tile.settings.width.label",
+          "info": "t:sections.bento_grid.blocks.tile.settings.width.info",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:sections.bento_grid.blocks.tile.settings.width.options.auto"
+            },
+            {
+              "value": "third",
+              "label": "t:sections.bento_grid.blocks.tile.settings.width.options.third"
+            },
+            {
+              "value": "half",
+              "label": "t:sections.bento_grid.blocks.tile.settings.width.options.half"
+            },
+            {
+              "value": "two_thirds",
+              "label": "t:sections.bento_grid.blocks.tile.settings.width.options.two_thirds"
+            },
+            {
+              "value": "full",
+              "label": "t:sections.bento_grid.blocks.tile.settings.width.options.full"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "select",
+          "id": "height",
+          "label": "t:sections.bento_grid.blocks.tile.settings.height.label",
+          "info": "t:sections.bento_grid.blocks.tile.settings.height.info",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:sections.bento_grid.blocks.tile.settings.height.options.auto"
+            },
+            {
+              "value": "single",
+              "label": "t:sections.bento_grid.blocks.tile.settings.height.options.single"
+            },
+            {
+              "value": "double",
+              "label": "t:sections.bento_grid.blocks.tile.settings.height.options.double"
+            }
+          ],
+          "default": "auto"
         }
       ]
     }
