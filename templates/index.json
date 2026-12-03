@@ -51,8 +51,9 @@
         "tile_ehpyCy": {
           "type": "tile",
           "settings": {
-            "title": "A feature",
+            "title": "",
             "text": "",
+            "image": "shopify://shop_images/camicia-popeline-2_a4e4d1c9-3552-42f9-b7c7-dd49f9dafa9e.jpg",
             "link": "shopify://collections/abbigliamento",
             "width": "auto",
             "height": "double"
@@ -63,6 +64,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/libro-stanze-2.png",
             "link": "shopify://collections/borse-e-accessori",
             "width": "auto",
             "height": "single"
@@ -73,6 +75,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/occhiali-acetato-2_4c1ee96a-93de-4233-9eb2-a962a4599d55.jpg",
             "link": "shopify://collections/tavola",
             "width": "auto",
             "height": "single"
@@ -83,6 +86,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/hero-desktop_11ddb69e-e554-404a-b536-9d742fc13103.png",
             "link": "",
             "width": "full",
             "height": "single"
@@ -93,6 +97,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/new-3_7cbb42f7-9bfa-461c-9bff-1489de8770d5.png",
             "link": "",
             "width": "two_thirds",
             "height": "single"
@@ -103,6 +108,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/cappotto-cammello-2.png",
             "link": "",
             "width": "auto",
             "height": "single"
@@ -113,6 +119,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/foulard-seta-2_927530f0-cb71-4197-b52c-97aaaf66247d.jpg",
             "link": "",
             "width": "auto",
             "height": "single"
@@ -123,6 +130,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/maglia-cashmere-terracotta-2_4d09151a-1a45-48da-8fa8-6473f25622c7.jpg",
             "link": "",
             "width": "third",
             "height": "double"
@@ -133,6 +141,7 @@
           "settings": {
             "title": "A feature",
             "text": "",
+            "image": "shopify://shop_images/borsa-secchiello-2.png",
             "link": "",
             "width": "auto",
             "height": "single"
@@ -157,7 +166,7 @@
         "intro": "",
         "arrangement": "staggered",
         "row_height": 300,
-        "text_position": "top",
+        "text_position": "bottom",
         "color_scheme": "",
         "media_colors": "fixed"
       }
