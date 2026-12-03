@@ -279,13 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/tote-canvas-2_e1935fd0-8962-41ea-8834-10b44b8b9bb8.jpg",
+            "image": "shopify://shop_images/set-adesivi-2_753c03f9-8886-4638-84b4-7c6f5186413e.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "Bags",
+            "heading": "Accessori",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/borse-e-accessori",
+            "link": "shopify://collections/accessori",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -325,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "accessori",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "felpe-e-giacche",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "t-shirt",
             "label": ""
           }
         }
