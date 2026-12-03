@@ -12,7 +12,7 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
+        "image": "shopify://shop_images/hero-desktop_32ff868b-2dd9-44b8-92ae-bbcc3a466c58.png",
         "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
         "layout": "overlay",
         "sticker": "",
@@ -51,51 +51,51 @@
         "image_K3FkiB": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/carousel-lumen.png",
+            "image": "shopify://shop_images/crema-viso-rosa-2_687d6d30-b768-4f7e-9b2c-802414eb2d78.jpg",
             "caption": "I nostri migliori prodotti",
-            "link": "shopify://collections/kit",
+            "link": "shopify://collections/cura-del-corpo",
             "link_label": "Discover"
           }
         },
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "burro-corpo",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "candela-calma",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "crema-mani",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "maschera-argilla-rosa",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "scrub-zucchero-lavanda",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "siero-ialuronico",
             "quick_view": true
           }
         }
@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "coverflow",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -580,7 +580,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {
