@@ -30,7 +30,7 @@
     "style_button_uppercase": true,
     "style_button_arrow": true,
     "style_motion": "snappy",
-    "style_footer_wordmark": true,
+    "style_footer_wordmark": false,
     "style_footer_wordmark_style": "filled",
     "layout_page_width": 1280,
     "cart_type": "drawer",
