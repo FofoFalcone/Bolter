@@ -245,18 +245,19 @@
         "product_F3RM4D": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra"
+            "product": "cuffie-wireless"
           }
         },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/auricolari-trasparenti-1_00328ec8-5115-498b-99a1-c95e198b3cb4.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Audio",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/audio",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/controller-trasparente-2.png",
             "overlay": 30,
-            "text_tone": "light",
-            "heading": "The new collection",
+            "text_tone": "card",
+            "heading": "Gaming",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/gaming",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/lampada-neon-onda-1_ae020ddf-3d62-49c4-9057-77ea46a37bb2.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Luci",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/luci",
             "content_position": "bottom_start",
             "wide": false
           }
