@@ -12,8 +12,8 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_f2c352d6-124e-4039-8499-d77a1f1c0755.png",
         "layout": "overlay",
         "sticker": "",
         "width": "full",
@@ -51,7 +51,7 @@
         "image_K3FkiB": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/carousel-lumen.png",
+            "image": "shopify://shop_images/set-adesivi-2_753c03f9-8886-4638-84b4-7c6f5186413e.png",
             "caption": "I nostri migliori prodotti",
             "link": "shopify://collections/kit",
             "link_label": "Discover"
@@ -60,42 +60,42 @@
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "calzini-costine",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "canotta-heatwave",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "cappellino-5-panel",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "felpa-club-rosa",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "giacca-coach-blu",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "hoodie-volt",
             "quick_view": true
           }
         }
@@ -113,7 +113,7 @@
       "settings": {
         "heading": "Scopri i nostri migliori prodotti",
         "intro": "",
-        "arrangement": "sphere",
+        "arrangement": "list",
         "arrangement_mobile": "helix",
         "loop": true,
         "axis": "x",
@@ -163,10 +163,10 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/story_36390a92-0071-49aa-9a10-e4ac9ae5df01.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Automated Collection",
+            "heading": "Hand-crafted products",
             "text": "",
             "button_label": "Discover",
             "link": "shopify://collections/automated-collection",
@@ -174,21 +174,13 @@
             "wide": true
           }
         },
-        "collection_nWmna4": {
-          "type": "collection",
-          "settings": {
-            "collection": "kit",
-            "limit": 8,
-            "show_view_all": true
-          }
-        },
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/hero-desktop_4040ad50-a856-4804-ba4d-45114f7d9210.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Lumen",
+            "heading": "All products",
             "text": "",
             "button_label": "Discover",
             "link": "shopify://collections/kit",
@@ -196,16 +188,24 @@
             "wide": true
           }
         },
+        "collection_nWmna4": {
+          "type": "collection",
+          "settings": {
+            "collection": "felpe-e-giacche",
+            "limit": 8,
+            "show_view_all": true
+          }
+        },
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/new-3_3350fc9d-be39-4970-8931-35af3cf70c2e.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Atlas",
-            "text": "",
+            "heading": "Boards",
+            "text": "Exclusive designed boards made by our artist",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/accessori",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -213,8 +213,8 @@
       },
       "block_order": [
         "image_eLPyn6",
-        "collection_nWmna4",
         "image_rBQED6",
+        "collection_nWmna4",
         "image_JazGHF"
       ],
       "name": "t:sections.carousel.presets.preset_3.name",
@@ -245,18 +245,19 @@
         "product_F3RM4D": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra"
+            "product": "canotta-heatwave"
           }
         },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/giacca-coach-blu-2_b659ed21-2468-434d-9706-8890a2b897c8.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Felpe e giacche",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/felpe-e-giacche",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/t-shirt-static-2_4bdb87c6-1b01-4a9d-913d-109904e16af5.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "T-shirts",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/t-shirt",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/set-adesivi-2_753c03f9-8886-4638-84b4-7c6f5186413e.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Accessori",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/accessori",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -322,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "accessori",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "felpe-e-giacche",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "t-shirt",
             "label": ""
           }
         }
@@ -361,17 +364,17 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
-            "x": 30,
-            "y": 60
+            "product": "felpa-club-rosa",
+            "x": 64,
+            "y": 28
           }
         },
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
-            "x": 78,
-            "y": 50
+            "product": "pantaloni-cargo",
+            "x": 25,
+            "y": 63
           }
         }
       },
@@ -382,7 +385,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/felpa-club-rosa-2_149be6fe-1c00-4230-bae5-8386fad10741.jpg",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
@@ -540,6 +543,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-primavera_869d54b8-c2ca-4d2a-8442-bf2f85934bfd.png",
             "label": "01",
             "title": "Primavera",
             "link": ""
@@ -548,6 +552,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-estate.png",
             "label": "02",
             "title": "Estate",
             "link": ""
@@ -556,6 +561,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-autunno_76f144c3-9469-486f-9755-f3a68f2e222c.png",
             "label": "03",
             "title": "Autunno",
             "link": ""
@@ -564,6 +570,7 @@
         "slide_4": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-inverno.png",
             "label": "04",
             "title": "Inverno",
             "link": ""
@@ -580,7 +587,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {

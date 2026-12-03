@@ -299,8 +299,8 @@
       "dark_mode_scheme": "scheme-3",
       "product_card_option": "auto",
       "type_body_font": "space_grotesk_n4",
-      "type_heading_font": "space_grotesk_n7",
-      "type_heading_scale": 110,
+      "type_heading_font": "archivo_black_n4",
+      "type_heading_scale": 100,
       "type_heading_uppercase": true,
       "color_schemes": {
         "scheme-1": {
