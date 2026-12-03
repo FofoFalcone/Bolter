@@ -235,18 +235,19 @@
         "product_F3RM4D": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra"
+            "product": "occhiali-acetato"
           }
         },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/cappotto-cammello-1_ce423692-3e59-44e6-9203-735f26c66e3a.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Cappotto in lana cammello",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/cappotto-cammello",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -254,12 +255,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/maglia-cashmere-terracotta-2_4d09151a-1a45-48da-8fa8-6473f25622c7.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Maglia in cashmere",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/maglia-cashmere-terracotta",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -267,12 +269,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/mocassini-pelle-1_96b549b5-aee9-44b1-9e50-6e9c34b7513e.jpg",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Mocassini in pelle",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/mocassini-pelle",
             "content_position": "bottom_start",
             "wide": false
           }
