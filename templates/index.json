@@ -364,17 +364,17 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "siero-ialuronico",
             "x": 30,
-            "y": 60
+            "y": 50
           }
         },
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
-            "x": 78,
-            "y": 50
+            "product": "crema-viso-rosa",
+            "x": 61,
+            "y": 69
           }
         }
       },
@@ -385,7 +385,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/shop-the-look_ec0abd3d-445e-43b5-804c-86226c895cf5.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
