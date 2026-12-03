@@ -11,8 +11,8 @@
   "current": {
     "favicon": "shopify://shop_images/A_Cubo_di_voxel-selection_1.png",
     "type_body_font": "space_grotesk_n4",
-    "type_heading_font": "space_grotesk_n7",
-    "type_heading_scale": 110,
+    "type_heading_font": "archivo_black_n4",
+    "type_heading_scale": 100,
     "type_heading_uppercase": true,
     "dark_mode": "off",
     "dark_mode_scheme": "scheme-3",
@@ -116,27 +116,6 @@
       },
       "scheme-4": {
         "settings": {
-          "background": "#3d5afe",
-          "background_gradient": "linear-gradient(135deg, #3d5afe 0%, #5b3dfe 100%)",
-          "foreground": "#ffffff",
-          "headings": "#ffffff",
-          "border": "#ffffff",
-          "primary": "#ffe14d",
-          "primary_foreground": "#111111",
-          "secondary": "#3d5afe",
-          "secondary_foreground": "#ffffff",
-          "secondary_border": "#ffffff",
-          "card": "#ffffff",
-          "card_foreground": "#111111",
-          "badge_sale": "#ffe14d",
-          "badge_sale_foreground": "#111111",
-          "input": "#ffffff",
-          "input_foreground": "#111111",
-          "input_border": "#111111"
-        }
-      },
-      "scheme-5": {
-        "settings": {
           "background": "#ff6bd6",
           "background_gradient": "",
           "foreground": "#111111",
@@ -151,6 +130,27 @@
           "card_foreground": "#111111",
           "badge_sale": "#111111",
           "badge_sale_foreground": "#ffffff",
+          "input": "#ffffff",
+          "input_foreground": "#111111",
+          "input_border": "#111111"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#3d5afe",
+          "background_gradient": "",
+          "foreground": "#ffffff",
+          "headings": "#ffffff",
+          "border": "#ffffff",
+          "primary": "#ffe14d",
+          "primary_foreground": "#111111",
+          "secondary": "#3d5afe",
+          "secondary_foreground": "#ffffff",
+          "secondary_border": "#ffffff",
+          "card": "#ffffff",
+          "card_foreground": "#111111",
+          "badge_sale": "#ffe14d",
+          "badge_sale_foreground": "#111111",
           "input": "#ffffff",
           "input_foreground": "#111111",
           "input_border": "#111111"
