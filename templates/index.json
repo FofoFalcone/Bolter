@@ -55,7 +55,7 @@
             "text": "",
             "link": "shopify://collections/abbigliamento",
             "width": "auto",
-            "height": "auto"
+            "height": "double"
           }
         },
         "tile_wdYfet": {
@@ -65,7 +65,7 @@
             "text": "",
             "link": "shopify://collections/borse-e-accessori",
             "width": "auto",
-            "height": "auto"
+            "height": "single"
           }
         },
         "tile_AKqe9G": {
@@ -75,7 +75,7 @@
             "text": "",
             "link": "shopify://collections/tavola",
             "width": "auto",
-            "height": "auto"
+            "height": "single"
           }
         },
         "tile_Ccgpmr": {
@@ -85,7 +85,7 @@
             "text": "",
             "link": "",
             "width": "full",
-            "height": "auto"
+            "height": "single"
           }
         },
         "tile_Be9trq": {
@@ -95,7 +95,7 @@
             "text": "",
             "link": "",
             "width": "two_thirds",
-            "height": "auto"
+            "height": "single"
           }
         },
         "tile_RgC33X": {
@@ -105,7 +105,7 @@
             "text": "",
             "link": "",
             "width": "third",
-            "height": "auto"
+            "height": "single"
           }
         }
       },
