@@ -364,7 +364,7 @@
         "hotspot_dxBHad": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "cuffie-wireless",
             "x": 30,
             "y": 60
           }
@@ -372,7 +372,7 @@
         "hotspot_wFbqaT": {
           "type": "hotspot",
           "settings": {
-            "product": "voxelia-petg-rapid",
+            "product": "tastiera-meccanica",
             "x": 78,
             "y": 50
           }
@@ -385,7 +385,7 @@
       "name": "t:sections.shop_the_look.presets.preset_1.name",
       "settings": {
         "section_width": "page",
-        "image": "shopify://shop_images/4b048dd5-f39a-49c8-b75d-4c166e625679.png",
+        "image": "shopify://shop_images/shop-the-look_c81aa83e-caf9-47e0-9f8e-295bb21e0df1.png",
         "heading": "Shop the look",
         "intro": "",
         "show_list": true,
@@ -543,6 +543,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-primavera_f4a4bddc-9bb5-4a53-a79a-d07fc58f4e00.png",
             "label": "01",
             "title": "Primavera",
             "link": ""
@@ -551,6 +552,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-estate_b964b436-29c6-4a55-8107-f31ee669745b.png",
             "label": "02",
             "title": "Estate",
             "link": ""
@@ -559,6 +561,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-autunno_47562dec-b00f-4be8-82f1-945e49f27efb.png",
             "label": "03",
             "title": "Autunno",
             "link": ""
@@ -567,6 +570,7 @@
         "slide_4": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/lookbook-inverno_229b1e8f-ecc6-4a41-a2a5-9a946b6affae.png",
             "label": "04",
             "title": "Inverno",
             "link": ""
