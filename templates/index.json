@@ -163,13 +163,13 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/carousel-rituali.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Automated Collection",
+            "heading": "Best selection",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/automated-collection",
+            "link": "shopify://collections/luci",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "kit",
+            "collection": "cura-del-viso",
             "limit": 8,
             "show_view_all": true
           }
@@ -185,13 +185,13 @@
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/new-2_7efcfc15-55f4-455c-94d0-81a5d86d1967.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Lumen",
+            "heading": "Cura del corpo",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/kit",
+            "link": "shopify://collections/cura-del-corpo",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -199,13 +199,13 @@
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/shop-the-look_ec0abd3d-445e-43b5-804c-86226c895cf5.png",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Atlas",
+            "heading": "Cura del viso",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/cura-del-viso",
             "content_position": "bottom_start",
             "wide": true
           }
