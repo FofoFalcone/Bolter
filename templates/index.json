@@ -12,8 +12,10 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop_11ddb69e-e554-404a-b536-9d742fc13103.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_c8a77fa8-558c-4d5e-b3a0-2b4404280fbc.png",
+        "layout": "overlay",
+        "sticker": "",
         "width": "full",
         "height": "full",
         "content_horizontal": "center",
@@ -38,7 +40,7 @@
       "settings": {
         "kicker": "Il nostro manifesto",
         "statement": "Crediamo in prodotti fatti bene, che durano nel tempo e raccontano una storia ogni volta che li usi.",
-        "text_size": "large",
+        "text_size": "medium",
         "show_progress": true,
         "color_scheme": "scheme-5"
       }
@@ -49,42 +51,42 @@
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "camicia-popeline",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "borsa-secchiello",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "cappotto-cammello",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "lampada-travertino",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "libro-stanze",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "mocassini-pelle",
             "quick_view": true
           }
         }
@@ -141,6 +143,7 @@
         "enable_open": true,
         "open_room": 24,
         "show_controls": true,
+        "text_position": "inside",
         "color_scheme": "scheme-1"
       }
     },
@@ -150,7 +153,7 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/story_24372f2e-2ce8-4e0b-940d-21468b4b6fda.png",
             "overlay": 30,
             "text_tone": "dark",
             "heading": "Automated Collection",
@@ -164,7 +167,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "automated-collection",
+            "collection": "borse-e-accessori",
             "limit": 8,
             "show_view_all": true
           }
@@ -172,13 +175,13 @@
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/maglia-cashmere-terracotta-2_4d09151a-1a45-48da-8fa8-6473f25622c7.jpg",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Lumen",
+            "heading": "Maglia in cashmere",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/kit",
+            "link": "shopify://products/maglia-cashmere-terracotta",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -186,13 +189,13 @@
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/camicia-popeline-2_a4e4d1c9-3552-42f9-b7c7-dd49f9dafa9e.jpg",
             "overlay": 30,
             "text_tone": "dark",
-            "heading": "Atlas",
+            "heading": "Camicia in popeline oversize",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/camicia-popeline",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -567,7 +570,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {
