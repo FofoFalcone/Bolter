@@ -12,8 +12,8 @@
     "main": {
       "type": "main-index",
       "settings": {
-        "image": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e.jpg",
-        "image_mobile": "shopify://shop_images/d1dc6c8e-b142-4ef2-8289-af92ae5dc73e_d7682c07-400f-4a8e-b684-b50718b28c5e_2_1.png",
+        "image": "shopify://shop_images/hero-desktop_15e04701-5267-4ad8-ad23-2b182265b50c.png",
+        "image_mobile": "shopify://shop_images/hero-mobile_7e3626e6-7cc5-4373-ac2d-c1b75deb12ad.png",
         "layout": "overlay",
         "sticker": "",
         "width": "full",
@@ -40,7 +40,7 @@
       "settings": {
         "kicker": "Il nostro manifesto",
         "statement": "Crediamo in prodotti fatti bene, che durano nel tempo e raccontano una storia ogni volta che li usi.",
-        "text_size": "large",
+        "text_size": "medium",
         "show_progress": true,
         "color_scheme": "scheme-5"
       }
@@ -51,51 +51,51 @@
         "image_K3FkiB": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/carousel-lumen.png",
+            "image": "shopify://shop_images/tappetino-xxl-2.png",
             "caption": "I nostri migliori prodotti",
-            "link": "shopify://collections/kit",
+            "link": "shopify://collections/gaming",
             "link_label": "Discover"
           }
         },
         "product_VCzYpf": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-s1",
+            "product": "auricolari-trasparenti",
             "quick_view": true
           }
         },
         "product_KfREk6": {
           "type": "product",
           "settings": {
-            "product": "voxelia-atlas-x1",
+            "product": "barre-luminose-rgb",
             "quick_view": true
           }
         },
         "product_C4NeEq": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-mini",
+            "product": "controller-trasparente",
             "quick_view": true
           }
         },
         "product_C36EYK": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra",
+            "product": "cuffie-wireless",
             "quick_view": true
           }
         },
         "product_NGLmei": {
           "type": "product",
           "settings": {
-            "product": "voxelia-wash-cure-station",
+            "product": "microfono-usb",
             "quick_view": true
           }
         },
         "product_RHLHGE": {
           "type": "product",
           "settings": {
-            "product": "voxelia-orbit-s1-3d-scanner",
+            "product": "speaker-led",
             "quick_view": true
           }
         }
@@ -580,7 +580,8 @@
         "heading": "Lookbook",
         "intro": "",
         "show_progress": true,
-        "color_scheme": ""
+        "color_scheme": "",
+        "overlay_colors": "fixed"
       }
     },
     "faq": {
