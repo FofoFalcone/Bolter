@@ -237,13 +237,13 @@
           "settings": {
             "image": "shopify://shop_images/cappotto-cammello-1_ce423692-3e59-44e6-9203-735f26c66e3a.jpg",
             "overlay": 30,
-            "text_tone": "light",
+            "text_tone": "card",
             "heading": "Cappotto in lana cammello",
             "text": "",
             "button_label": "Discover",
             "link": "shopify://products/cappotto-cammello",
             "content_position": "bottom_start",
-            "wide": false
+            "wide": true
           }
         },
         "product_F3RM4D": {
