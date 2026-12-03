@@ -245,18 +245,19 @@
         "product_F3RM4D": {
           "type": "product",
           "settings": {
-            "product": "voxelia-lumen-ultra"
+            "product": "scrub-zucchero-lavanda"
           }
         },
         "image_R4xjDC": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/carousel-corpo.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Cura del corpo",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/cura-del-corpo",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -264,12 +265,13 @@
         "image_KEAXkR": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/carousel-viso.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Cura del viso",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/cura-del-viso",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -277,12 +279,13 @@
         "image_CNmdFL": {
           "type": "image",
           "settings": {
+            "image": "shopify://shop_images/story_9999ed65-a667-4a30-ab16-36474cf00adb.png",
             "overlay": 30,
             "text_tone": "light",
-            "heading": "The new collection",
+            "heading": "Rituali",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://collections/rituali",
             "content_position": "bottom_start",
             "wide": false
           }
@@ -322,21 +325,21 @@
         "tab_new": {
           "type": "collection",
           "settings": {
-            "collection": "viso",
+            "collection": "cura-del-corpo",
             "label": ""
           }
         },
         "tab_bestsellers": {
           "type": "collection",
           "settings": {
-            "collection": "corpo",
+            "collection": "cura-del-viso",
             "label": ""
           }
         },
         "tab_sale": {
           "type": "collection",
           "settings": {
-            "collection": "capelli",
+            "collection": "rituali",
             "label": ""
           }
         }
