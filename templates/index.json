@@ -45,6 +45,57 @@
         "color_scheme": "scheme-5"
       }
     },
+    "bento_grid_EURUj6": {
+      "type": "bento-grid",
+      "blocks": {
+        "tile_AKqe9G": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "auto",
+            "height": "auto"
+          }
+        },
+        "tile_Ccgpmr": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "auto",
+            "height": "auto"
+          }
+        },
+        "tile_Be9trq": {
+          "type": "tile",
+          "settings": {
+            "title": "A feature",
+            "text": "",
+            "link": "",
+            "width": "third",
+            "height": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "tile_AKqe9G",
+        "tile_Ccgpmr",
+        "tile_Be9trq"
+      ],
+      "name": "t:sections.bento_grid.presets.preset_1.name",
+      "settings": {
+        "section_width": "page",
+        "heading": "Everything at a glance",
+        "intro": "",
+        "arrangement": "staggered",
+        "row_height": 300,
+        "text_position": "top",
+        "color_scheme": "",
+        "media_colors": "fixed"
+      }
+    },
     "gallery_DU63QJ": {
       "type": "gallery",
       "blocks": {
@@ -624,6 +675,7 @@
   "order": [
     "main",
     "statement",
+    "bento_grid_EURUj6",
     "gallery_DU63QJ",
     "carousel_4hX3Pw",
     "carousel_YDVCCp",
