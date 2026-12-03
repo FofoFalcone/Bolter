@@ -163,9 +163,9 @@
         "image_eLPyn6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/photo-1739607153664-e0cc95671ffc_8e901604-0df8-4eaf-be6a-116392095dc2.jpg",
+            "image": "shopify://shop_images/controller-trasparente-2_fca7fa3c-7410-4cdf-9cfe-984be5b24258.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Automated Collection",
             "text": "",
             "button_label": "Discover",
@@ -177,7 +177,7 @@
         "collection_nWmna4": {
           "type": "collection",
           "settings": {
-            "collection": "kit",
+            "collection": "luci",
             "limit": 8,
             "show_view_all": true
           }
@@ -185,13 +185,13 @@
         "image_rBQED6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/d79ee9c7-34be-45a4-b0d6-c1d88b1e16ab_4464b5e3-9441-457c-8c58-e32f0385796b.png",
+            "image": "shopify://shop_images/mouse-ultraleggero-2_7d87277a-877d-481b-992a-b49303417b36.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Lumen",
             "text": "",
             "button_label": "Discover",
-            "link": "shopify://collections/kit",
+            "link": "shopify://products/mouse-ultraleggero",
             "content_position": "bottom_start",
             "wide": true
           }
@@ -199,13 +199,13 @@
         "image_JazGHF": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/be95cce3-70dc-430c-b84f-692c58334a1d.png",
+            "image": "shopify://shop_images/tastiera-meccanica-2_ac32dd56-83c3-442e-853d-30c650478532.jpg",
             "overlay": 30,
-            "text_tone": "dark",
+            "text_tone": "light",
             "heading": "Atlas",
             "text": "",
             "button_label": "Discover",
-            "link": "",
+            "link": "shopify://products/tastiera-meccanica",
             "content_position": "bottom_start",
             "wide": true
           }
