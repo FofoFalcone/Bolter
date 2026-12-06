@@ -171,7 +171,10 @@
       "more_values": {
         "one": "{{ product }}, {{ option }}: 1 more value",
         "other": "{{ product }}, {{ option }}: {{ count }} more values"
-      }
+      },
+      "quick_add": "Add {{ name }} to cart",
+      "quick_add_added": "{{ name }} added to cart",
+      "choose_options": "Choose options for {{ name }}"
     },
     "pickup": {
       "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
@@ -180,6 +183,22 @@
       "unavailable": "Pickup currently unavailable",
       "view_store": "View store details",
       "check_other_stores": "Check availability at other stores"
+    },
+    "rating": {
+      "decimal_separator": ".",
+      "label": "Rated {{ rating }} out of {{ max }}",
+      "count": {
+        "one": "1 review",
+        "other": "{{ count }} reviews"
+      }
+    },
+    "delivery": {
+      "business_days": "Delivery in {{ range }} business days",
+      "arrives_range": "Get it between {{ from }} and {{ to }}",
+      "arrives_on": "Get it {{ date }}",
+      "order_within": "Order within {{ time }} to ship today",
+      "time_hours": "{{ hours }} h {{ minutes }} min",
+      "time_minutes": "{{ minutes }} min"
     }
   },
   "sections": {
@@ -264,6 +283,10 @@
         "saved": "Saved",
         "error": "This couldn't be saved. Please try again.",
         "date_error": "Choose a date from {{ date }} onwards."
+      },
+      "recommendations": {
+        "add": "Add {{ name }} to cart",
+        "add_short": "Add"
       }
     },
     "hero": {
@@ -487,6 +510,16 @@
       "pause": "Pause the countdown",
       "resume": "Resume the countdown",
       "editor_invalid": "Enter the end date as YYYY-MM-DD (e.g. 2026-12-31) and the time as HH:MM: without a valid date the section doesn't appear in the store."
+    },
+    "customer_photos": {
+      "list_label": "Customer photos",
+      "empty_editor": "Add photos as blocks or pick metaobjects: without entries the section doesn’t appear in the store.",
+      "photo_alt": "Photo by {{ name }}",
+      "view_post": "View post",
+      "by": "by {{ name }}"
+    },
+    "newsletter_popup": {
+      "your_code": "Your code:"
     }
   },
   "date_formats": {

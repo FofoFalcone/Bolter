@@ -1,0 +1,56 @@
+{%- comment -%}
+  Guida alle taglie (blocco di main-product): link che apre un <dialog> con il testo del blocco e/o una pagina.
+  La pagina si collega a un metafield prodotto di tipo "Riferimento pagina" con le fonti dinamiche (schema di
+  Shopify per le tabelle per prodotto). Apertura con command/commandfor, senza JS; ripiego in entrypoints/product.js.
+  Parametri: label, page, content, id (unico nella pagina), attributes.
+
+  Uso: {% render 'product-size-chart', label: b.label, page: b.page, content: b.content, id: block.id %}
+{%- endcomment -%}
+{%- liquid
+  assign chart_content = content
+  if page != blank
+    assign chart_content = chart_content | append: page.content
+  endif
+  assign chart_title = page.title | default: label
+  assign dialog_id = 'SizeChart-' | append: id
+-%}
+{%- if chart_content != blank -%}
+  <div {{ attributes }}>
+    <button
+      type="button"
+      class="inline-flex min-h-6 items-center rounded-sm text-body-sm font-semibold text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      aria-haspopup="dialog"
+      commandfor="{{ dialog_id }}"
+      command="show-modal"
+    >
+      {{- label | escape -}}
+    </button>
+    <dialog
+      id="{{ dialog_id }}"
+      closedby="any"
+      aria-labelledby="{{ dialog_id }}-title"
+      data-lenis-prevent
+      data-scroll-lock
+      class="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl translate-y-2 overflow-y-auto overscroll-contain rounded-xl bg-background p-0 text-foreground opacity-0 shadow-600 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-theme backdrop:bg-overlay open:translate-y-0 open:opacity-100 motion-reduce:transition-none starting:open:translate-y-2 starting:open:opacity-0"
+    >
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background p-6">
+        <h2 id="{{ dialog_id }}-title" class="text-subheading font-semibold text-balance text-headings">
+          {{- chart_title | escape -}}
+        </h2>
+        <button
+          type="button"
+          class="button button-subtle button-sm button-icon shrink-0"
+          commandfor="{{ dialog_id }}"
+          command="close"
+        >
+          {% render 'icon', name: 'x-mark', size: 20 %}
+          <span class="sr-only">{{ 'accessibility.close' | t }}</span>
+        </button>
+      </div>
+      {%- comment -%} Tabelle larghe: scorrono nel riquadro, non allargano il dialog {%- endcomment -%}
+      <div class="prose prose-theme max-w-none p-6 text-body [&_table]:block [&_table]:overflow-x-auto [&_table]:whitespace-nowrap">
+        {{ chart_content }}
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}
