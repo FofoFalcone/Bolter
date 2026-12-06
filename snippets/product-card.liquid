@@ -113,11 +113,22 @@
         endif
       endif
     endif
+    # Aggiunta rapida: diretta solo con una variante acquistabile senza abbonamento obbligatorio
+    assign quick_add = false
+    assign quick_add_direct = false
+    if settings.product_card_quick_add and product.available
+      assign quick_add = true
+      assign quick_add_variant = product.selected_or_first_available_variant
+      if product.variants.size == 1 and quick_add_variant.available and quick_add_variant.requires_selling_plan == false and product.gift_card? == false
+        assign quick_add_direct = true
+      endif
+    endif
   else
     # Segnaposto: nessun link, niente href="#"
     assign title = 'products.product.placeholder_title' | t
     assign url = nil
     assign available = true
+    assign quick_add = false
   endif
 
   case settings.product_card_style
@@ -273,7 +284,7 @@
       Sopra l'immagine e non sotto: l'altezza delle informazioni non dipende dalla presenza dei valori.
     {%- endcomment -%}
     <fieldset
-      class="absolute bottom-2 left-2 z-10 hidden h-8 max-w-[calc(100%-1rem)] flex-nowrap items-center gap-2 overflow-x-auto rounded-round bg-background/90 px-1.5 shadow-200 [scrollbar-width:none] js:flex"
+      class="absolute bottom-2 left-2 z-10 hidden h-8 {% if quick_add %}max-w-[calc(100%-3.75rem)]{% else %}max-w-[calc(100%-1rem)]{% endif %} flex-nowrap items-center gap-2 overflow-x-auto rounded-round bg-background/90 px-1.5 shadow-200 [scrollbar-width:none] js:flex"
       data-card-swatches
     >
       <legend class="sr-only">{{ swatch_option.name | escape }}</legend>
@@ -348,6 +359,66 @@
       {%- endif -%}
     </fieldset>
   {%- endif -%}
+
+  {%- if quick_add -%}
+    {%- comment -%}
+      Una variante: form verso cart/add (senza JS porta al carrello), inviato da product-card.js. Più varianti o
+      abbonamento obbligatorio: anteprima rapida se la section la usa, altrimenti link alla pagina prodotto.
+      Con il mouse compare all'hover o al focus; sul touch è sempre visibile.
+    {%- endcomment -%}
+    {%- capture quick_add_class -%}
+      group/add button button-primary button-sm button-icon absolute end-2 bottom-2 z-10 shadow-300 transition-opacity duration-200 ease-theme motion-reduce:transition-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-visible:opacity-100 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:group-focus-within/card:opacity-100
+    {%- endcapture -%}
+    {%- if quick_add_direct -%}
+      {%- assign quick_add_form_id = card_id | append: '-QuickAdd' -%}
+      {%- form 'product', product, id: quick_add_form_id, class: 'contents', data-quick-add-form: '' -%}
+        <input type="hidden" name="id" value="{{ quick_add_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button
+          type="submit"
+          name="add"
+          class="{{ quick_add_class }}"
+          aria-label="{{ 'products.product_card.quick_add' | t: name: title | escape }}"
+          data-quick-add
+          data-label-added="{{ 'products.product_card.quick_add_added' | t: name: title | escape }}"
+          data-error-message="{{ 'products.product.add_to_cart_error' | t | escape }}"
+        >
+          <span class="relative inline-flex">
+            {% render 'icon',
+              name: 'plus',
+              size: 20,
+              class: 'transition-[opacity,scale] duration-200 ease-theme group-data-[state=added]/add:scale-50 group-data-[state=added]/add:opacity-0 motion-reduce:transition-none'
+            %}
+            {% render 'icon',
+              name: 'check',
+              size: 20,
+              class: 'absolute inset-0 scale-50 opacity-0 transition-[opacity,scale] duration-200 ease-theme group-data-[state=added]/add:scale-100 group-data-[state=added]/add:opacity-100 motion-reduce:transition-none'
+            %}
+          </span>
+        </button>
+      {%- endform -%}
+    {%- elsif quick_view -%}
+      <button
+        type="button"
+        data-quick-view-url="{{ url }}"
+        class="{{ quick_add_class }}"
+        aria-haspopup="dialog"
+        aria-label="{{ 'products.product_card.choose_options' | t: name: title | escape }}"
+        data-quick-add
+      >
+        {% render 'icon', name: 'plus', size: 20 %}
+      </button>
+    {%- else -%}
+      <a
+        href="{{ url }}"
+        class="{{ quick_add_class }}"
+        aria-label="{{ 'products.product_card.choose_options' | t: name: title | escape }}"
+        data-quick-add
+      >
+        {% render 'icon', name: 'plus', size: 20 %}
+      </a>
+    {%- endif -%}
+  {%- endif -%}
   </div>
 
   {%- comment -%}
@@ -381,7 +452,11 @@
       </div>
     </div>
 
+    {%- if settings.product_card_rating and product != blank -%}
+      {% render 'product-rating', product: product, size: 'sm', show_count: true %}
+    {%- endif -%}
   </div>
+
 
   {%- if quick_view and product != blank -%}
     <button
