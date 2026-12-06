@@ -649,6 +649,70 @@
     ]
   },
   {
+    "name": "t:settings_schema.delivery.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.delivery.settings.paragraph_1.content"
+      },
+      {
+        "type": "range",
+        "id": "delivery_cutoff_hour",
+        "label": "t:settings_schema.delivery.settings.delivery_cutoff_hour.label",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "unit": "t:settings_schema.delivery.settings.delivery_cutoff_hour.unit",
+        "default": 12,
+        "info": "t:settings_schema.delivery.settings.delivery_cutoff_hour.info"
+      },
+      {
+        "type": "range",
+        "id": "delivery_processing_days",
+        "label": "t:settings_schema.delivery.settings.delivery_processing_days.label",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "t:settings_schema.delivery.settings.delivery_processing_days.unit",
+        "default": 0,
+        "info": "t:settings_schema.delivery.settings.delivery_processing_days.info"
+      },
+      {
+        "type": "range",
+        "id": "delivery_transit_min",
+        "label": "t:settings_schema.delivery.settings.delivery_transit_min.label",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "t:settings_schema.delivery.settings.delivery_transit_min.unit",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "delivery_transit_max",
+        "label": "t:settings_schema.delivery.settings.delivery_transit_max.label",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "t:settings_schema.delivery.settings.delivery_transit_max.unit",
+        "default": 4
+      },
+      {
+        "type": "checkbox",
+        "id": "delivery_saturday",
+        "label": "t:settings_schema.delivery.settings.delivery_saturday.label",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_closed_days",
+        "label": "t:settings_schema.delivery.settings.delivery_closed_days.label",
+        "info": "t:settings_schema.delivery.settings.delivery_closed_days.info",
+        "placeholder": "t:settings_schema.delivery.settings.delivery_closed_days.placeholder"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.product.name",
     "settings": [
       {
@@ -733,6 +797,20 @@
         "id": "product_card_collection_url",
         "label": "t:settings_schema.product.settings.product_card_collection_url.label",
         "info": "t:settings_schema.product.settings.product_card_collection_url.info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_quick_add",
+        "label": "t:settings_schema.product.settings.product_card_quick_add.label",
+        "info": "t:settings_schema.product.settings.product_card_quick_add.info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_rating",
+        "label": "t:settings_schema.product.settings.product_card_rating.label",
+        "info": "t:settings_schema.product.settings.product_card_rating.info",
         "default": true
       },
       {

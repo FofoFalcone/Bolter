@@ -407,6 +407,28 @@
         "show_discount": {
           "label": "Discount code field",
           "info": "In the cart drawer it can be collapsed, to leave room for the items."
+        },
+        "header_1": {
+          "content": "Recommended products"
+        },
+        "show_recommendations": {
+          "label": "Show recommended products",
+          "info": "Chosen by the Product Recommendations API from the first product in the cart. Complementary products are set up in the Search & Discovery app."
+        },
+        "recommendations_heading": {
+          "label": "Heading",
+          "default": "You may also like"
+        },
+        "recommendations_intent": {
+          "label": "Recommendation type",
+          "options": {
+            "auto": "Complementary, otherwise related",
+            "complementary": "Complementary only",
+            "related": "Related only"
+          }
+        },
+        "recommendations_limit": {
+          "label": "Number of products"
         }
       }
     },
@@ -583,6 +605,46 @@
             },
             "paragraph_1": {
               "content": "Customers tick the add-ons and add them to the cart together with the product. Sold-out products and products that require a subscription are not shown."
+            }
+          }
+        },
+        "rating": {
+          "name": "Rating",
+          "settings": {
+            "paragraph_1": {
+              "content": "Stars and review count from the standard reviews.rating and reviews.rating_count metafields, filled in by review apps. Without a rating the block doesn’t appear."
+            },
+            "show_count": {
+              "label": "Show review count"
+            }
+          }
+        },
+        "delivery_estimate": {
+          "name": "Delivery estimate",
+          "settings": {
+            "paragraph_1": {
+              "content": "Arrival dates calculated from Theme settings → Delivery estimate. Only shown for available variants that require shipping."
+            },
+            "show_countdown": {
+              "label": "Show time left for same-day shipping",
+              "info": "Only when orders ship the same day (processing days: 0)."
+            }
+          }
+        },
+        "size_chart": {
+          "name": "Size chart",
+          "settings": {
+            "label": {
+              "label": "Link text",
+              "default": "Size guide"
+            },
+            "page": {
+              "label": "Page",
+              "info": "For a different chart per product, connect a product metafield of type \"Page reference\" (dynamic source button)."
+            },
+            "content": {
+              "label": "Text",
+              "info": "Shown before the page. Without text or page the link doesn’t appear."
             }
           }
         }
@@ -3092,6 +3154,14 @@
         "entries": {
           "label": "Entries (Metaobjects only)",
           "info": "testimonial metaobjects, fields: quote, author, detail, rating, avatar, logo, link, product. In the product template, connect this setting to a list metafield of testimonials: each product shows its own, and without entries the section is hidden."
+        },
+        "layout": {
+          "label": "Layout",
+          "info": "Below 750px cards always scroll horizontally. Carousel: they also scroll on large screens, with arrows.",
+          "options": {
+            "grid": "Grid",
+            "carousel": "Carousel"
+          }
         }
       },
       "blocks": {
@@ -3742,6 +3812,170 @@
           "name": "Media tabs"
         }
       }
+    },
+    "cart_recommendations": {
+      "name": "Cart recommendations"
+    },
+    "customer_photos": {
+      "name": "Customer photos",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "default": "Picked by you"
+        },
+        "intro": {
+          "label": "Introduction",
+          "default": "<p>Photos from our customers. Tag your purchase to be featured here.</p>"
+        },
+        "align": {
+          "label": "Heading alignment",
+          "options": {
+            "start": "Left",
+            "center": "Center"
+          }
+        },
+        "header_1": {
+          "content": "Content"
+        },
+        "source": {
+          "label": "Source",
+          "info": "Metaobjects: in Settings → Custom data create a type \"ugc_post\" with the fields media (file), handle, caption, product (product reference) and link (URL).",
+          "options": {
+            "blocks": "Section blocks",
+            "metaobjects": "Metaobjects"
+          }
+        },
+        "entries": {
+          "label": "Entries",
+          "info": "In the product template, connect it to a metaobject list metafield: each product shows its own photos."
+        },
+        "header_2": {
+          "content": "Appearance"
+        },
+        "columns_desktop": {
+          "label": "Photos per row on large screens"
+        },
+        "ratio": {
+          "label": "Photo format",
+          "options": {
+            "portrait": "Portrait 4:5",
+            "square": "Square",
+            "story": "Story 9:16"
+          }
+        },
+        "show_product": {
+          "label": "Show linked product"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Photo",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Replaces the image. Only plays when the customer presses play."
+            },
+            "handle": {
+              "label": "Author",
+              "placeholder": "@customer.name"
+            },
+            "caption": {
+              "label": "Caption"
+            },
+            "product": {
+              "label": "Product"
+            },
+            "link": {
+              "label": "Link to original post"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Customer photos"
+        }
+      }
+    },
+    "newsletter_popup": {
+      "name": "Newsletter pop-up",
+      "settings": {
+        "paragraph_1": {
+          "content": "Appears on every page, once in a while. In the editor it opens when you select the section. Below 750px it’s a small box at the bottom that keeps the page usable."
+        },
+        "header_1": {
+          "content": "When it appears"
+        },
+        "trigger": {
+          "label": "Opens",
+          "info": "\"About to leave\" is only detected with a mouse: on phones and tablets the delay applies.",
+          "options": {
+            "delay": "After a few seconds",
+            "scroll": "Halfway down the page",
+            "exit": "When the customer is about to leave"
+          }
+        },
+        "delay": {
+          "label": "Delay",
+          "unit": "s"
+        },
+        "frequency": {
+          "label": "After closing, shows again in",
+          "info": "After signing up it never shows again.",
+          "unit": "d"
+        },
+        "header_2": {
+          "content": "Content"
+        },
+        "image": {
+          "label": "Image",
+          "info": "Only from 750px, next to the text."
+        },
+        "heading": {
+          "label": "Heading",
+          "default": "Stay in the loop"
+        },
+        "text": {
+          "label": "Text",
+          "default": "<p>News, launches and offers for subscribers only. No spam.</p>"
+        },
+        "discount_code": {
+          "label": "Discount code",
+          "info": "Shown after signing up. Create it first in Discounts; empty = no code."
+        },
+        "button_label": {
+          "label": "Button text"
+        },
+        "success_message": {
+          "label": "Confirmation message"
+        },
+        "tags": {
+          "label": "Customer tags",
+          "info": "Added to the subscribed customer, separated by commas: they show who came from the pop-up.",
+          "default": "newsletter, popup"
+        },
+        "consent": {
+          "label": "Consent",
+          "options": {
+            "notice": "Note below the field",
+            "checkbox": "Checkbox"
+          }
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Newsletter pop-up"
+        }
+      }
     }
   },
   "settings_schema": {
@@ -3933,6 +4167,14 @@
         "product_card_collection_url": {
           "label": "Open products within the collection",
           "info": "From the cards of a collection, the product opens with the collection in its address and breadcrumb (Home › Collection › Product). The canonical address stays the product one."
+        },
+        "product_card_quick_add": {
+          "label": "Quick add",
+          "info": "+ button on the image. With a single variant it adds to the cart right away; with more variants it opens the quick view, if the section uses it, otherwise the product page."
+        },
+        "product_card_rating": {
+          "label": "Show rating",
+          "info": "Stars from the standard review metafields (reviews.rating), filled in by review apps."
         }
       }
     },
@@ -4253,6 +4495,40 @@
             "outline": "Outline",
             "neon": "Glowing outline"
           }
+        }
+      }
+    },
+    "delivery": {
+      "name": "Delivery estimate",
+      "settings": {
+        "paragraph_1": {
+          "content": "Rules for the \"Delivery estimate\" block on the product page and the first selectable date in the cart. Dates use the store’s time zone. Shopify’s delivery promise (Shop Promise) needs nothing: the theme already has its spot below the buy buttons."
+        },
+        "delivery_cutoff_hour": {
+          "label": "Cutoff time for same-day shipping",
+          "info": "Orders placed before this hour, on a business day, count from today.",
+          "unit": "h"
+        },
+        "delivery_processing_days": {
+          "label": "Processing days",
+          "info": "Business days before shipping.",
+          "unit": "d"
+        },
+        "delivery_transit_min": {
+          "label": "Minimum delivery time",
+          "unit": "d"
+        },
+        "delivery_transit_max": {
+          "label": "Maximum delivery time",
+          "unit": "d"
+        },
+        "delivery_saturday": {
+          "label": "Deliveries on Saturdays too"
+        },
+        "delivery_closed_days": {
+          "label": "Closing days",
+          "info": "No shipping or deliveries. One date per line: 2026-12-24 for one day, 12-25 for every year.",
+          "placeholder": "12-25\n12-26\n01-01"
         }
       }
     }

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Frecce di <scroll-carousel> (frontend/entrypoints/scroll-carousel.js): solo con JS, nascoste se la lista non
+  scorre (data-static). Il <scroll-carousel> deve avere la classe group/scroll.
+  Parametri: track_id (id della lista), class.
+
+  Uso: {% render 'scroll-carousel-arrows', track_id: track_id, class: 'justify-end' %}
+{%- endcomment -%}
+<div class="hidden items-center gap-2 js:flex group-data-static/scroll:hidden! {{ class }}">
+  <button
+    type="button"
+    class="button button-neutral button-icon"
+    aria-controls="{{ track_id }}"
+    aria-label="{{ 'sections.carousel.previous' | t }}"
+    aria-disabled="true"
+    data-scroll-previous
+  >
+    {% render 'icon', name: 'chevron-left', size: 20 %}
+  </button>
+  <button
+    type="button"
+    class="button button-neutral button-icon"
+    aria-controls="{{ track_id }}"
+    aria-label="{{ 'sections.carousel.next' | t }}"
+    data-scroll-next
+  >
+    {% render 'icon', name: 'chevron-right', size: 20 %}
+  </button>
+</div>

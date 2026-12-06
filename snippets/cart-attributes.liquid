@@ -21,6 +21,15 @@
 
     assign lead_seconds = settings.cart_delivery_lead_days | times: 86400
     assign min_date = 'now' | date: '%s' | plus: lead_seconds | date: '%Y-%m-%d'
+    # Mai prima del primo arrivo possibile (Impostazioni tema → Consegna stimata)
+    if settings.cart_delivery_date
+      capture earliest_date
+        render 'delivery-earliest-date'
+      endcapture
+      if earliest_date > min_date
+        assign min_date = earliest_date
+      endif
+    endif
     assign min_date_label = min_date | date: '%d/%m/%Y'
     if date_value != blank and date_value < min_date
       assign date_value = ''

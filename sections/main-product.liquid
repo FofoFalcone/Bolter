@@ -228,6 +228,11 @@
             show_dynamic_checkout: block.settings.show_dynamic_checkout,
             attributes: block.shopify_attributes
           %}
+          {%- comment -%}
+            Shop Promise: Shopify riempie questo contenitore sotto i pulsanti se il prodotto ha la promessa di consegna.
+            Fuori dalla parte buy-buttons, che al cambio variante viene sostituita.
+          {%- endcomment -%}
+          <div class="delivery-promise__promise-container empty:hidden"></div>
 
         {%- when 'description' -%}
           {%- if product.description != blank -%}
@@ -252,6 +257,32 @@
             %}
           {%- endif -%}
 
+        {%- when 'rating' -%}
+          {% render 'product-rating',
+            product: product,
+            size: 'md',
+            show_count: block.settings.show_count,
+            attributes: block.shopify_attributes
+          %}
+
+        {%- when 'delivery_estimate' -%}
+          {%- assign delivery_part = 'delivery-' | append: block.id -%}
+          {% render 'product-delivery-estimate',
+            variant: current_variant,
+            show_countdown: block.settings.show_countdown,
+            part: delivery_part,
+            attributes: block.shopify_attributes
+          %}
+
+        {%- when 'size_chart' -%}
+          {% render 'product-size-chart',
+            label: block.settings.label,
+            page: block.settings.page,
+            content: block.settings.content,
+            id: block.id,
+            attributes: block.shopify_attributes
+          %}
+
         {%- when 'text' -%}
           {%- if block.settings.text != blank -%}
             <div class="prose prose-theme max-w-none text-body" {{ block.shopify_attributes }}>
@@ -270,8 +301,33 @@
 </product-page>
 </s-view-event>
 
+{%- comment -%}
+  structured_data non include la valutazione: con i metafield standard delle recensioni si aggiunge aggregateRating
+  all'oggetto che restituisce (Product o ProductGroup).
+{%- endcomment -%}
+{%- liquid
+  assign product_ld = product | structured_data | strip
+  assign ld_rating = product.metafields.reviews.rating.value
+  assign ld_rating_count = product.metafields.reviews.rating_count.value | plus: 0
+  assign ld_last = product_ld | slice: -1
+  if ld_rating != blank and ld_rating_count > 0 and ld_last == '}'
+    assign ld_size = product_ld.size | minus: 1
+    capture rating_ld
+      echo ',"aggregateRating":{"@type":"AggregateRating","ratingValue":'
+      echo ld_rating.rating | json
+      echo ',"bestRating":'
+      echo ld_rating.scale_max | json
+      echo ',"worstRating":'
+      echo ld_rating.scale_min | json
+      echo ',"ratingCount":'
+      echo ld_rating_count
+      echo '}}'
+    endcapture
+    assign product_ld = product_ld | slice: 0, ld_size | append: rating_ld
+  endif
+-%}
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {{ product_ld }}
 </script>
 
 {% render 'vite-tag', entry: 'accordion.js' %}
@@ -544,6 +600,66 @@
           "id": "text",
           "label": "t:sections.main_product.blocks.text.settings.text.label",
           "default": "t:sections.main_product.blocks.text.settings.text.default"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "t:sections.main_product.blocks.rating.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.rating.settings.paragraph_1.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_count",
+          "label": "t:sections.main_product.blocks.rating.settings.show_count.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "delivery_estimate",
+      "name": "t:sections.main_product.blocks.delivery_estimate.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.delivery_estimate.settings.paragraph_1.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_countdown",
+          "label": "t:sections.main_product.blocks.delivery_estimate.settings.show_countdown.label",
+          "info": "t:sections.main_product.blocks.delivery_estimate.settings.show_countdown.info",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "size_chart",
+      "name": "t:sections.main_product.blocks.size_chart.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main_product.blocks.size_chart.settings.label.label",
+          "default": "t:sections.main_product.blocks.size_chart.settings.label.default"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main_product.blocks.size_chart.settings.page.label",
+          "info": "t:sections.main_product.blocks.size_chart.settings.page.info"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.size_chart.settings.content.label",
+          "info": "t:sections.main_product.blocks.size_chart.settings.content.info"
         }
       ]
     }

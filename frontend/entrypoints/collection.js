@@ -286,7 +286,7 @@ class ProductFacets extends HTMLElement {
     if (results?.querySelector('[data-animate-scroll]')) {
       import('@/scripts/animations.js').then(({ initAnimations }) => initAnimations(results));
     }
-    if (results?.querySelector('product-card [data-card-swatches]')) import('@/scripts/product-card.js');
+    if (results?.querySelector('product-card :is([data-card-swatches], [data-quick-add-form])')) import('@/scripts/product-card.js');
 
     const status = this.parentElement?.querySelector('[data-facets-status]');
     const count = this.querySelector('[data-facets-part="count"]');

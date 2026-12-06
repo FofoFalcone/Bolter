@@ -1,0 +1,77 @@
+{%- comment -%}
+  Riga di un prodotto consigliato nel carrello a cassetto (sections/cart-recommendations.liquid): immagine, nome,
+  prezzo e form verso cart/add (con più varianti la scelta è nel form). L'URL della Product Recommendations API
+  porta i parametri di tracciamento pr_*: va usato così com'è. Esclusi i prodotti non acquistabili subito.
+  Parametri: product.
+
+  Uso: {% render 'cart-recommendation', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign rec_variant = product.selected_or_first_available_variant
+  assign show_rec = true
+  if product.available == false or rec_variant.available == false or rec_variant.requires_selling_plan or product.gift_card?
+    assign show_rec = false
+  endif
+  assign rec_form_id = 'CartRecommendation-' | append: product.id
+-%}
+{%- if show_rec -%}
+  <li class="flex items-start gap-3" data-product-id="{{ product.id }}">
+    <a href="{{ product.url }}" class="media-loading relative size-16 shrink-0 overflow-hidden rounded-md bg-surface" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{-
+          product.featured_media
+          | image_url: width: 128
+          | image_tag: widths: '64, 128', sizes: '64px', loading: 'lazy', alt: '', class: 'size-full object-cover'
+        -}}
+      {%- endif -%}
+    </a>
+    <div class="flex min-w-0 flex-1 flex-col gap-2">
+      <div class="flex flex-col gap-0.5">
+        <a
+          href="{{ product.url }}"
+          class="rounded-sm text-body-sm font-semibold text-pretty text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {{- product.title | escape -}}
+        </a>
+        <div class="text-body-sm">{% render 'price', product: product, variant: rec_variant %}</div>
+      </div>
+      {%- form 'product', product, id: rec_form_id, class: 'flex flex-wrap items-center gap-2', data-cart-recommendation-form: '' -%}
+        <input type="hidden" name="quantity" value="1">
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ rec_variant.id }}">
+        {%- else -%}
+          <select
+            name="id"
+            class="min-h-9 max-w-44 min-w-0 flex-1 rounded-md border border-input-border bg-input py-1.5 ps-2 pe-7 text-body-sm text-input-foreground"
+            aria-label="{{ 'products.product.addons.variant' | t: product: product.title | escape }}"
+          >
+            {%- for rec_option in product.variants -%}
+              {%- if rec_option.available and rec_option.requires_selling_plan == false -%}
+                <option
+                  value="{{ rec_option.id }}"
+                  {% if rec_option.id == rec_variant.id %}
+                    selected
+                  {% endif %}
+                >
+                  {{- rec_option.title | escape }} – {{ rec_option.price | money -}}
+                </option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
+        <button
+          type="submit"
+          name="add"
+          class="button button-neutral button-sm"
+          aria-label="{{ 'sections.cart.recommendations.add' | t: name: product.title | escape }}"
+        >
+          {{- 'sections.cart.recommendations.add_short' | t -}}
+        </button>
+        <p class="w-full text-body-sm text-danger-foreground empty:hidden" role="alert"
+          data-recommendation-error
+          data-generic-error="{{ 'products.product.add_to_cart_error' | t | escape }}"
+        ></p>
+      {%- endform -%}
+    </div>
+  </li>
+{%- endif -%}

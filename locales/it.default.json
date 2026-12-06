@@ -171,7 +171,10 @@
       "more_values": {
         "one": "{{ product }}, {{ option }}: 1 altro valore",
         "other": "{{ product }}, {{ option }}: altri {{ count }} valori"
-      }
+      },
+      "quick_add": "Aggiungi {{ name }} al carrello",
+      "quick_add_added": "{{ name }} aggiunto al carrello",
+      "choose_options": "Scegli le opzioni di {{ name }}"
     },
     "pickup": {
       "available_at_html": "Ritiro disponibile presso <strong>{{ location }}</strong>",
@@ -180,6 +183,22 @@
       "unavailable": "Ritiro non disponibile al momento",
       "view_store": "Vedi i dettagli del negozio",
       "check_other_stores": "Controlla la disponibilità negli altri negozi"
+    },
+    "rating": {
+      "decimal_separator": ",",
+      "label": "Valutazione {{ rating }} su {{ max }}",
+      "count": {
+        "one": "1 recensione",
+        "other": "{{ count }} recensioni"
+      }
+    },
+    "delivery": {
+      "business_days": "Consegna in {{ range }} giorni lavorativi",
+      "arrives_range": "Arriva tra {{ from }} e {{ to }}",
+      "arrives_on": "Arriva {{ date }}",
+      "order_within": "Ordina entro {{ time }} per la spedizione di oggi",
+      "time_hours": "{{ hours }} h {{ minutes }} min",
+      "time_minutes": "{{ minutes }} min"
     }
   },
   "sections": {
@@ -264,6 +283,10 @@
         "saved": "Salvato",
         "error": "Non è stato possibile salvare. Riprova.",
         "date_error": "Scegli una data dal {{ date }} in poi."
+      },
+      "recommendations": {
+        "add": "Aggiungi {{ name }} al carrello",
+        "add_short": "Aggiungi"
       }
     },
     "hero": {
@@ -487,6 +510,16 @@
       "pause": "Ferma il conto alla rovescia",
       "resume": "Riprendi il conto alla rovescia",
       "editor_invalid": "Inserisci la data di fine nel formato AAAA-MM-GG (es. 2026-12-31) e l'ora nel formato HH:MM: senza una data valida la section non compare nel negozio."
+    },
+    "customer_photos": {
+      "list_label": "Foto dei clienti",
+      "empty_editor": "Aggiungi delle foto con i blocchi o scegli dei metaobject: senza voci la section non compare nel negozio.",
+      "photo_alt": "Foto di {{ name }}",
+      "view_post": "Vedi il post",
+      "by": "di {{ name }}"
+    },
+    "newsletter_popup": {
+      "your_code": "Il tuo codice:"
     }
   },
   "date_formats": {
