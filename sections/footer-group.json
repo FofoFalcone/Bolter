@@ -43,9 +43,15 @@
         "show_social": true,
         "show_payment_icons": true
       }
+    },
+    "newsletter_popup": {
+      "type": "newsletter-popup",
+      "disabled": true,
+      "settings": {}
     }
   },
   "order": [
-    "footer"
+    "footer",
+    "newsletter_popup"
   ]
 }
