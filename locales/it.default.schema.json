@@ -655,6 +655,46 @@
               "content": "Il cliente spunta gli accessori e li aggiunge al carrello insieme al prodotto. Non compaiono i prodotti esauriti o con abbonamento obbligatorio."
             }
           }
+        },
+        "rating": {
+          "name": "Valutazione",
+          "settings": {
+            "paragraph_1": {
+              "content": "Stelle e numero di recensioni dai metafield standard reviews.rating e reviews.rating_count, compilati dalle app di recensioni. Senza valutazione il blocco non compare."
+            },
+            "show_count": {
+              "label": "Mostra il numero di recensioni"
+            }
+          }
+        },
+        "delivery_estimate": {
+          "name": "Consegna stimata",
+          "settings": {
+            "paragraph_1": {
+              "content": "Date di arrivo calcolate da Impostazioni tema → Consegna stimata. Compare solo per le varianti disponibili che richiedono la spedizione."
+            },
+            "show_countdown": {
+              "label": "Mostra il tempo rimasto per la spedizione in giornata",
+              "info": "Solo se gli ordini partono il giorno stesso (giorni di preparazione: 0)."
+            }
+          }
+        },
+        "size_chart": {
+          "name": "Guida alle taglie",
+          "settings": {
+            "label": {
+              "label": "Testo del link",
+              "default": "Guida alle taglie"
+            },
+            "page": {
+              "label": "Pagina",
+              "info": "Per una tabella diversa per prodotto, collega un metafield prodotto di tipo \"Riferimento pagina\" (pulsante delle fonti dinamiche)."
+            },
+            "content": {
+              "label": "Testo",
+              "info": "Mostrato prima della pagina. Senza testo né pagina il link non compare."
+            }
+          }
         }
       }
     },
@@ -664,6 +704,28 @@
         "show_discount": {
           "label": "Campo per i codici sconto",
           "info": "Nel carrello a cassetto è richiudibile, per lasciare spazio agli articoli."
+        },
+        "header_1": {
+          "content": "Prodotti consigliati"
+        },
+        "show_recommendations": {
+          "label": "Mostra prodotti consigliati",
+          "info": "Scelti dalla Product Recommendations API in base al primo prodotto del carrello. I complementari si impostano nell'app Search & Discovery."
+        },
+        "recommendations_heading": {
+          "label": "Titolo",
+          "default": "Potrebbe piacerti anche"
+        },
+        "recommendations_intent": {
+          "label": "Tipo di consigli",
+          "options": {
+            "auto": "Complementari, altrimenti correlati",
+            "complementary": "Solo complementari",
+            "related": "Solo correlati"
+          }
+        },
+        "recommendations_limit": {
+          "label": "Numero di prodotti"
         }
       }
     },
@@ -3083,6 +3145,14 @@
         "entries": {
           "label": "Voci (solo con Metaobject)",
           "info": "Metaobject di tipo testimonial, campi: quote, author, detail, rating, avatar, logo, link, product. Nel template prodotto collega questa impostazione a un metafield elenco di testimonial: ogni prodotto mostra le sue, e senza voci la section non compare."
+        },
+        "layout": {
+          "label": "Disposizione",
+          "info": "Sotto i 750px le card scorrono sempre in orizzontale. Carosello: scorrono anche sugli schermi grandi, con le frecce.",
+          "options": {
+            "grid": "Griglia",
+            "carousel": "Carosello"
+          }
         }
       },
       "blocks": {
@@ -3733,6 +3803,170 @@
           "name": "Tab di media"
         }
       }
+    },
+    "cart_recommendations": {
+      "name": "Consigli del carrello"
+    },
+    "customer_photos": {
+      "name": "Foto dei clienti",
+      "settings": {
+        "heading": {
+          "label": "Titolo",
+          "default": "Scelti da voi"
+        },
+        "intro": {
+          "label": "Introduzione",
+          "default": "<p>Le foto dei nostri clienti. Tagga il tuo acquisto per comparire qui.</p>"
+        },
+        "align": {
+          "label": "Allineamento del titolo",
+          "options": {
+            "start": "A sinistra",
+            "center": "Al centro"
+          }
+        },
+        "header_1": {
+          "content": "Contenuti"
+        },
+        "source": {
+          "label": "Origine",
+          "info": "Metaobject: crea in Impostazioni → Dati personalizzati un tipo \"ugc_post\" con i campi media (file), handle, caption, product (riferimento prodotto) e link (URL).",
+          "options": {
+            "blocks": "Blocchi della section",
+            "metaobjects": "Metaobject"
+          }
+        },
+        "entries": {
+          "label": "Voci",
+          "info": "Nel template prodotto collegalo a un metafield elenco di metaobject: ogni prodotto mostra le sue foto."
+        },
+        "header_2": {
+          "content": "Aspetto"
+        },
+        "columns_desktop": {
+          "label": "Foto per riga sugli schermi grandi"
+        },
+        "ratio": {
+          "label": "Formato delle foto",
+          "options": {
+            "portrait": "Verticale 4:5",
+            "square": "Quadrato",
+            "story": "Storia 9:16"
+          }
+        },
+        "show_product": {
+          "label": "Mostra il prodotto collegato"
+        },
+        "color_scheme": {
+          "label": "Schema di colori"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Immagine"
+            },
+            "video": {
+              "label": "Video",
+              "info": "Al posto dell'immagine. Parte solo quando il cliente preme play."
+            },
+            "handle": {
+              "label": "Autore",
+              "placeholder": "@nome.cliente"
+            },
+            "caption": {
+              "label": "Didascalia"
+            },
+            "product": {
+              "label": "Prodotto"
+            },
+            "link": {
+              "label": "Link al post originale"
+            }
+          }
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Foto dei clienti"
+        }
+      }
+    },
+    "newsletter_popup": {
+      "name": "Pop-up newsletter",
+      "settings": {
+        "paragraph_1": {
+          "content": "Compare su tutte le pagine, una volta ogni tanto. Nell'editor si apre selezionando la section. Sotto i 750px è un riquadro in basso che lascia usare la pagina."
+        },
+        "header_1": {
+          "content": "Quando compare"
+        },
+        "trigger": {
+          "label": "Apertura",
+          "info": "\"Sta per uscire\" si riconosce solo con il mouse: su smartphone e tablet vale il ritardo.",
+          "options": {
+            "delay": "Dopo qualche secondo",
+            "scroll": "A metà pagina",
+            "exit": "Quando il cliente sta per uscire"
+          }
+        },
+        "delay": {
+          "label": "Ritardo",
+          "unit": "s"
+        },
+        "frequency": {
+          "label": "Dopo la chiusura, ricompare tra",
+          "info": "Dopo l'iscrizione non ricompare più.",
+          "unit": "gg"
+        },
+        "header_2": {
+          "content": "Contenuto"
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Solo da 750px, a lato del testo."
+        },
+        "heading": {
+          "label": "Titolo",
+          "default": "Resta aggiornato"
+        },
+        "text": {
+          "label": "Testo",
+          "default": "<p>Novità, lanci e offerte riservate agli iscritti. Niente spam.</p>"
+        },
+        "discount_code": {
+          "label": "Codice sconto",
+          "info": "Mostrato dopo l'iscrizione. Crealo prima in Sconti; vuoto = nessun codice."
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "success_message": {
+          "label": "Messaggio di conferma"
+        },
+        "tags": {
+          "label": "Tag del cliente",
+          "info": "Aggiunti al cliente iscritto, separati da virgole: servono a riconoscere chi arriva dal pop-up.",
+          "default": "newsletter, popup"
+        },
+        "consent": {
+          "label": "Consenso",
+          "options": {
+            "notice": "Nota sotto il campo",
+            "checkbox": "Casella da spuntare"
+          }
+        },
+        "color_scheme": {
+          "label": "Schema di colori"
+        }
+      },
+      "presets": {
+        "preset_1": {
+          "name": "Pop-up newsletter"
+        }
+      }
     }
   },
   "settings_schema": {
@@ -3910,6 +4144,14 @@
         "product_card_collection_url": {
           "label": "Apri i prodotti dentro la collezione",
           "info": "Dalle card di una collezione il prodotto si apre con la collezione nell'indirizzo e nel percorso di navigazione (Home › Collezione › Prodotto). L'indirizzo canonico resta quello del prodotto."
+        },
+        "product_card_quick_add": {
+          "label": "Aggiunta rapida",
+          "info": "Pulsante + sull'immagine. Con una sola variante aggiunge subito al carrello; con più varianti apre l'anteprima rapida, se la section la usa, altrimenti la pagina prodotto."
+        },
+        "product_card_rating": {
+          "label": "Mostra la valutazione",
+          "info": "Stelle dai metafield standard delle recensioni (reviews.rating), compilati dalle app di recensioni."
         }
       }
     },
@@ -4244,6 +4486,40 @@
             "outline": "Contorno",
             "neon": "Contorno luminoso"
           }
+        }
+      }
+    },
+    "delivery": {
+      "name": "Consegna stimata",
+      "settings": {
+        "paragraph_1": {
+          "content": "Regole del blocco \"Consegna stimata\" della pagina prodotto e prima data selezionabile nel carrello. Le date si calcolano sul fuso orario del negozio. Per la promessa di consegna di Shopify (Shop Promise) non serve nulla: il tema ha già il posto sotto i pulsanti d'acquisto."
+        },
+        "delivery_cutoff_hour": {
+          "label": "Orario limite per la spedizione in giornata",
+          "info": "Gli ordini fatti prima di quest'ora, in un giorno lavorativo, contano da oggi.",
+          "unit": "h"
+        },
+        "delivery_processing_days": {
+          "label": "Giorni di preparazione",
+          "info": "Giorni lavorativi prima della spedizione.",
+          "unit": "gg"
+        },
+        "delivery_transit_min": {
+          "label": "Tempo di consegna minimo",
+          "unit": "gg"
+        },
+        "delivery_transit_max": {
+          "label": "Tempo di consegna massimo",
+          "unit": "gg"
+        },
+        "delivery_saturday": {
+          "label": "Consegne anche di sabato"
+        },
+        "delivery_closed_days": {
+          "label": "Giorni di chiusura",
+          "info": "Né spedizioni né consegne. Una data per riga: 2026-12-24 per un giorno, 12-25 per ogni anno.",
+          "placeholder": "12-25\n12-26\n01-01"
         }
       }
     }

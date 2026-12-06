@@ -1,0 +1,60 @@
+{%- comment -%}
+  Prima data di arrivo possibile (AAAA-MM-GG) con le regole di Impostazioni tema → Consegna stimata: stesso
+  calcolo di frontend/scripts/delivery-estimate.js, da tenere allineato. Solo per pagine non in cache (carrello):
+  'now' è l'ora del rendering. Si parte da mezzogiorno, così i cambi d'ora non spostano il giorno.
+
+  Uso: {%- capture earliest -%}{% render 'delivery-earliest-date' %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign closed_list = settings.delivery_closed_days | newline_to_br | strip_newlines | replace: '<br />', ',' | remove: ' ' | split: ','
+  assign hour = 'now' | date: '%H' | plus: 0
+  assign day = 'now' | date: '%Y-%m-%d' | append: ' 12:00' | date: '%s' | plus: 0
+
+  # Oggi conta come giorno di spedizione solo se lavorativo e prima dell'orario limite
+  assign weekday = day | date: '%u' | plus: 0
+  assign iso = day | date: '%Y-%m-%d'
+  assign month_day = day | date: '%m-%d'
+  assign ship_steps = settings.delivery_processing_days
+  if weekday > 5 or hour >= settings.delivery_cutoff_hour or closed_list contains iso or closed_list contains month_day
+    assign ship_steps = ship_steps | plus: 1
+  endif
+
+  if ship_steps > 0
+    for step in (1..ship_steps)
+      for attempt in (1..30)
+        assign day = day | plus: 86400
+        assign weekday = day | date: '%u' | plus: 0
+        assign iso = day | date: '%Y-%m-%d'
+        assign month_day = day | date: '%m-%d'
+        if weekday <= 5
+          unless closed_list contains iso or closed_list contains month_day
+            break
+          endunless
+        endif
+      endfor
+    endfor
+  endif
+
+  assign last_delivery_weekday = 5
+  if settings.delivery_saturday
+    assign last_delivery_weekday = 6
+  endif
+  assign transit_steps = settings.delivery_transit_min
+  if transit_steps > 0
+    for step in (1..transit_steps)
+      for attempt in (1..30)
+        assign day = day | plus: 86400
+        assign weekday = day | date: '%u' | plus: 0
+        assign iso = day | date: '%Y-%m-%d'
+        assign month_day = day | date: '%m-%d'
+        if weekday <= last_delivery_weekday
+          unless closed_list contains iso or closed_list contains month_day
+            break
+          endunless
+        endif
+      endfor
+    endfor
+  endif
+
+  echo day | date: '%Y-%m-%d'
+-%}

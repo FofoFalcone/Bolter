@@ -17,6 +17,17 @@
   assign columns = s.columns_desktop | at_most: item_count | at_least: 1
   assign columns_md = columns | at_most: 2
 
+  # Carosello: stessa lista che scorre anche da 750px, con le frecce (frontend/entrypoints/scroll-carousel.js)
+  assign carousel = false
+  assign item_class = nil
+  if s.layout == 'carousel'
+    assign carousel = true
+    assign columns = s.columns_desktop
+    assign columns_md = columns | at_most: 2
+    assign item_class = 'flex w-[85%] max-w-sm shrink-0 snap-start md:w-[calc((100%-(var(--columns-md)-1)*1.5rem)/var(--columns-md))] md:max-w-none lg:w-[calc((100%-(var(--columns)-1)*1.5rem)/var(--columns))]'
+  endif
+  assign track_id = 'Testimonials-' | append: section.id
+
   case s.style
     when 'border'
       assign card_class = 'card-colors card-border rounded-lg bg-background p-6 text-foreground md:p-8'
@@ -57,8 +68,20 @@
     {%- comment -%}
       pb-6 -mb-4: senza, con il fade-up (24px) e overflow-x la lista scorrerebbe in verticale catturando il tocco.
     {%- endcomment -%}
+    {%- if carousel -%}
+      <scroll-carousel class="group/scroll flex flex-col gap-6">
+      {%- capture list_class -%}
+        -mx-(--page-gutter) -mb-4 flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:gap-6 md:scroll-px-0 md:px-0
+      {%- endcapture -%}
+    {%- else -%}
+      {%- capture list_class -%}
+        -mx-(--page-gutter) -mb-4 flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:mb-0 md:grid md:grid-cols-[repeat(var(--columns-md),minmax(0,1fr))] md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]
+      {%- endcapture -%}
+    {%- endif -%}
     <ul
-      class="-mx-(--page-gutter) -mb-4 flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-4 overflow-x-auto px-(--page-gutter) pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:mx-0 md:mb-0 md:grid md:grid-cols-[repeat(var(--columns-md),minmax(0,1fr))] md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-[repeat(var(--columns),minmax(0,1fr))]"
+      id="{{ track_id }}"
+      class="{{ list_class }}"
+      data-scroll-track
       style="--columns: {{ columns }}; --columns-md: {{ columns_md }};"
       role="list"
       aria-label="{{ list_label | escape }}"
@@ -91,7 +114,8 @@
             card_class: card_class,
             align_class: align_class,
             logo_class: logo_class,
-            align: s.align
+            align: s.align,
+            item_class: item_class
           %}
         {%- endfor -%}
       {%- else -%}
@@ -111,13 +135,21 @@
             align_class: align_class,
             logo_class: logo_class,
             align: s.align,
+            item_class: item_class,
             attributes: block.shopify_attributes
           %}
         {%- endfor -%}
       {%- endif -%}
     </ul>
+    {%- if carousel -%}
+        {% render 'scroll-carousel-arrows', track_id: track_id, class: 'justify-end' %}
+      </scroll-carousel>
+    {%- endif -%}
   {%- endif -%}
 </div>
+{%- if carousel and item_count > 0 -%}
+  {% render 'vite-tag-deferred', entry: 'scroll-carousel.js', section_index: section.index %}
+{%- endif -%}
 {%- endif -%}
 
 {% schema %}
@@ -204,6 +236,23 @@
     {
       "type": "header",
       "content": "t:sections.testimonials.settings.header_1.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.testimonials.settings.layout.label",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.testimonials.settings.layout.options.grid"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.testimonials.settings.layout.options.carousel"
+        }
+      ],
+      "default": "grid",
+      "info": "t:sections.testimonials.settings.layout.info"
     },
     {
       "type": "range",

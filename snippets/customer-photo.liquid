@@ -1,0 +1,110 @@
+{%- comment -%}
+  Una foto o un video di un cliente (sections/customer-photos.liquid), uguale per blocchi e metaobject.
+  media: immagine o video (setting, oppure campo file del metaobject); senza media nel negozio non si stampa.
+  Parametri: media, handle, caption, product, link, ratio_class, sizes, defer_media, show_product, attributes.
+
+  Uso: {% render 'customer-photo', media: b.image, handle: b.handle, ratio_class: ratio_class, sizes: sizes %}
+{%- endcomment -%}
+{%- if media != blank or request.design_mode -%}
+  {%- liquid
+    assign photo_alt = media.alt
+    if photo_alt == blank and handle != blank
+      assign photo_alt = 'sections.customer_photos.photo_alt' | t: name: handle
+    endif
+  -%}
+  <li
+    class="flex w-[70%] max-w-xs shrink-0 snap-start flex-col gap-3 md:w-[calc((100%-3rem)/2.5)] md:max-w-none lg:w-[calc((100%-(var(--columns)-1)*1.5rem)/var(--columns))]"
+    {{ attributes }}
+  >
+    <figure class="flex flex-col gap-3">
+      <div class="media-loading relative overflow-hidden rounded-lg bg-surface {{ ratio_class }}">
+        {%- if media == blank -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 size-full fill-subtle' }}
+        {%- elsif media.media_type == 'video' -%}
+          {%- comment -%} Parte solo con il clic del cliente: preload none, controlli nativi {%- endcomment -%}
+          {{
+            media
+            | video_tag:
+              controls: true,
+              preload: 'none',
+              playsinline: true,
+              image_size: '800x',
+              class: 'absolute inset-0 size-full object-cover'
+          }}
+        {%- else -%}
+          {%- capture photo_image -%}
+            {{
+              media
+              | image_url: width: 1000
+              | image_tag:
+                loading: 'lazy',
+                widths: '300, 400, 500, 600, 800, 1000',
+                sizes: sizes,
+                alt: photo_alt,
+                class: 'absolute inset-0 size-full object-cover'
+            }}
+          {%- endcapture -%}
+          {%- render 'deferred-media', content: photo_image, defer: defer_media -%}
+        {%- endif -%}
+      </div>
+
+      {%- if handle != blank or caption != blank or link != blank -%}
+        <figcaption class="flex flex-col gap-1 text-body-sm">
+          {%- if handle != blank or link != blank -%}
+            <p class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              {%- if handle != blank -%}
+                <span class="font-semibold text-foreground">{{ handle | escape }}</span>
+              {%- endif -%}
+              {%- if link != blank -%}
+                <a
+                  href="{{ link }}"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1 rounded-sm text-foreground underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {{- 'sections.customer_photos.view_post' | t -}}
+                  <span class="sr-only">
+                    {%- if handle != blank %} {{ 'sections.customer_photos.by' | t: name: handle }}{% endif -%}
+                    , {{ 'accessibility.new_window' | t -}}
+                  </span>
+                  {% render 'icon', name: 'arrow-up-right', size: 16, class: 'shrink-0' %}
+                </a>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if caption != blank -%}
+            <p class="line-clamp-3 text-pretty text-foreground/80">{{ caption | escape }}</p>
+          {%- endif -%}
+        </figcaption>
+      {%- endif -%}
+    </figure>
+
+    {%- if show_product and product != blank -%}
+      <s-view-event
+        class="mt-auto block"
+        view-event-trigger="intersect"
+        view-event-payload='{{ product | standard_event_data: "view" | escape }}'
+      >
+        <a
+          href="{{ product.url }}"
+          class="flex items-center gap-3 rounded-md border border-border p-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+        >
+          {%- if product.featured_media -%}
+            <span class="size-10 shrink-0 overflow-hidden rounded-sm bg-surface">
+              {{-
+                product.featured_media
+                | image_url: width: 80
+                | image_tag: widths: '40, 80', sizes: '40px', loading: 'lazy', alt: '', class: 'size-full object-cover'
+              -}}
+            </span>
+          {%- endif -%}
+          <span class="flex min-w-0 flex-1 flex-col">
+            <span class="truncate text-body-sm font-semibold text-foreground">{{ product.title | escape }}</span>
+            <span class="text-body-sm">{% render 'price', product: product %}</span>
+          </span>
+          {% render 'icon', name: 'chevron-right', size: 16, class: 'shrink-0 text-foreground' %}
+        </a>
+      </s-view-event>
+    {%- endif -%}
+  </li>
+{%- endif -%}

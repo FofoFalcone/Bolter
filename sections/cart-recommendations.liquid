@@ -1,0 +1,20 @@
+{%- comment -%}
+  Risposta della Product Recommendations API per i consigli del carrello a cassetto: solo le righe, richieste da
+  <cart-recommendations> (frontend/entrypoints/cart.js). Niente preset: non si aggiunge dall'editor.
+  I prodotti già nel carrello li toglie il JS (la risposta resta in cache mentre il carrello cambia).
+{%- endcomment -%}
+<ul class="flex flex-col gap-4" role="list" data-recommendations-list>
+  {%- if recommendations.performed? -%}
+    {%- for product in recommendations.products -%}
+      {% render 'cart-recommendation', product: product %}
+    {%- endfor -%}
+  {%- endif -%}
+</ul>
+
+{% schema %}
+{
+  "name": "t:sections.cart_recommendations.name",
+  "tag": "div",
+  "class": "section-cart-recommendations"
+}
+{% endschema %}

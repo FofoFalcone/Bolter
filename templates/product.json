@@ -56,13 +56,25 @@
             "content": "<p>Spedizione gratuita sopra i 50 €. Resi entro 14 giorni dalla consegna.</p>",
             "page": ""
           }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "show_count": true
+          }
+        },
+        "size_chart": {
+          "type": "size_chart",
+          "settings": {}
         }
       },
       "block_order": [
         "vendor",
         "title",
+        "rating",
         "price",
         "variant_picker",
+        "size_chart",
         "quantity",
         "buy_buttons",
         "pickup",
