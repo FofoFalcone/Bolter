@@ -1,5 +1,6 @@
 /**
- * Carrello: <cart-items> (pagina e cassetto), <cart-discount>, <cart-attributes>, <cart-drawer>.
+ * Carrello: <cart-items> (pagina e cassetto), <cart-discount>, <cart-attributes>, <cart-drawer>,
+ * <cart-recommendations> (consigli nel cassetto).
  * Markup: sections/main-cart.liquid, sections/cart-drawer.liquid, snippets/cart-*.liquid. Senza JS tutto
  * funziona con il form verso routes.cart_url. Le chiamate passano da scripts/cart-api.js.
  * Il cassetto è un <dialog> nativo; Shopify.actions.openCart è configurata in scripts/standard-events.js.
@@ -15,7 +16,7 @@ import {
 } from '../scripts/cart-api.js';
 import { prefersReducedMotion } from '../scripts/reduced-motion.js';
 import { syncQuantitySteps } from '../scripts/quantity-steps.js';
-import { withCartEvent } from '../scripts/standard-events.js';
+import { fetchAjaxCart, withCartEvent } from '../scripts/standard-events.js';
 import { showToast } from '../scripts/toast.js';
 
 const QUANTITY_DEBOUNCE_MS = 400;
@@ -443,6 +444,98 @@ class CartAttributes extends HTMLElement {
   }
 }
 
+/**
+ * Consigli nel cassetto: Product Recommendations API (sections/cart-recommendations.liquid) per il primo prodotto
+ * del carrello, richiesti alla prima apertura. <cart-items> si ri-renderizza a ogni modifica: le risposte restano in
+ * cache per URL e i prodotti già nel carrello (data-in-cart, sempre aggiornato) si tolgono qui.
+ * Intent 'auto': complementari (da impostare in Search & Discovery), se vuoti correlati.
+ */
+const recommendationsCache = new Map();
+
+function fetchRecommendations(url) {
+  let request = recommendationsCache.get(url);
+  if (!request) {
+    request = fetch(url, { priority: 'low' }).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
+    });
+    request.catch(() => recommendationsCache.delete(url));
+    recommendationsCache.set(url, request);
+  }
+  return request;
+}
+
+class CartRecommendations extends HTMLElement {
+  connectedCallback() {
+    this.abort = new AbortController();
+    const { signal } = this.abort;
+    this.addEventListener('submit', this.onSubmit, { signal });
+    if (this.closest('dialog')?.open) this.load();
+    else document.addEventListener('cart-drawer:open', () => this.load(), { signal, once: true });
+  }
+
+  disconnectedCallback() {
+    this.abort?.abort();
+  }
+
+  async rowsFor(intent) {
+    const url = new URL(this.dataset.url, window.location.origin);
+    url.searchParams.set('intent', intent);
+    const html = new DOMParser().parseFromString(await fetchRecommendations(url.toString()), 'text/html');
+    const inCart = new Set((this.dataset.inCart ?? '').split(','));
+    return Array.from(html.querySelectorAll('[data-recommendations-list] > li[data-product-id]')).filter(
+      (row) => !inCart.has(row.dataset.productId),
+    );
+  }
+
+  async load() {
+    if (this.loading) return;
+    this.loading = true;
+    const intent = this.dataset.intent || 'auto';
+    let rows = [];
+    try {
+      rows = await this.rowsFor(intent === 'auto' ? 'complementary' : intent);
+      if (!rows.length && intent === 'auto') rows = await this.rowsFor('related');
+    } catch {
+      rows = [];
+    }
+    if (!this.isConnected) return;
+    const list = this.querySelector('[data-recommendations-list]');
+    list.replaceChildren(...rows.slice(0, Number(this.dataset.limit) || 3).map((row) => document.importNode(row, true)));
+    this.hidden = !list.children.length;
+    this.removeAttribute('aria-busy');
+  }
+
+  onSubmit = async (event) => {
+    const form = event.target.closest('[data-cart-recommendation-form]');
+    if (!form) return;
+    event.preventDefault();
+    const button = form.querySelector('button[name="add"]');
+    if (button.getAttribute('aria-busy') === 'true') return;
+    const errorBox = form.querySelector('[data-recommendation-error]');
+    errorBox.textContent = '';
+    button.setAttribute('aria-busy', 'true');
+
+    const formData = new FormData(form);
+    try {
+      const data = await withCartEvent({
+        target: this,
+        eventClass: 'CartLinesUpdateEvent',
+        payload: { action: 'add', context: 'dialog', lines: [{ merchandiseId: String(formData.get('id')), quantity: 1 }] },
+        run: () => postCart('add', formData),
+        getCart: fetchAjaxCart,
+      });
+      // Il cassetto si ri-renderizza: questa riga sparisce e il focus va al titolo
+      renderCartSections(data.sections);
+      announce(`${document.querySelector('[data-cart-status]')?.dataset.updated ?? ''} ${freeShippingText()}`.trim());
+      document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+    } catch (error) {
+      button.removeAttribute('aria-busy');
+      errorBox.textContent = error.data ? error.message : (errorBox.dataset.genericError ?? error.message);
+    }
+  };
+}
+
 class CartDrawer extends HTMLElement {
   connectedCallback() {
     this.dialog = this.querySelector('dialog');
@@ -464,7 +557,9 @@ class CartDrawer extends HTMLElement {
   }
 
   open() {
-    if (!this.dialog.open) this.dialog.showModal();
+    if (this.dialog.open) return;
+    this.dialog.showModal();
+    document.dispatchEvent(new CustomEvent('cart-drawer:open'));
   }
 
   close() {
@@ -489,3 +584,4 @@ if (!customElements.get('cart-items')) customElements.define('cart-items', CartI
 if (!customElements.get('cart-drawer')) customElements.define('cart-drawer', CartDrawer);
 if (!customElements.get('cart-discount')) customElements.define('cart-discount', CartDiscount);
 if (!customElements.get('cart-attributes')) customElements.define('cart-attributes', CartAttributes);
+if (!customElements.get('cart-recommendations')) customElements.define('cart-recommendations', CartRecommendations);

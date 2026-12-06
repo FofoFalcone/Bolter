@@ -42,9 +42,9 @@ function loadAnimations(root = document) {
   );
 }
 
-// Selettore colore delle card: prima del JS la card resta un link alla pagina prodotto
+// Selettore colore e aggiunta rapida delle card: prima del JS link alla pagina prodotto e form verso il carrello
 function loadProductCards(root = document) {
-  const cards = root.querySelectorAll('product-card:has([data-card-swatches])');
+  const cards = root.querySelectorAll('product-card:has([data-card-swatches], [data-quick-add-form])');
   if (cards.length) loadWhenNeeded(cards, () => import('../scripts/product-card.js'));
 }
 

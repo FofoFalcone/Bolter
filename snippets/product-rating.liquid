@@ -1,0 +1,53 @@
+{%- comment -%}
+  Stelle della valutazione dai metafield standard reviews.rating e reviews.rating_count, compilati dalle app di
+  recensioni. Senza valutazione non stampa nulla. Stelle decorative: il valore si legge nel testo nascosto.
+  Parametri: product, size ('sm' card | 'md' pagina prodotto), show_count (true/false), class, attributes.
+
+  Uso: {% render 'product-rating', product: product, size: 'sm', show_count: true %}
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- if rating != blank and rating.rating != blank -%}
+  {%- liquid
+    assign scale_min = rating.scale_min | plus: 0
+    assign scale_max = rating.scale_max | plus: 0
+    assign rating_value = rating.rating | plus: 0
+    assign scale_span = scale_max | minus: scale_min
+    assign rating_percent = 0
+    if scale_span > 0
+      assign rating_percent = rating_value | minus: scale_min | times: 100.0 | divided_by: scale_span | at_least: 0 | at_most: 100 | round: 1
+    endif
+    assign separator = 'products.rating.decimal_separator' | t
+    assign rating_text = rating_value | round: 1 | append: '' | replace: '.', separator
+    assign max_text = scale_max | round | append: ''
+    assign rating_count = product.metafields.reviews.rating_count.value | plus: 0
+
+    assign icon_size = 16
+    assign text_class = 'text-body-sm'
+    if size == 'md'
+      assign icon_size = 20
+      assign text_class = 'text-body'
+    endif
+  -%}
+  <p class="flex items-center gap-1.5 {{ text_class }} text-foreground {{ class }}" {{ attributes }}>
+    <span class="relative inline-flex shrink-0" aria-hidden="true">
+      <span class="flex text-foreground/20">
+        {%- for i in (1..5) -%}
+          {% render 'icon', name: 'star-solid', size: icon_size, class: 'shrink-0' %}
+        {%- endfor -%}
+      </span>
+      <span class="absolute inset-y-0 start-0 flex w-(--rating) overflow-hidden" style="--rating: {{ rating_percent }}%;">
+        {%- for i in (1..5) -%}
+          {% render 'icon', name: 'star-solid', size: icon_size, class: 'shrink-0' %}
+        {%- endfor -%}
+      </span>
+    </span>
+    <span class="sr-only">{{ 'products.rating.label' | t: rating: rating_text, max: max_text }}</span>
+    <span class="font-semibold" aria-hidden="true">{{ rating_text }}</span>
+    {%- if show_count and rating_count > 0 -%}
+      <span class="text-muted">
+        <span aria-hidden="true">({{ rating_count }})</span>
+        <span class="sr-only">{{ 'products.rating.count' | t: count: rating_count }}</span>
+      </span>
+    {%- endif -%}
+  </p>
+{%- endif -%}

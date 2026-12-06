@@ -46,7 +46,7 @@ class ProductRecommendations extends HTMLElement {
       initScrollRegions(this);
 
       initAnimations?.(this, { animateInView: true });
-      if (this.querySelector('product-card [data-card-swatches]')) import('@/scripts/product-card.js');
+      if (this.querySelector('product-card :is([data-card-swatches], [data-quick-add-form])')) import('@/scripts/product-card.js');
     } catch (error) {
       if (error.name !== 'AbortError') this.hide();
     }

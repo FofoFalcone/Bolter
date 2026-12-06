@@ -36,15 +36,52 @@
       {% render 'cart-free-shipping', section_id: section.id, class: 'border-b border-border px-6 py-3' %}
 
       {%- if cart.item_count > 0 -%}
-        <form
-          action="{{ routes.cart_url }}"
-          method="post"
-          id="CartForm-{{ section.id }}"
-          class="flex-1 overflow-y-auto px-6 py-4"
-          novalidate
-        >
-          {% render 'cart-line-items', section_id: section.id, image_size: 80 %}
-        </form>
+        {%- comment -%} Consigli fuori dal form del carrello: ognuno ha il proprio form verso cart/add {%- endcomment -%}
+        <div class="flex-1 overflow-y-auto">
+          <form
+            action="{{ routes.cart_url }}"
+            method="post"
+            id="CartForm-{{ section.id }}"
+            class="px-6 py-4"
+            novalidate
+          >
+            {% render 'cart-line-items', section_id: section.id, image_size: 80 %}
+          </form>
+
+          {%- if section.settings.show_recommendations -%}
+            {%- liquid
+              assign rec_limit = section.settings.recommendations_limit
+              assign in_cart_ids = cart.items | map: 'product_id' | uniq
+              # Ne servono di più: quelli già nel carrello si scartano
+              assign request_limit = rec_limit | plus: in_cart_ids.size | at_most: 10
+              assign rec_url = routes.product_recommendations_url | append: '?section_id=cart-recommendations&product_id=' | append: cart.items.first.product_id | append: '&limit=' | append: request_limit
+            -%}
+            <cart-recommendations
+              class="hidden border-t border-border px-6 py-5 js:block"
+              data-url="{{ rec_url }}"
+              data-intent="{{ section.settings.recommendations_intent }}"
+              data-limit="{{ rec_limit }}"
+              data-in-cart="{{ in_cart_ids | join: ',' }}"
+              aria-busy="true"
+            >
+              <h3 class="mb-4 text-body font-semibold text-headings">
+                {{- section.settings.recommendations_heading | escape -}}
+              </h3>
+              <ul class="flex flex-col gap-4" role="list" data-recommendations-list>
+                {%- for i in (1..rec_limit) -%}
+                  <li class="flex items-start gap-3" aria-hidden="true">
+                    <div class="skeleton size-16 shrink-0 rounded-md"></div>
+                    <div class="flex flex-1 flex-col gap-2">
+                      <div class="skeleton h-4 w-3/4 rounded-sm"></div>
+                      <div class="skeleton h-4 w-1/3 rounded-sm"></div>
+                      <div class="skeleton h-9 w-24 rounded-button"></div>
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </cart-recommendations>
+          {%- endif -%}
+        </div>
 
         {%- comment -%} max-h: con codici sconto e attributi aperti il riepilogo scorre, le righe restano visibili {%- endcomment -%}
         <div class="flex max-h-[70dvh] flex-col gap-3 overflow-y-auto border-t border-border bg-surface px-6 py-4">
@@ -83,6 +120,55 @@
       "label": "t:sections.cart_drawer.settings.show_discount.label",
       "info": "t:sections.cart_drawer.settings.show_discount.info",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cart_drawer.settings.header_1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommendations",
+      "label": "t:sections.cart_drawer.settings.show_recommendations.label",
+      "info": "t:sections.cart_drawer.settings.show_recommendations.info",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recommendations_heading",
+      "label": "t:sections.cart_drawer.settings.recommendations_heading.label",
+      "default": "t:sections.cart_drawer.settings.recommendations_heading.default",
+      "visible_if": "{{ section.settings.show_recommendations }}"
+    },
+    {
+      "type": "select",
+      "id": "recommendations_intent",
+      "label": "t:sections.cart_drawer.settings.recommendations_intent.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.cart_drawer.settings.recommendations_intent.options.auto"
+        },
+        {
+          "value": "complementary",
+          "label": "t:sections.cart_drawer.settings.recommendations_intent.options.complementary"
+        },
+        {
+          "value": "related",
+          "label": "t:sections.cart_drawer.settings.recommendations_intent.options.related"
+        }
+      ],
+      "default": "auto",
+      "visible_if": "{{ section.settings.show_recommendations }}"
+    },
+    {
+      "type": "range",
+      "id": "recommendations_limit",
+      "label": "t:sections.cart_drawer.settings.recommendations_limit.label",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.show_recommendations }}"
     }
   ]
 }

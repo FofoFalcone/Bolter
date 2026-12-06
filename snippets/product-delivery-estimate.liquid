@@ -1,0 +1,52 @@
+{%- comment -%}
+  Consegna stimata (blocco di main-product): regole da Impostazioni tema → Consegna stimata. Shopify non espone
+  date di consegna al Liquid e la pagina può arrivare dalla cache: le date le calcola delivery-estimate.js
+  nel browser; senza JS resta l'intervallo in giorni lavorativi. Fuso del negozio da 'now' | date: '%z'.
+  Parametri: variant, show_countdown, part (nome della parte aggiornata al cambio variante), attributes.
+
+  Uso: {% render 'product-delivery-estimate', variant: current_variant, show_countdown: true, part: 'delivery' %}
+{%- endcomment -%}
+<div class="empty:hidden" data-product-part="{{ part }}" {{ attributes }}>
+  {%- if variant != blank and variant.available and variant.requires_shipping -%}
+    {%- liquid
+      assign transit_min = settings.delivery_transit_min
+      assign transit_max = settings.delivery_transit_max | at_least: transit_min
+      assign total_min = transit_min | plus: settings.delivery_processing_days
+      assign total_max = transit_max | plus: settings.delivery_processing_days
+      assign days_range = total_min | append: ''
+      if total_max > total_min
+        assign days_range = days_range | append: '–' | append: total_max
+      endif
+      assign closed_days = settings.delivery_closed_days | newline_to_br | strip_newlines | replace: '<br />', ',' | remove: ' '
+    -%}
+    <delivery-estimate
+      class="flex flex-col gap-2 rounded-lg border border-border px-4 py-3 text-body-sm text-foreground"
+      data-offset="{{ 'now' | date: '%z' }}"
+      data-cutoff="{{ settings.delivery_cutoff_hour }}"
+      data-processing="{{ settings.delivery_processing_days }}"
+      data-transit-min="{{ transit_min }}"
+      data-transit-max="{{ transit_max }}"
+      data-saturday="{{ settings.delivery_saturday }}"
+      data-closed="{{ closed_days | escape }}"
+      data-locale="{{ request.locale.iso_code }}"
+      data-text-range="{{ 'products.delivery.arrives_range' | t: from: '{from}', to: '{to}' | escape }}"
+      data-text-single="{{ 'products.delivery.arrives_on' | t: date: '{date}' | escape }}"
+      {% if show_countdown %}
+        data-text-countdown="{{ 'products.delivery.order_within' | t: time: '{time}' | escape }}"
+        data-text-hours="{{ 'products.delivery.time_hours' | t: hours: '{hours}', minutes: '{minutes}' | escape }}"
+        data-text-minutes="{{ 'products.delivery.time_minutes' | t: minutes: '{minutes}' | escape }}"
+      {% endif %}
+    >
+      <p class="flex items-start gap-3">
+        {% render 'icon', name: 'truck', size: 20, class: 'mt-px shrink-0' %}
+        <span data-delivery-arrival>{{ 'products.delivery.business_days' | t: range: days_range }}</span>
+      </p>
+      {%- if show_countdown -%}
+        <p class="hidden items-start gap-3" data-delivery-countdown-row>
+          {% render 'icon', name: 'clock', size: 20, class: 'mt-px shrink-0' %}
+          <span data-delivery-countdown></span>
+        </p>
+      {%- endif -%}
+    </delivery-estimate>
+  {%- endif -%}
+</div>
