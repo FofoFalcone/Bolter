@@ -136,7 +136,7 @@
             <p class="max-w-2xl text-body text-pretty">{{ b.text }}</p>
           {%- endif -%}
           {%- if has_button -%}
-            <a href="{{ b.link }}" class="button {{ button_class }} mt-2 after:absolute after:inset-0">
+            <a href="{{ b.link }}" class="button {{ button_class }} mt-2 before:absolute before:inset-0">
               {{- b.button_label | escape -}}
             </a>
           {%- endif -%}
