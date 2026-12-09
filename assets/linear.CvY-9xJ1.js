@@ -1,2 +1,0 @@
-/*! Motion (c) 2024 Motion B.V., MIT License */
-var e=e=>e*1e3,t=e=>e/1e3,n=(e,t,n=10)=>{let r=``,i=Math.max(Math.round(t/n),2);for(let t=0;t<i;t++)r+=Math.round(e(t/(i-1))*1e4)/1e4+`, `;return`linear(${r.substring(0,r.length-2)})`};export{t as n,e as r,n as t};

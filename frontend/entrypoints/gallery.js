@@ -30,6 +30,11 @@ const OPEN_SPRING = { stiffness: 320, damping: 36, restDelta: 0.001 };
 const DRAG_THRESHOLD = 6; // px prima che un clic diventi un trascinamento
 const WHEEL_SETTLE = 140; // ms dopo l'ultimo evento wheel prima di allineare l'elemento più vicino
 const DIM_WHEN_OPEN = 0.85; // quanto si attenuano gli altri elementi mentre uno è aperto
+// Con will-change: transform Chrome disegna l'elemento alla misura del layout e non lo ridisegna quando la scala
+// cambia (toglierlo all'apertura faceva perdere fluidità): gli elementi sono impaginati già alla misura aperta
+// (zoom) e rimpiccioliti dal transform, così quello aperto arriva a scala 1 nitido. Il limite tiene a bada la
+// memoria della scheda video (pixel × zoom²).
+const MAX_ZOOM = 2;
 const BASE_POSE = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, scale: 1, opacity: 1 };
 const FOCUSABLE = 'a[href], button, input, select, textarea';
 
@@ -41,10 +46,11 @@ function mixPose(from, to, progress) {
   return pose;
 }
 
-function applyPose(element, pose) {
+/** zoom = --gallery-zoom degli elementi: ingrandisce anche le traslazioni del transform, che vanno divise. */
+function applyPose(element, pose, zoom) {
   element.style.transform =
-    `translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) ` +
-    `rotateY(${pose.ry}deg) rotateX(${pose.rx}deg) rotateZ(${pose.rz}deg) scale(${pose.scale})`;
+    `translate3d(${pose.x / zoom}px, ${pose.y / zoom}px, ${pose.z / zoom}px) ` +
+    `rotateY(${pose.ry}deg) rotateX(${pose.rx}deg) rotateZ(${pose.rz}deg) scale(${pose.scale / zoom})`;
   element.style.opacity = pose.opacity;
   element.style.visibility = pose.opacity < 0.01 ? 'hidden' : '';
 }
@@ -145,6 +151,8 @@ class AnimatedGallery extends HTMLElement {
     this.focusIndex = 0;
     this.openElement = null; // indice in this.elements dell'elemento aperto (o in chiusura)
     this.isOpen = false;
+    this.openScale = 1;
+    this.zoom = 1;
     this.inView = false;
 
     // Pausa dei video (WCAG 2.2.2), unica per la galleria
@@ -236,6 +244,15 @@ class AnimatedGallery extends HTMLElement {
     };
     ctx.layout = this.arrangement.prepare?.(ctx) ?? {};
     this.ctx = ctx;
+
+    const { room } = ctx;
+    this.openScale = Math.max(1, Math.min((stageWidth - 2 * room) / width, (stageHeight - 2 * room) / height));
+    const zoom = this.config.open ? Math.min(MAX_ZOOM, this.openScale) : 1;
+    const zoomChanged = zoom !== this.zoom;
+    if (zoomChanged) {
+      this.zoom = zoom;
+      this.style.setProperty('--gallery-zoom', zoom);
+    }
     // Prospettiva riletta solo alla prossima apertura: getComputedStyle forzerebbe il ricalcolo degli stili
     this.perspective = null;
     this.stage.style.touchAction = this.arrangement.touchAction(ctx);
@@ -259,7 +276,9 @@ class AnimatedGallery extends HTMLElement {
       this.pendingBlockIndex = null;
       return;
     }
-    this.requestRender();
+    // Zoom e pose nello stesso fotogramma: lo zoom nuovo con le pose vecchie sposterebbe gli elementi per un istante
+    if (zoomChanged) this.render();
+    else this.requestRender();
   }
 
   syncClones() {
@@ -320,7 +339,7 @@ class AnimatedGallery extends HTMLElement {
       poses[ctx.open.element] = mixPose(poses[ctx.open.element], target, progress);
     }
 
-    poses.forEach((pose, element) => applyPose(this.elements[element], pose));
+    poses.forEach((pose, element) => applyPose(this.elements[element], pose, this.zoom));
   };
 
   readPerspective() {
@@ -469,19 +488,24 @@ class AnimatedGallery extends HTMLElement {
 
   open(element) {
     if (!this.config.open || this.isOpen) return;
-    const { width, height, stageWidth, stageHeight, room } = this.ctx;
     // Letta prima di ogni scrittura (stili ancora validi dall'ultimo fotogramma)
     this.perspective ??= this.readPerspective();
     if (this.openElement !== null && this.openElement !== element) this.openProgress.jump(0);
 
-    this.openScale = Math.max(1, Math.min((stageWidth - 2 * room) / width, (stageHeight - 2 * room) / height));
     this.openElement = element;
     this.isOpen = true;
 
     const opened = this.elements[element];
+    // srcset sceglie la variante adatta alla dimensione ingrandita. Con object-cover un'immagine più verticale del
+    // riquadro esce più larga del riquadro: la larghezza della card non basta.
+    const imageSizes = [...opened.querySelectorAll('img')].map((img) => {
+      const ratio = img.getAttribute('width') / img.getAttribute('height') || img.naturalWidth / img.naturalHeight || 0;
+      return Math.ceil(this.openScale * Math.max(img.offsetWidth, img.offsetHeight * ratio));
+    });
+    opened.querySelectorAll('img').forEach((img, index) => {
+      if (imageSizes[index] > 0) img.sizes = `${imageSizes[index]}px`; // 0 = immagine non visualizzata
+    });
     opened.toggleAttribute('data-opened', true);
-    // srcset sceglie la variante adatta alla dimensione ingrandita
-    opened.querySelectorAll('img').forEach((img) => (img.sizes = `${Math.ceil(width * this.openScale)}px`));
     this.elements.forEach((other, e) => (other.inert = e !== element));
     this.toggleAttribute('data-open', true);
     if (this.closeButton) {
