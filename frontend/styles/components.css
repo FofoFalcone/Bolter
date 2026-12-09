@@ -52,9 +52,13 @@
     flex-shrink: 0;
   }
 
+  /* Specificità zero: un pulsante già posizionato (absolute, sticky…) resta dov'è */
+  :where(&[aria-busy='true']) {
+    position: relative;
+  }
+
   /* Etichetta trasparente, non rimossa: resta per i lettori di schermo e tiene la larghezza del pulsante */
   &[aria-busy='true'] {
-    position: relative;
     cursor: progress;
     color: transparent;
 
