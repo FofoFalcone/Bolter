@@ -1,0 +1,66 @@
+// frontend/scripts/product-addons.js
+/**
+* <product-addons>: blocco "Accessori" di main-product. Con data-url richiede i prodotti complementari (Product
+* Recommendations API, sections/product-addons.liquid) al posto dello scheletro; senza righe sparisce (nell'editor
+* mostra l'avviso). Le caselle non sono campi del form: product-page.js chiede selectedItems() e aggiunge tutto
+* con una sola chiamata a cart/add.js.
+*/
+var ProductAddons = class extends HTMLElement {
+	connectedCallback() {
+		this.addEventListener("change", this.onChange);
+		if (this.dataset.url) this.load();
+		else this.toggleEmpty();
+	}
+	disconnectedCallback() {
+		this.removeEventListener("change", this.onChange);
+		this.request?.abort();
+	}
+	async load() {
+		this.request = new AbortController();
+		try {
+			const response = await fetch(this.dataset.url, {
+				signal: this.request.signal,
+				priority: "low"
+			});
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const next = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("[data-addons-list]");
+			const current = this.querySelector("[data-addons-list]");
+			if (next && current) current.replaceWith(document.importNode(next, true));
+			else current?.replaceChildren();
+		} catch (error) {
+			if (error.name === "AbortError") return;
+			this.querySelector("[data-addons-list]")?.replaceChildren();
+		}
+		this.toggleEmpty();
+	}
+	/** Nessun accessorio: il blocco sparisce, nel theme editor resta l'avviso. */
+	toggleEmpty() {
+		const empty = !this.querySelector("[data-addon]");
+		const notice = this.querySelector("[data-addons-empty]");
+		if (notice) notice.hidden = !empty;
+		this.hidden = empty && !notice;
+	}
+	onChange = (event) => {
+		const select = event.target.closest("[data-addon-variant]");
+		if (!select) return;
+		const row = select.closest("[data-addon]");
+		const input = row.querySelector("[data-addon-input]");
+		input.value = select.value;
+		const price = row.querySelector("[data-addon-price]");
+		const html = select.selectedOptions[0]?.dataset.priceHtml;
+		if (price && html) price.innerHTML = html;
+	};
+	/** Righe spuntate nel formato di cart/add.js. */
+	selectedItems() {
+		return Array.from(this.querySelectorAll("[data-addon-input]:checked")).map((input) => ({
+			id: Number(input.value),
+			quantity: 1
+		}));
+	}
+	reset() {
+		this.querySelectorAll("[data-addon-input]:checked").forEach((input) => input.checked = false);
+	}
+};
+if (!customElements.get("product-addons")) customElements.define("product-addons", ProductAddons);
+
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHJvZHVjdC1hZGRvbnMuQk1HN3lodm8uanMiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiLi4vZnJvbnRlbmQvc2NyaXB0cy9wcm9kdWN0LWFkZG9ucy5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIDxwcm9kdWN0LWFkZG9ucz46IGJsb2NjbyBcIkFjY2Vzc29yaVwiIGRpIG1haW4tcHJvZHVjdC4gQ29uIGRhdGEtdXJsIHJpY2hpZWRlIGkgcHJvZG90dGkgY29tcGxlbWVudGFyaSAoUHJvZHVjdFxuICogUmVjb21tZW5kYXRpb25zIEFQSSwgc2VjdGlvbnMvcHJvZHVjdC1hZGRvbnMubGlxdWlkKSBhbCBwb3N0byBkZWxsbyBzY2hlbGV0cm87IHNlbnphIHJpZ2hlIHNwYXJpc2NlIChuZWxsJ2VkaXRvclxuICogbW9zdHJhIGwnYXZ2aXNvKS4gTGUgY2FzZWxsZSBub24gc29ubyBjYW1waSBkZWwgZm9ybTogcHJvZHVjdC1wYWdlLmpzIGNoaWVkZSBzZWxlY3RlZEl0ZW1zKCkgZSBhZ2dpdW5nZSB0dXR0b1xuICogY29uIHVuYSBzb2xhIGNoaWFtYXRhIGEgY2FydC9hZGQuanMuXG4gKi9cblxuY2xhc3MgUHJvZHVjdEFkZG9ucyBleHRlbmRzIEhUTUxFbGVtZW50IHtcbiAgY29ubmVjdGVkQ2FsbGJhY2soKSB7XG4gICAgdGhpcy5hZGRFdmVudExpc3RlbmVyKCdjaGFuZ2UnLCB0aGlzLm9uQ2hhbmdlKTtcbiAgICBpZiAodGhpcy5kYXRhc2V0LnVybCkgdGhpcy5sb2FkKCk7XG4gICAgZWxzZSB0aGlzLnRvZ2dsZUVtcHR5KCk7XG4gIH1cblxuICBkaXNjb25uZWN0ZWRDYWxsYmFjaygpIHtcbiAgICB0aGlzLnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2NoYW5nZScsIHRoaXMub25DaGFuZ2UpO1xuICAgIHRoaXMucmVxdWVzdD8uYWJvcnQoKTtcbiAgfVxuXG4gIGFzeW5jIGxvYWQoKSB7XG4gICAgdGhpcy5yZXF1ZXN0ID0gbmV3IEFib3J0Q29udHJvbGxlcigpO1xuICAgIHRyeSB7XG4gICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKHRoaXMuZGF0YXNldC51cmwsIHsgc2lnbmFsOiB0aGlzLnJlcXVlc3Quc2lnbmFsLCBwcmlvcml0eTogJ2xvdycgfSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB0aHJvdyBuZXcgRXJyb3IoYEhUVFAgJHtyZXNwb25zZS5zdGF0dXN9YCk7XG4gICAgICBjb25zdCBodG1sID0gbmV3IERPTVBhcnNlcigpLnBhcnNlRnJvbVN0cmluZyhhd2FpdCByZXNwb25zZS50ZXh0KCksICd0ZXh0L2h0bWwnKTtcbiAgICAgIGNvbnN0IG5leHQgPSBodG1sLnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLWFkZG9ucy1saXN0XScpO1xuICAgICAgY29uc3QgY3VycmVudCA9IHRoaXMucXVlcnlTZWxlY3RvcignW2RhdGEtYWRkb25zLWxpc3RdJyk7XG4gICAgICBpZiAobmV4dCAmJiBjdXJyZW50KSBjdXJyZW50LnJlcGxhY2VXaXRoKGRvY3VtZW50LmltcG9ydE5vZGUobmV4dCwgdHJ1ZSkpO1xuICAgICAgZWxzZSBjdXJyZW50Py5yZXBsYWNlQ2hpbGRyZW4oKTtcbiAgICB9IGNhdGNoIChlcnJvcikge1xuICAgICAgaWYgKGVycm9yLm5hbWUgPT09ICdBYm9ydEVycm9yJykgcmV0dXJuO1xuICAgICAgdGhpcy5xdWVyeVNlbGVjdG9yKCdbZGF0YS1hZGRvbnMtbGlzdF0nKT8ucmVwbGFjZUNoaWxkcmVuKCk7XG4gICAgfVxuICAgIHRoaXMudG9nZ2xlRW1wdHkoKTtcbiAgfVxuXG4gIC8qKiBOZXNzdW4gYWNjZXNzb3JpbzogaWwgYmxvY2NvIHNwYXJpc2NlLCBuZWwgdGhlbWUgZWRpdG9yIHJlc3RhIGwnYXZ2aXNvLiAqL1xuICB0b2dnbGVFbXB0eSgpIHtcbiAgICBjb25zdCBlbXB0eSA9ICF0aGlzLnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLWFkZG9uXScpO1xuICAgIGNvbnN0IG5vdGljZSA9IHRoaXMucXVlcnlTZWxlY3RvcignW2RhdGEtYWRkb25zLWVtcHR5XScpO1xuICAgIGlmIChub3RpY2UpIG5vdGljZS5oaWRkZW4gPSAhZW1wdHk7XG4gICAgdGhpcy5oaWRkZW4gPSBlbXB0eSAmJiAhbm90aWNlO1xuICB9XG5cbiAgb25DaGFuZ2UgPSAoZXZlbnQpID0+IHtcbiAgICBjb25zdCBzZWxlY3QgPSBldmVudC50YXJnZXQuY2xvc2VzdCgnW2RhdGEtYWRkb24tdmFyaWFudF0nKTtcbiAgICBpZiAoIXNlbGVjdCkgcmV0dXJuO1xuICAgIGNvbnN0IHJvdyA9IHNlbGVjdC5jbG9zZXN0KCdbZGF0YS1hZGRvbl0nKTtcbiAgICBjb25zdCBpbnB1dCA9IHJvdy5xdWVyeVNlbGVjdG9yKCdbZGF0YS1hZGRvbi1pbnB1dF0nKTtcbiAgICBpbnB1dC52YWx1ZSA9IHNlbGVjdC52YWx1ZTtcbiAgICBjb25zdCBwcmljZSA9IHJvdy5xdWVyeVNlbGVjdG9yKCdbZGF0YS1hZGRvbi1wcmljZV0nKTtcbiAgICBjb25zdCBodG1sID0gc2VsZWN0LnNlbGVjdGVkT3B0aW9uc1swXT8uZGF0YXNldC5wcmljZUh0bWw7XG4gICAgaWYgKHByaWNlICYmIGh0bWwpIHByaWNlLmlubmVySFRNTCA9IGh0bWw7XG4gIH07XG5cbiAgLyoqIFJpZ2hlIHNwdW50YXRlIG5lbCBmb3JtYXRvIGRpIGNhcnQvYWRkLmpzLiAqL1xuICBzZWxlY3RlZEl0ZW1zKCkge1xuICAgIHJldHVybiBBcnJheS5mcm9tKHRoaXMucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtYWRkb24taW5wdXRdOmNoZWNrZWQnKSkubWFwKChpbnB1dCkgPT4gKHtcbiAgICAgIGlkOiBOdW1iZXIoaW5wdXQudmFsdWUpLFxuICAgICAgcXVhbnRpdHk6IDEsXG4gICAgfSkpO1xuICB9XG5cbiAgcmVzZXQoKSB7XG4gICAgdGhpcy5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1hZGRvbi1pbnB1dF06Y2hlY2tlZCcpLmZvckVhY2goKGlucHV0KSA9PiAoaW5wdXQuY2hlY2tlZCA9IGZhbHNlKSk7XG4gIH1cbn1cblxuaWYgKCFjdXN0b21FbGVtZW50cy5nZXQoJ3Byb2R1Y3QtYWRkb25zJykpIHtcbiAgY3VzdG9tRWxlbWVudHMuZGVmaW5lKCdwcm9kdWN0LWFkZG9ucycsIFByb2R1Y3RBZGRvbnMpO1xufVxuIl0sIm1hcHBpbmdzIjoiOzs7Ozs7O0FBT0EsSUFBTSxnQkFBTixjQUE0QixZQUFZO0NBQ3RDLG9CQUFvQjtFQUNsQixLQUFLLGlCQUFpQixVQUFVLEtBQUssUUFBUTtFQUM3QyxJQUFJLEtBQUssUUFBUSxLQUFLLEtBQUssS0FBSztPQUMzQixLQUFLLFlBQVk7Q0FDeEI7Q0FFQSx1QkFBdUI7RUFDckIsS0FBSyxvQkFBb0IsVUFBVSxLQUFLLFFBQVE7RUFDaEQsS0FBSyxTQUFTLE1BQU07Q0FDdEI7Q0FFQSxNQUFNLE9BQU87RUFDWCxLQUFLLFVBQVUsSUFBSSxnQkFBZ0I7RUFDbkMsSUFBSTtHQUNGLE1BQU0sV0FBVyxNQUFNLE1BQU0sS0FBSyxRQUFRLEtBQUs7SUFBRSxRQUFRLEtBQUssUUFBUTtJQUFRLFVBQVU7R0FBTSxDQUFDO0dBQy9GLElBQUksQ0FBQyxTQUFTLElBQUksTUFBTSxJQUFJLE1BQU0sUUFBUSxTQUFTLFFBQVE7R0FFM0QsTUFBTSxPQURPLElBQUksVUFBVSxDQUFDLENBQUMsZ0JBQWdCLE1BQU0sU0FBUyxLQUFLLEdBQUcsV0FDcEQsQ0FBQyxDQUFDLGNBQWMsb0JBQW9CO0dBQ3BELE1BQU0sVUFBVSxLQUFLLGNBQWMsb0JBQW9CO0dBQ3ZELElBQUksUUFBUSxTQUFTLFFBQVEsWUFBWSxTQUFTLFdBQVcsTUFBTSxJQUFJLENBQUM7UUFDbkUsU0FBUyxnQkFBZ0I7RUFDaEMsU0FBUyxPQUFPO0dBQ2QsSUFBSSxNQUFNLFNBQVMsY0FBYztHQUNqQyxLQUFLLGNBQWMsb0JBQW9CLENBQUMsRUFBRSxnQkFBZ0I7RUFDNUQ7RUFDQSxLQUFLLFlBQVk7Q0FDbkI7O0NBR0EsY0FBYztFQUNaLE1BQU0sUUFBUSxDQUFDLEtBQUssY0FBYyxjQUFjO0VBQ2hELE1BQU0sU0FBUyxLQUFLLGNBQWMscUJBQXFCO0VBQ3ZELElBQUksUUFBUSxPQUFPLFNBQVMsQ0FBQztFQUM3QixLQUFLLFNBQVMsU0FBUyxDQUFDO0NBQzFCO0NBRUEsWUFBWSxVQUFVO0VBQ3BCLE1BQU0sU0FBUyxNQUFNLE9BQU8sUUFBUSxzQkFBc0I7RUFDMUQsSUFBSSxDQUFDLFFBQVE7RUFDYixNQUFNLE1BQU0sT0FBTyxRQUFRLGNBQWM7RUFDekMsTUFBTSxRQUFRLElBQUksY0FBYyxvQkFBb0I7RUFDcEQsTUFBTSxRQUFRLE9BQU87RUFDckIsTUFBTSxRQUFRLElBQUksY0FBYyxvQkFBb0I7RUFDcEQsTUFBTSxPQUFPLE9BQU8sZ0JBQWdCLEVBQUUsRUFBRSxRQUFRO0VBQ2hELElBQUksU0FBUyxNQUFNLE1BQU0sWUFBWTtDQUN2Qzs7Q0FHQSxnQkFBZ0I7RUFDZCxPQUFPLE1BQU0sS0FBSyxLQUFLLGlCQUFpQiw0QkFBNEIsQ0FBQyxDQUFDLENBQUMsS0FBSyxXQUFXO0dBQ3JGLElBQUksT0FBTyxNQUFNLEtBQUs7R0FDdEIsVUFBVTtFQUNaLEVBQUU7Q0FDSjtDQUVBLFFBQVE7RUFDTixLQUFLLGlCQUFpQiw0QkFBNEIsQ0FBQyxDQUFDLFNBQVMsVUFBVyxNQUFNLFVBQVUsS0FBTTtDQUNoRztBQUNGO0FBRUEsSUFBSSxDQUFDLGVBQWUsSUFBSSxnQkFBZ0IsR0FDdEMsZUFBZSxPQUFPLGtCQUFrQixhQUFhIn0=

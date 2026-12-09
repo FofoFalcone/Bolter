@@ -1,9 +1,24 @@
 {%- comment -%}
   Indice della pagina: barra fissa in alto con un link per ogni section successiva che ha un titolo (h2), voce attiva
   che segue lo scroll. I link li costruisce frontend/entrypoints/page-index.js: senza JS la section non si vede.
-  Sticky sul wrapper della section (classe nello schema): sotto l'header quando è visibile (--page-index-top).
+  Sticky sul wrapper della section: sotto l'header quando è visibile (--page-index-top). Nello <style>, non nel
+  "class" dello schema: Shopify rifiuta lo schema se la classe ha caratteri speciali (parentesi, virgole, due punti).
 {%- endcomment -%}
 {% render 'section-colors', section_id: section.id, scheme: section.settings.color_scheme %}
+<style>
+  @layer components {
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: var(--page-index-top, 0px);
+      z-index: 20;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #shopify-section-{{ section.id }} {
+        transition: top 250ms var(--ease-theme);
+      }
+    }
+  }
+</style>
 
 {%- liquid
   assign nav_label = section.settings.label
@@ -42,7 +57,7 @@
 {
   "name": "t:sections.page_index.name",
   "tag": "div",
-  "class": "section-page-index sticky top-(--page-index-top,0px) z-20 transition-[top] duration-250 ease-theme motion-reduce:transition-none",
+  "class": "section-page-index",
   "settings": [
     {
       "type": "paragraph",
