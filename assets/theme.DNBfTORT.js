@@ -1,6 +1,6 @@
 /*! Bolter Theme (c) 2026 Alfonso Falcone. Tutti i diritti riservati. Licenze: snippets/license.liquid */
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./animations.BZMz1reG.js","./animate-style.BKJI-AkA.js","./resolve-elements.ZWDBhZ10.js","./linear.CvY-9xJ1.js","./stagger.DaChwit6.js","./product-card.BXRWhleA.js","./standard-events.B8HKS0Ha.js","./preload-helper.CRzLMJPS.js","./smooth-scroll.3jK4Xs74.js","./es.VTyj0mUe.js"])))=>i.map(i=>d[i]);
-import{i as e,n as t,r as n,t as r}from"./deferred-scripts.Dec3Z5pE.js";import{t as i}from"./preload-helper.CRzLMJPS.js";import{n as a}from"./standard-events.B8HKS0Ha.js";import{t as o}from"./scroll-regions.CSdiLnYK.js";var s=`
+import{i as e,n as t,r as n,t as r}from"./deferred-scripts.DZqRYiyg.js";import{t as i}from"./preload-helper.CRzLMJPS.js";import{n as a}from"./standard-events.B8HKS0Ha.js";import{t as o}from"./scroll-regions.CSdiLnYK.js";var s=`
   :host .account-button__avatar:hover {
     scale: none;
   }

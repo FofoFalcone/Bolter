@@ -34,9 +34,16 @@ function activate(template) {
   }
 }
 
-/** Con JS attivo il contenuto del <noscript> è testo. */
+/**
+ * Con JS attivo il contenuto del <noscript> è testo; se arriva da DOMParser (Section Rendering), che analizza
+ * senza scripting, è già fatto di elementi e textContent è vuoto.
+ */
 function insertMedia(noscript) {
   if (!noscript.isConnected) return;
+  if (noscript.childElementCount) {
+    noscript.replaceWith(...noscript.childNodes);
+    return;
+  }
   const template = document.createElement('template');
   template.innerHTML = noscript.textContent;
   noscript.replaceWith(template.content);
