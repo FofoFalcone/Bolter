@@ -1,1 +1,11 @@
-@layer components{.js animated-gallery:not([data-ready]) [data-gallery-item]:not(:first-child){visibility:hidden}}
+/*
+ * Galleria animata (sections/gallery.liquid). Con JS gli elementi partono sovrapposti al centro della scena:
+ * finché gallery.js non ha calcolato le posizioni (data-ready) si vede solo il primo, niente lampo di elementi
+ * ammucchiati.
+ */
+
+@layer components {
+  .js animated-gallery:not([data-ready]) [data-gallery-item]:not(:first-child) {
+    visibility: hidden;
+  }
+}
