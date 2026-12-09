@@ -5197,6 +5197,11 @@
     inset: calc(var(--spacing) * -3);
   }
 
+  .before\:inset-0:before {
+    content: var(--tw-content);
+    inset: 0;
+  }
+
   .before\:inset-x-0:before {
     content: var(--tw-content);
     inset-inline: 0;
