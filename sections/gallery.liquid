@@ -244,7 +244,7 @@
               -%}
               <li
                 data-gallery-item
-                class="group/item flex w-(--gallery-item-width) shrink-0 snap-center flex-col gap-3 js:absolute js:top-[calc(var(--gallery-item-height)/-2)] js:left-[calc(var(--gallery-item-width)/-2)] js:backface-hidden js:will-change-transform"
+                class="group/item flex w-(--gallery-item-width) shrink-0 snap-center flex-col gap-3 js:absolute js:top-[calc(var(--gallery-item-height)/-2)] js:left-[calc(var(--gallery-item-width)/-2)] js:backface-hidden js:will-change-transform js:[zoom:var(--gallery-zoom,1)]"
                 data-caption="{{ caption | escape }}"
                 data-label="{{ item_name | escape }}"
                 {% if text_below and link != blank %}
